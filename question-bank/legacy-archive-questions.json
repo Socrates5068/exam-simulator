@@ -1,0 +1,2330 @@
+{
+  "metadata": {
+    "title": "Banco de Preguntas - Proyecto Legacy Archive (C# / .NET)",
+    "version": "1.0.0",
+    "difficulty": "junior",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "total_questions": 80,
+    "categories": [
+      "Clean Architecture & Project Structure",
+      "Dependency Injection & Configuration",
+      "EF Core & PostgreSQL",
+      "Controllers & HTTP",
+      "Validation & Error Handling",
+      "Authentication & Authorization",
+      "File Upload & Image Processing",
+      "Async, Streams & Resources",
+      "C# Features in the Project"
+    ],
+    "source": "LegacyArchive.Api (código y README del proyecto)"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "category": "Clean Architecture & Project Structure",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In Legacy Archive, which project references are allowed by the Clean Architecture dependency rule?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infrastructure references Application, and Application references Domain."
+        },
+        {
+          "id": "b",
+          "text": "Domain references Infrastructure to save entities."
+        },
+        {
+          "id": "c",
+          "text": "Application references Infrastructure to use AppDbContext."
+        },
+        {
+          "id": "d",
+          "text": "Domain references Application to use the DTOs."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Dependencies point inwards. Domain knows nothing else, Application depends only on Domain, and Infrastructure depends on Application because it implements the interfaces that Application defines (IArtworkRepository, IFileStorage, IImageProcessor). The API project is the composition root and references all of them.",
+      "explanation_es": "Las dependencias apuntan hacia adentro. Domain no conoce a nadie, Application solo depende de Domain, e Infrastructure depende de Application porque implementa las interfaces que Application define (IArtworkRepository, IFileStorage, IImageProcessor). El proyecto API es la raíz de composición y los referencia a todos."
+    },
+    {
+      "id": 2,
+      "category": "Clean Architecture & Project Structure",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "IFileStorage is declared in the Application project, but LocalFileStorage lives in Infrastructure. Which principle does this follow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dependency Inversion: high-level code depends on an abstraction, and the low-level detail implements it."
+        },
+        {
+          "id": "b",
+          "text": "Single Responsibility: Application only declares interfaces, so each of its classes has exactly one method to implement."
+        },
+        {
+          "id": "c",
+          "text": "Liskov Substitution: LocalFileStorage inherits from MediaService."
+        },
+        {
+          "id": "d",
+          "text": "Open/Closed: the interface can never change."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "MediaService (high-level policy) depends on IFileStorage, not on the disk. Infrastructure decides how files are stored. Thanks to that, the storage could move to MinIO or S3 by writing a new implementation, without changing the services.",
+      "explanation_es": "MediaService (política de alto nivel) depende de IFileStorage, no del disco. Infrastructure decide cómo se guardan los archivos. Gracias a eso, el almacenamiento podría pasar a MinIO o S3 escribiendo una nueva implementación, sin cambiar los servicios."
+    },
+    {
+      "id": 3,
+      "category": "Clean Architecture & Project Structure",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why does the controller convert IFormFile into an UploadMediaRequest with a plain Stream before calling MediaService?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So the Application layer does not depend on ASP.NET Core types and can be reused and tested without the web."
+        },
+        {
+          "id": "b",
+          "text": "Because IFormFile cannot be read asynchronously, so the service would block a thread while saving the upload."
+        },
+        {
+          "id": "c",
+          "text": "Because FluentValidation cannot validate IFormFile, so the size check would be skipped."
+        },
+        {
+          "id": "d",
+          "text": "Because a plain Stream is copied to disk faster than the stream that IFormFile returns."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "IFormFile belongs to ASP.NET Core. Keeping it in the API layer means Application only works with .NET basics (Stream, string, long), so the same service could be called from a console tool, a background job or a unit test.",
+      "explanation_es": "IFormFile pertenece a ASP.NET Core. Mantenerlo en la capa API hace que Application solo trabaje con tipos básicos de .NET (Stream, string, long), así el mismo servicio podría llamarse desde una herramienta de consola, un proceso en segundo plano o una prueba unitaria."
+    },
+    {
+      "id": 4,
+      "category": "Clean Architecture & Project Structure",
+      "type": "matching",
+      "difficulty": 2,
+      "question": "Match each Legacy Archive project with its responsibility:",
+      "pairs": [
+        {
+          "left": "LegacyArchive.Domain",
+          "right": "Entities: Artwork, Category, MediaFile."
+        },
+        {
+          "left": "LegacyArchive.Application",
+          "right": "Services, DTOs, validators and interfaces."
+        },
+        {
+          "left": "LegacyArchive.Infrastructure",
+          "right": "EF Core, repositories, file storage and ImageSharp."
+        },
+        {
+          "left": "LegacyArchive.Api",
+          "right": "Controllers, middleware and Program.cs."
+        }
+      ],
+      "explanation_en": "Domain holds the core model, Application holds the use cases and the contracts they need, Infrastructure holds the technical details that fulfil those contracts, and the Api project exposes HTTP endpoints and wires everything together.",
+      "explanation_es": "Domain contiene el modelo central, Application contiene los casos de uso y los contratos que necesitan, Infrastructure contiene los detalles técnicos que cumplen esos contratos, y el proyecto Api expone los endpoints HTTP y conecta todo."
+    },
+    {
+      "id": 5,
+      "category": "Clean Architecture & Project Structure",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why does the API return ArtworkResponse DTOs instead of the Artwork entity?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To control what is exposed, avoid circular references and keep the API contract independent of the database."
+        },
+        {
+          "id": "b",
+          "text": "Because EF Core entities cannot be serialized to JSON by System.Text.Json unless every one of their properties is a string."
+        },
+        {
+          "id": "c",
+          "text": "Because DTOs are loaded from the database faster than entities with Include."
+        },
+        {
+          "id": "d",
+          "text": "Because the Api project is not allowed to reference the Domain project."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Entities have navigation properties (Artwork → Category → Artworks) that create cycles during serialization, and they may contain fields that should not be public, such as storage paths. A DTO is a stable contract: the database can change without breaking clients.",
+      "explanation_es": "Las entidades tienen propiedades de navegación (Artwork → Category → Artworks) que generan ciclos al serializar, y pueden contener campos que no deberían ser públicos, como las rutas de almacenamiento. Un DTO es un contrato estable: la base de datos puede cambiar sin romper a los clientes."
+    },
+    {
+      "id": 6,
+      "category": "Clean Architecture & Project Structure",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What kind of method is ToResponse in this code?\n\npublic static class ArtworkMappings\n{\n    public static ArtworkResponse ToResponse(this Artwork artwork) => new() { Id = artwork.Id, Title = artwork.Title };\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "An extension method, so it can be called as artwork.ToResponse()."
+        },
+        {
+          "id": "b",
+          "text": "A constructor of ArtworkResponse that receives an Artwork as its parameter."
+        },
+        {
+          "id": "c",
+          "text": "An instance method declared inside the Artwork entity of the Domain project."
+        },
+        {
+          "id": "d",
+          "text": "An override of Artwork.ToString() that returns the artwork as a response."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "An extension method is a static method in a static class whose first parameter uses this. It lets you call the mapping as if it were a method of Artwork, without modifying the Domain entity.",
+      "explanation_es": "Un método de extensión es un método estático en una clase estática cuyo primer parámetro usa this. Permite llamar al mapeo como si fuera un método de Artwork, sin modificar la entidad del dominio."
+    },
+    {
+      "id": 7,
+      "category": "Clean Architecture & Project Structure",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "In Legacy Archive, Program.cs does not need to know about AppDbContext or the repositories, because each layer registers its own services with AddApplication() and AddInfrastructure().",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "Each layer exposes an extension method on IServiceCollection that registers its own services. Program.cs only calls builder.Services.AddApplication().AddInfrastructure(builder.Configuration), which keeps the composition root short and hides the details of each layer.",
+      "explanation_es": "Cada capa expone un método de extensión sobre IServiceCollection que registra sus propios servicios. Program.cs solo llama a builder.Services.AddApplication().AddInfrastructure(builder.Configuration), lo que mantiene corta la raíz de composición y oculta los detalles de cada capa."
+    },
+    {
+      "id": 8,
+      "category": "Clean Architecture & Project Structure",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is the main purpose of the repositories (IArtworkRepository, ICategoryRepository) in this project?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To hide EF Core behind interfaces, so services hold business rules and can be tested with fakes."
+        },
+        {
+          "id": "b",
+          "text": "To make queries faster than EF Core by writing the SQL by hand, as raw strings, for every method of the service."
+        },
+        {
+          "id": "c",
+          "text": "To replace the DbContext, so the application no longer needs EF Core at all."
+        },
+        {
+          "id": "d",
+          "text": "To store the uploaded scans on disk next to the rows of the database."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Services ask for data through repository interfaces defined in Application. EF Core details (Include, AsNoTracking, SaveChangesAsync) stay in Infrastructure, and in unit tests the repositories can be replaced with mocks.",
+      "explanation_es": "Los servicios piden los datos mediante interfaces de repositorio definidas en Application. Los detalles de EF Core (Include, AsNoTracking, SaveChangesAsync) quedan en Infrastructure, y en las pruebas unitarias los repositorios pueden reemplazarse por mocks."
+    },
+    {
+      "id": 9,
+      "category": "Dependency Injection & Configuration",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why does AddInfrastructure return IServiceCollection?\n\npublic static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)\n{\n    ...\n    return services;\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "To allow chaining calls, as in builder.Services.AddApplication().AddInfrastructure(...)."
+        },
+        {
+          "id": "b",
+          "text": "Because extension methods must always return their first parameter."
+        },
+        {
+          "id": "c",
+          "text": "To create a new, separate service collection."
+        },
+        {
+          "id": "d",
+          "text": "So the services are registered as singletons."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Returning the same collection is a fluent API convention used by the framework itself (AddControllers, AddAuthentication). It is not required, but it lets several registration methods be chained in one expression.",
+      "explanation_es": "Devolver la misma colección es una convención de API fluida que usa el propio framework (AddControllers, AddAuthentication). No es obligatorio, pero permite encadenar varios métodos de registro en una sola expresión."
+    },
+    {
+      "id": 10,
+      "category": "Dependency Injection & Configuration",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "The repositories are registered with AddScoped. Why not AddSingleton?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They depend on AppDbContext, which is scoped and not thread-safe, so they must live for one request."
+        },
+        {
+          "id": "b",
+          "text": "Because singleton services cannot implement interfaces, so the repositories could not be injected into the services."
+        },
+        {
+          "id": "c",
+          "text": "Scoped services are faster than singletons."
+        },
+        {
+          "id": "d",
+          "text": "AddSingleton does not work in the Infrastructure project."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "AddDbContext registers AppDbContext as scoped: one instance per HTTP request. A singleton repository would capture one DbContext for the whole application and share it between concurrent requests, which causes errors and stale data.",
+      "explanation_es": "AddDbContext registra AppDbContext como scoped: una instancia por solicitud HTTP. Un repositorio singleton capturaría un solo DbContext para toda la aplicación y lo compartiría entre solicitudes concurrentes, lo que provoca errores y datos desactualizados."
+    },
+    {
+      "id": 11,
+      "category": "Dependency Injection & Configuration",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why is it safe to register LocalFileStorage and ImageSharpProcessor as singletons?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They keep no per-request state and do not depend on scoped services, so one instance serves every request."
+        },
+        {
+          "id": "b",
+          "text": "Because they are static classes, and the DI container requires every static class to be registered as a singleton."
+        },
+        {
+          "id": "c",
+          "text": "Because singletons are disposed after every request, which frees the files they opened."
+        },
+        {
+          "id": "d",
+          "text": "Because file operations cannot run in parallel, so only one instance may exist at a time."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "LocalFileStorage only stores the root path, and ImageSharpProcessor only holds a static encoder. Neither holds data for a specific request, and neither depends on a scoped service such as the DbContext, so sharing one instance is safe and avoids creating objects on every request.",
+      "explanation_es": "LocalFileStorage solo guarda la ruta raíz, e ImageSharpProcessor solo tiene un codificador estático. Ninguno guarda datos de una solicitud concreta ni depende de un servicio scoped como el DbContext, así que compartir una instancia es seguro y evita crear objetos en cada solicitud."
+    },
+    {
+      "id": 12,
+      "category": "Dependency Injection & Configuration",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does this registration do?\n\nservices.Configure<FileStorageOptions>(configuration.GetSection(FileStorageOptions.SectionName));",
+      "options": [
+        {
+          "id": "a",
+          "text": "Binds the FileStorage configuration section to FileStorageOptions, available through IOptions<T>."
+        },
+        {
+          "id": "b",
+          "text": "Creates the storage folder on disk using the RootPath set in appsettings.json."
+        },
+        {
+          "id": "c",
+          "text": "Registers LocalFileStorage as a singleton and passes the whole FileStorage section to its constructor as a string."
+        },
+        {
+          "id": "d",
+          "text": "Writes the current FileStorageOptions values back to appsettings.json on shutdown."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "This is the Options pattern. The values under \"FileStorage\" (for example RootPath) are bound to a strongly typed class, and LocalFileStorage reads them through options.Value in its constructor.",
+      "explanation_es": "Es el patrón Options. Los valores bajo \"FileStorage\" (por ejemplo RootPath) se enlazan a una clase fuertemente tipada, y LocalFileStorage los lee mediante options.Value en su constructor."
+    },
+    {
+      "id": 13,
+      "category": "Dependency Injection & Configuration",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is the effect of ValidateOnStart() in this registration?\n\nservices.AddOptions<JwtOptions>()\n    .Bind(configuration.GetSection(JwtOptions.SectionName))\n    .Validate(o => o.SigningKey.Length >= 32, \"Jwt:SigningKey must be at least 32 characters.\")\n    .ValidateOnStart();",
+      "options": [
+        {
+          "id": "a",
+          "text": "The application fails when it starts if the signing key is too short, instead of failing on the first login."
+        },
+        {
+          "id": "b",
+          "text": "The signing key is validated again on every HTTP request, so a short key is rejected before the controller action runs."
+        },
+        {
+          "id": "c",
+          "text": "A random key is generated if the configured one is too short."
+        },
+        {
+          "id": "d",
+          "text": "The validation runs only in the Development environment."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Without ValidateOnStart, options are validated the first time someone reads them, so a bad configuration would only show up later at runtime. Failing fast at startup makes configuration errors obvious right after deployment.",
+      "explanation_es": "Sin ValidateOnStart, las opciones se validan la primera vez que alguien las lee, así que una configuración incorrecta solo aparecería más tarde, en tiempo de ejecución. Fallar al iniciar hace evidentes los errores de configuración justo después del despliegue."
+    },
+    {
+      "id": 14,
+      "category": "Dependency Injection & Configuration",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Where are the connection string, the JWT signing key and the admin password stored during development?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In User Secrets, outside the repository folder, so they are never committed."
+        },
+        {
+          "id": "b",
+          "text": "In appsettings.json, committed with the code."
+        },
+        {
+          "id": "c",
+          "text": "Hard-coded in Program.cs."
+        },
+        {
+          "id": "d",
+          "text": "In the Postman collection."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "dotnet user-secrets saves a secrets.json file in the user profile, linked by the UserSecretsId in the .csproj. In the Development environment, WebApplication.CreateBuilder loads it automatically and overrides appsettings.json.",
+      "explanation_es": "dotnet user-secrets guarda un archivo secrets.json en el perfil del usuario, vinculado por el UserSecretsId del .csproj. En el entorno Development, WebApplication.CreateBuilder lo carga automáticamente y sobrescribe appsettings.json."
+    },
+    {
+      "id": 15,
+      "category": "Dependency Injection & Configuration",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Why does SeedIdentityAsync call services.CreateScope() before resolving UserManager and RoleManager?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They use the scoped DbContext, which must be resolved from a scope, not from the root provider."
+        },
+        {
+          "id": "b",
+          "text": "Because CreateScope starts a database transaction for the seeding, which is committed when the scope is disposed."
+        },
+        {
+          "id": "c",
+          "text": "To run the seeding on a background thread, so the application starts faster."
+        },
+        {
+          "id": "d",
+          "text": "Because UserManager is a singleton and must be created again for each request."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "At startup there is no HTTP request, so there is no request scope. Creating one manually gives the seeder its own DbContext, and disposing the scope with using releases it when seeding ends.",
+      "explanation_es": "Al iniciar no hay una solicitud HTTP, así que no existe un ámbito de solicitud. Crear uno manualmente le da al proceso de seed su propio DbContext, y liberar el ámbito con using lo libera cuando termina."
+    },
+    {
+      "id": 16,
+      "category": "Dependency Injection & Configuration",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "ExceptionMiddleware can safely receive a scoped service such as AppDbContext in its constructor.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "Conventional middleware is created once when the pipeline is built, so it behaves like a singleton. Scoped services must be received as extra parameters of InvokeAsync, which are resolved for each request. ILogger<T> is fine in the constructor because it is a singleton.",
+      "explanation_es": "El middleware convencional se crea una sola vez al construir el pipeline, así que se comporta como un singleton. Los servicios scoped deben recibirse como parámetros adicionales de InvokeAsync, que se resuelven en cada solicitud. ILogger<T> está bien en el constructor porque es singleton."
+    },
+    {
+      "id": 17,
+      "category": "Dependency Injection & Configuration",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does AddValidatorsFromAssemblyContaining<CreateArtworkRequestValidator>() do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Registers every FluentValidation validator found in the same assembly as CreateArtworkRequestValidator."
+        },
+        {
+          "id": "b",
+          "text": "Registers only CreateArtworkRequestValidator; the others must be added one by one."
+        },
+        {
+          "id": "c",
+          "text": "Runs every validator of the assembly once at startup to check that the rules compile."
+        },
+        {
+          "id": "d",
+          "text": "Adds automatic validation to every controller action, so services no longer need to call the validators."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "It scans the Application assembly and registers each AbstractValidator<T> as IValidator<T> (scoped by default), so services can receive IValidator<UpdateArtworkRequest>, IValidator<PaginationQuery> and so on without registering them one by one.",
+      "explanation_es": "Recorre el ensamblado de Application y registra cada AbstractValidator<T> como IValidator<T> (scoped por defecto), así los servicios pueden recibir IValidator<UpdateArtworkRequest>, IValidator<PaginationQuery>, etc., sin registrarlos uno por uno."
+    },
+    {
+      "id": 18,
+      "category": "EF Core & PostgreSQL",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Match each relationship in Legacy Archive with its delete behavior and the reason:",
+      "pairs": [
+        {
+          "left": "Category → Artwork",
+          "right": "Restrict: a category with artworks cannot be deleted."
+        },
+        {
+          "left": "Artwork → MediaFile",
+          "right": "Cascade: deleting an artwork deletes its media rows."
+        }
+      ],
+      "explanation_en": "An artwork has value on its own, so deleting a category must never remove artworks by accident (Restrict, returned as 409 Conflict). A scan does not exist without its artwork, so its rows are removed together with it (Cascade).",
+      "explanation_es": "Una obra tiene valor por sí misma, así que borrar una categoría nunca debe eliminar obras por accidente (Restrict, devuelto como 409 Conflict). Un escaneo no existe sin su obra, así que sus filas se eliminan junto con ella (Cascade)."
+    },
+    {
+      "id": 19,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "ArtworkRepository.UpdateAsync only calls SaveChangesAsync(). Why are the changes saved without calling Update()?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The artwork was loaded with a tracking query, so EF Core detects the changed properties on save."
+        },
+        {
+          "id": "b",
+          "text": "SaveChangesAsync always sends an UPDATE for every row of the Artworks table."
+        },
+        {
+          "id": "c",
+          "text": "Because the entity was loaded with AsNoTracking(), which saves changes automatically."
+        },
+        {
+          "id": "d",
+          "text": "It does not save anything; the repository must call _context.Update(artwork) before SaveChangesAsync()."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "GetByIdAsync does not use AsNoTracking, so the DbContext keeps a snapshot of the entity. When the service changes Title or Year, SaveChanges compares them with the snapshot and sends an UPDATE only for the changed columns.",
+      "explanation_es": "GetByIdAsync no usa AsNoTracking, así que el DbContext guarda una instantánea de la entidad. Cuando el servicio cambia Title o Year, SaveChanges los compara con la instantánea y envía un UPDATE solo con las columnas modificadas."
+    },
+    {
+      "id": 20,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why does GetPagedAsync use AsNoTracking()?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The list is read-only, so skipping change tracking uses less memory and is faster."
+        },
+        {
+          "id": "b",
+          "text": "Because Include does not work with tracking queries when the query also uses Skip and Take."
+        },
+        {
+          "id": "c",
+          "text": "To avoid loading the Category."
+        },
+        {
+          "id": "d",
+          "text": "Because paged queries cannot be tracked."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The gallery list is never modified and saved. AsNoTracking tells EF Core not to keep snapshots of the returned entities, which reduces work and memory for read-only queries.",
+      "explanation_es": "El listado de la galería nunca se modifica ni se guarda. AsNoTracking le indica a EF Core que no guarde instantáneas de las entidades devueltas, lo que reduce trabajo y memoria en consultas de solo lectura."
+    },
+    {
+      "id": 21,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does the paged query order by CreatedAt and then by Id?\n\n.OrderByDescending(a => a.CreatedAt)\n.ThenBy(a => a.Id)\n.Paginate(page, pageSize)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Several artworks can share a CreatedAt; without a unique tiebreaker, items could repeat or vanish between pages."
+        },
+        {
+          "id": "b",
+          "text": "Because PostgreSQL cannot sort by a timestamp column unless a second column is also given."
+        },
+        {
+          "id": "c",
+          "text": "To show the oldest artworks first, and to break ties by the most recently created Id."
+        },
+        {
+          "id": "d",
+          "text": "Because Skip and Take only work in EF Core when the query has at least two ordering clauses on different columns."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "With Skip/Take, the database must return rows in exactly the same order on every request. If two rows have the same CreatedAt, their order can change, so the Id makes the ordering deterministic.",
+      "explanation_es": "Con Skip/Take, la base de datos debe devolver las filas exactamente en el mismo orden en cada solicitud. Si dos filas tienen el mismo CreatedAt, su orden puede cambiar, así que el Id hace que el ordenamiento sea determinista."
+    },
+    {
+      "id": 22,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "With page = 3 and pageSize = 20, which rows does Paginate return?\n\nreturn query.Skip((page - 1) * pageSize).Take(pageSize);",
+      "options": [
+        {
+          "id": "a",
+          "text": "It skips 40 rows and takes the next 20."
+        },
+        {
+          "id": "b",
+          "text": "It skips 60 rows and takes 20."
+        },
+        {
+          "id": "c",
+          "text": "It skips 20 rows and takes 40."
+        },
+        {
+          "id": "d",
+          "text": "It takes rows 3 to 20."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "(3 - 1) × 20 = 40 rows are skipped, so page 3 contains the rows from position 41 to 60. EF Core translates Skip and Take to OFFSET and LIMIT in PostgreSQL.",
+      "explanation_es": "Se saltan (3 - 1) × 20 = 40 filas, así que la página 3 contiene las filas de la posición 41 a la 60. EF Core traduce Skip y Take a OFFSET y LIMIT en PostgreSQL."
+    },
+    {
+      "id": 23,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does this Include load?\n\n.Include(a => a.MediaFiles.OrderBy(m => m.SortOrder).Take(1))",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the first media file of each artwork (its cover), in the same query."
+        },
+        {
+          "id": "b",
+          "text": "Every media file of each artwork."
+        },
+        {
+          "id": "c",
+          "text": "The first artwork of each media file."
+        },
+        {
+          "id": "d",
+          "text": "Nothing; Include cannot contain OrderBy or Take."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "This is a filtered include (EF Core 5+). It loads just one MediaFile per artwork, the one with the lowest SortOrder, to build CoverThumbnailUrl. It avoids loading every scan and avoids an extra query per artwork (N+1).",
+      "explanation_es": "Es un include filtrado (EF Core 5+). Carga solo un MediaFile por obra, el de menor SortOrder, para construir CoverThumbnailUrl. Evita cargar todos los escaneos y evita una consulta extra por cada obra (N+1)."
+    },
+    {
+      "id": 24,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Why does GetNextSortOrderAsync cast SortOrder to int? inside MaxAsync?\n\nvar maxSortOrder = await _context.MediaFiles\n    .Where(m => m.ArtworkId == artworkId)\n    .MaxAsync(m => (int?)m.SortOrder);\nreturn (maxSortOrder ?? 0) + 1;",
+      "options": [
+        {
+          "id": "a",
+          "text": "With no media yet, MAX returns NULL; materializing NULL into a plain int would throw an exception."
+        },
+        {
+          "id": "b",
+          "text": "Because SortOrder is stored as text in PostgreSQL and must be converted to a number."
+        },
+        {
+          "id": "c",
+          "text": "Because a nullable selector lets PostgreSQL use the (ArtworkId, SortOrder) index, so the query runs faster."
+        },
+        {
+          "id": "d",
+          "text": "Because MaxAsync only accepts nullable types and does not compile with a plain int."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "On an empty set, SQL MAX returns NULL. Materializing NULL into an int throws InvalidOperationException, but into int? it simply becomes null, and ?? 0 turns the first upload into page 1.",
+      "explanation_es": "Sobre un conjunto vacío, MAX en SQL devuelve NULL. Convertir NULL a int lanza InvalidOperationException, pero a int? simplemente queda en null, y ?? 0 hace que la primera subida sea la página 1."
+    },
+    {
+      "id": 25,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why is the index on (ArtworkId, SortOrder) not unique?",
+      "options": [
+        {
+          "id": "a",
+          "text": "During a reorder, two pages can temporarily share a SortOrder; a unique index would reject swapping pages."
+        },
+        {
+          "id": "b",
+          "text": "Because PostgreSQL does not support unique indexes that combine a foreign key with another column of the table."
+        },
+        {
+          "id": "c",
+          "text": "Because unique indexes cannot include a foreign key."
+        },
+        {
+          "id": "d",
+          "text": "Because SortOrder can be null."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The index exists to speed up ordering and MAX(SortOrder). While the rows of a reorder are being updated, two of them can briefly have the same value, so a unique constraint would make the update fail.",
+      "explanation_es": "El índice existe para acelerar el ordenamiento y MAX(SortOrder). Mientras se actualizan las filas de un reordenamiento, dos de ellas pueden tener por un momento el mismo valor, así que una restricción única haría fallar la actualización."
+    },
+    {
+      "id": 26,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does this configuration do for Artwork.CreatedAt?\n\n.Property(a => a.CreatedAt)\n.HasDefaultValueSql(\"CURRENT_TIMESTAMP\")\n.ValueGeneratedOnAdd();",
+      "options": [
+        {
+          "id": "a",
+          "text": "The database sets the date when the row is inserted, and EF Core reads the generated value back."
+        },
+        {
+          "id": "b",
+          "text": "EF Core sets CreatedAt in C# with DateTime.Now on every insert and update, before sending the SQL."
+        },
+        {
+          "id": "c",
+          "text": "The date is updated automatically on every UPDATE."
+        },
+        {
+          "id": "d",
+          "text": "The column cannot store dates."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The column gets DEFAULT CURRENT_TIMESTAMP in the migration. When the CLR value is still the default, EF Core omits it in the INSERT, lets PostgreSQL generate it and reads it back, so the service does not need to set CreatedAt.",
+      "explanation_es": "La columna recibe DEFAULT CURRENT_TIMESTAMP en la migración. Cuando el valor en C# sigue siendo el valor por defecto, EF Core lo omite en el INSERT, deja que PostgreSQL lo genere y lo vuelve a leer, así el servicio no necesita asignar CreatedAt."
+    },
+    {
+      "id": 27,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "AppDbContext inherits from IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>. Why must OnModelCreating call base.OnModelCreating(modelBuilder) first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The base class configures the Identity tables and their keys; skipping it breaks the Identity model."
+        },
+        {
+          "id": "b",
+          "text": "It is only a style convention; Identity configures its own tables when AddEntityFrameworkStores is called."
+        },
+        {
+          "id": "c",
+          "text": "It creates the database."
+        },
+        {
+          "id": "d",
+          "text": "It applies the pending migrations."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "IdentityDbContext defines AspNetUsers, AspNetRoles, AspNetUserRoles and their keys and indexes inside its own OnModelCreating. If the override does not call it, those entities have no keys and EF Core fails when building the model.",
+      "explanation_es": "IdentityDbContext define AspNetUsers, AspNetRoles, AspNetUserRoles y sus claves e índices dentro de su propio OnModelCreating. Si la sobrescritura no lo llama, esas entidades quedan sin claves y EF Core falla al construir el modelo."
+    },
+    {
+      "id": 28,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In this project, when is it safe to run `dotnet ef migrations remove`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only when the last migration has not been applied to the database yet."
+        },
+        {
+          "id": "b",
+          "text": "At any time, to undo the last change in the database."
+        },
+        {
+          "id": "c",
+          "text": "Only after running database update."
+        },
+        {
+          "id": "d",
+          "text": "Never; migrations cannot be removed."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "migrations remove deletes the code of the last migration and updates the model snapshot. If that migration was already applied, first roll the database back with `dotnet ef database update <PreviousMigration>`.",
+      "explanation_es": "migrations remove borra el código de la última migración y actualiza la instantánea del modelo. Si esa migración ya se aplicó, primero hay que revertir la base de datos con `dotnet ef database update <MigraciónAnterior>`."
+    },
+    {
+      "id": 29,
+      "category": "EF Core & PostgreSQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "CategoryRepository checks for duplicates with c.Name.ToLower() == name.ToLower(). What happens with this LINQ in EF Core?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is translated to SQL with LOWER(), so the comparison is case-insensitive and runs in PostgreSQL."
+        },
+        {
+          "id": "b",
+          "text": "It loads every category into memory first, and then compares the lower-case names in C# one by one in a loop."
+        },
+        {
+          "id": "c",
+          "text": "It throws at runtime, because EF Core cannot translate ToLower() to SQL."
+        },
+        {
+          "id": "d",
+          "text": "It still compares case-sensitively, because ToLower runs after the query finishes."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "EF Core translates ToLower() to LOWER() in SQL, so \"Comics\" and \"comics\" are treated as the same name. Applying a function to the column prevents a normal index from being used, but for a small categories table that is fine.",
+      "explanation_es": "EF Core traduce ToLower() a LOWER() en SQL, así que \"Comics\" y \"comics\" se tratan como el mismo nombre. Aplicar una función sobre la columna impide usar un índice normal, pero en una tabla pequeña de categorías no es un problema."
+    },
+    {
+      "id": 30,
+      "category": "Controllers & HTTP",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "With [Route(\"api/[controller]\")] on ArtworksController, what is the base route?",
+      "options": [
+        {
+          "id": "a",
+          "text": "api/artworks"
+        },
+        {
+          "id": "b",
+          "text": "api/ArtworksController"
+        },
+        {
+          "id": "c",
+          "text": "api/controller"
+        },
+        {
+          "id": "d",
+          "text": "artworks/api"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "[controller] is a token replaced by the controller class name without the Controller suffix. Routes are case-insensitive, so api/Artworks and api/artworks both work.",
+      "explanation_es": "[controller] es un token que se reemplaza por el nombre de la clase sin el sufijo Controller. Las rutas no distinguen mayúsculas, así que api/Artworks y api/artworks funcionan igual."
+    },
+    {
+      "id": 31,
+      "category": "Controllers & HTTP",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What happens with GET /api/artworks/abc when the action is declared with [HttpGet(\"{id:guid}\")]?",
+      "options": [
+        {
+          "id": "a",
+          "text": "404 Not Found: the guid route constraint does not match, so no action is selected."
+        },
+        {
+          "id": "b",
+          "text": "400 Bad Request, because [ApiController] reports that abc is not a valid Guid value."
+        },
+        {
+          "id": "c",
+          "text": "500 Internal Server Error, because abc cannot be converted."
+        },
+        {
+          "id": "d",
+          "text": "The action runs with id = Guid.Empty."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Route constraints take part in route matching. abc is not a Guid, so the route does not match and the request ends in 404. Without the constraint, the action would be selected and model binding would fail with 400.",
+      "explanation_es": "Las restricciones de ruta participan en la selección de la ruta. abc no es un Guid, así que la ruta no coincide y la solicitud termina en 404. Sin la restricción, la acción se seleccionaría y el enlace de datos fallaría con un 400."
+    },
+    {
+      "id": 32,
+      "category": "Controllers & HTTP",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does CreatedAtAction(nameof(GetById), new { id = createdArtwork.Id }, createdArtwork) return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "201 Created, a Location header pointing to GET /api/artworks/{id}, and the artwork in the body."
+        },
+        {
+          "id": "b",
+          "text": "200 OK with the created artwork in the body and no extra headers."
+        },
+        {
+          "id": "c",
+          "text": "302 Found, redirecting the client to the GetById action."
+        },
+        {
+          "id": "d",
+          "text": "201 Created with an empty body, and the id of the new artwork sent back to the client in a custom X-Id header."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "CreatedAtAction builds the URL of another action from its name and route values and puts it in the Location header. nameof avoids typing the action name as a string, so renaming the method is safe.",
+      "explanation_es": "CreatedAtAction construye la URL de otra acción a partir de su nombre y sus valores de ruta y la coloca en la cabecera Location. nameof evita escribir el nombre de la acción como string, así renombrar el método es seguro."
+    },
+    {
+      "id": 33,
+      "category": "Controllers & HTTP",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "How does `GetAll([FromQuery] PaginationQuery query)` receive its values?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From the query string, e.g. ?page=2&pageSize=50; missing values keep their defaults."
+        },
+        {
+          "id": "b",
+          "text": "From the JSON body of the GET request, which ASP.NET Core deserializes into PaginationQuery."
+        },
+        {
+          "id": "c",
+          "text": "From the route segments, as in /api/artworks/2/50."
+        },
+        {
+          "id": "d",
+          "text": "From two request headers named Page and PageSize."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "[FromQuery] binds the properties of a complex type from query string parameters by name. Properties not present in the URL keep their initializers (Page = 1, PageSize = 20). Without [FromQuery], [ApiController] would assume the body for a complex type.",
+      "explanation_es": "[FromQuery] enlaza las propiedades de un tipo complejo desde los parámetros de la query string por nombre. Las que no aparecen en la URL conservan su valor inicial (Page = 1, PageSize = 20). Sin [FromQuery], [ApiController] asumiría el cuerpo para un tipo complejo."
+    },
+    {
+      "id": 34,
+      "category": "Controllers & HTTP",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does the upload action need [RequestSizeLimit] to accept a 100 MB scan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kestrel rejects request bodies larger than about 30 MB by default."
+        },
+        {
+          "id": "b",
+          "text": "Because IFormFile can only read 1 MB."
+        },
+        {
+          "id": "c",
+          "text": "Because PostgreSQL limits the size of a row."
+        },
+        {
+          "id": "d",
+          "text": "Because the default limit is 0 bytes."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Kestrel's default MaxRequestBodySize is 30,000,000 bytes. The attribute raises it only for this action (100 MB plus 1 MB for the multipart overhead). Larger requests get 413 Payload Too Large before reaching the controller.",
+      "explanation_es": "El MaxRequestBodySize por defecto de Kestrel es 30.000.000 bytes. El atributo lo aumenta solo para esta acción (100 MB más 1 MB para el margen del multipart). Las solicitudes más grandes reciben 413 Payload Too Large antes de llegar al controlador."
+    },
+    {
+      "id": 35,
+      "category": "Controllers & HTTP",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Both GetPublicContent (route \"{mediaId:guid}/{variant}\") and GetOriginal (route \"{mediaId:guid}/original\") match .../media/{id}/original. Which one runs, and why does GetPublicContent still check for MediaVariant.Original?",
+      "options": [
+        {
+          "id": "a",
+          "text": "GetOriginal, because a literal segment wins; the check exists because the enum also binds from numbers (.../0)."
+        },
+        {
+          "id": "b",
+          "text": "GetPublicContent, because it is declared first in the class; the check is only an extra safety net against typos."
+        },
+        {
+          "id": "c",
+          "text": "No action runs: routing reports an ambiguous match, and the check is there to prevent that error from happening."
+        },
+        {
+          "id": "d",
+          "text": "Each one runs in turn, and the check stops the public action from serving the same file twice."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Routing prefers literal segments over parameters, so /original goes to the admin-only action. Enum binding accepts names and numeric values, and Original is 0, so without the explicit check, /media/{id}/0 would serve the private original anonymously.",
+      "explanation_es": "El enrutamiento prefiere los segmentos literales sobre los parámetros, así que /original va a la acción solo para administradores. El enlace de enums acepta nombres y valores numéricos, y Original vale 0, así que sin la validación explícita /media/{id}/0 serviría el original privado de forma anónima."
+    },
+    {
+      "id": 36,
+      "category": "Controllers & HTTP",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does enableRangeProcessing: true allow in File(content.Content, content.ContentType, enableRangeProcessing: true)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clients can request part of the file with a Range header and get 206 Partial Content."
+        },
+        {
+          "id": "b",
+          "text": "The file is compressed with gzip before it is sent, which reduces the bandwidth for large scans."
+        },
+        {
+          "id": "c",
+          "text": "The file is split automatically into several HTTP responses of equal size."
+        },
+        {
+          "id": "d",
+          "text": "The file is kept in server memory so the next request is served faster."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "With range processing, ASP.NET Core answers Range: bytes=... with only that part and status 206. Browsers and download managers use it to resume large downloads such as 50 MB originals.",
+      "explanation_es": "Con el procesamiento de rangos, ASP.NET Core responde a Range: bytes=... con solo esa parte y el estado 206. Los navegadores y gestores de descargas lo usan para reanudar descargas grandes, como originales de 50 MB."
+    },
+    {
+      "id": 37,
+      "category": "Controllers & HTTP",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Match each Cache-Control value used by the media endpoint with its reason:",
+      "pairs": [
+        {
+          "left": "public, max-age=31536000, immutable",
+          "right": "Thumbnails and previews: a mediaId's files never change."
+        },
+        {
+          "left": "private, no-store",
+          "right": "Originals: shared caches must not keep or serve them to others."
+        }
+      ],
+      "explanation_en": "Each mediaId has new files and they are never modified, so browsers and CDNs can cache variants for a year without revalidating. Originals are admin-only, so they must not be stored by proxies or CDNs that could hand them to other visitors.",
+      "explanation_es": "Cada mediaId tiene archivos nuevos que nunca se modifican, así que los navegadores y las CDN pueden cachear las variantes un año sin revalidar. Los originales son solo para el administrador, así que no deben guardarse en proxies o CDN que podrían entregárselos a otros visitantes."
+    },
+    {
+      "id": 38,
+      "category": "Controllers & HTTP",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which status code does DELETE /api/artworks/{id} return when it succeeds?",
+      "options": [
+        {
+          "id": "a",
+          "text": "204 No Content"
+        },
+        {
+          "id": "b",
+          "text": "200 OK with the deleted artwork"
+        },
+        {
+          "id": "c",
+          "text": "202 Accepted"
+        },
+        {
+          "id": "d",
+          "text": "201 Created"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The action returns NoContent(): the deletion worked and there is nothing to send back. If the artwork does not exist, the service throws ArtworkNotFoundException and the middleware returns 404.",
+      "explanation_es": "La acción devuelve NoContent(): el borrado funcionó y no hay nada que devolver. Si la obra no existe, el servicio lanza ArtworkNotFoundException y el middleware devuelve 404."
+    },
+    {
+      "id": 39,
+      "category": "Validation & Error Handling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What happens when ValidateAndThrowAsync finds an invalid CreateArtworkRequest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It throws ValidationException, and ExceptionMiddleware turns it into 400 with ValidationProblemDetails."
+        },
+        {
+          "id": "b",
+          "text": "It returns false, and the service keeps going and saves the artwork anyway."
+        },
+        {
+          "id": "c",
+          "text": "Nothing happens in the service, because [ApiController] already returned 400 before the action was called."
+        },
+        {
+          "id": "d",
+          "text": "It logs a warning with the errors and saves the artwork with default values."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The service validates first and throws. The middleware catches ValidationException, groups the errors by property name and writes a 400 response with the standard validation problem format.",
+      "explanation_es": "El servicio valida primero y lanza la excepción. El middleware captura ValidationException, agrupa los errores por nombre de propiedad y escribe una respuesta 400 con el formato estándar de problemas de validación."
+    },
+    {
+      "id": 40,
+      "category": "Validation & Error Handling",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does Cascade(CascadeMode.Stop) change in RuleFor(x => x.Title).Cascade(CascadeMode.Stop).ValidTitle()?",
+      "options": [
+        {
+          "id": "a",
+          "text": "After the first failing rule for Title, the remaining rules for Title are not evaluated."
+        },
+        {
+          "id": "b",
+          "text": "Validation stops for every property of the request as soon as the first error is found in any of them."
+        },
+        {
+          "id": "c",
+          "text": "Validation errors are thrown as separate exceptions."
+        },
+        {
+          "id": "d",
+          "text": "The rules run in reverse order."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Without it, an empty title could report both \"must not be empty\" and later rules (and Must(title => title.Trim()...) could even run on invalid input). With Stop, each property reports only its first problem. Other properties are still validated.",
+      "explanation_es": "Sin esto, un título vacío podría reportar \"no debe estar vacío\" y además las reglas siguientes (y Must(title => title.Trim()...) podría incluso ejecutarse con una entrada inválida). Con Stop, cada propiedad reporta solo su primer problema. Las demás propiedades se siguen validando."
+    },
+    {
+      "id": 41,
+      "category": "Validation & Error Handling",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Legacy Archive validates in two layers. Match each check with where it happens:",
+      "pairs": [
+        {
+          "left": "Title is not empty and has at most 200 characters",
+          "right": "FluentValidation validator (shape of the request)."
+        },
+        {
+          "left": "The CategoryId exists in the database",
+          "right": "Service (consistency with the data)."
+        }
+      ],
+      "explanation_en": "Validators check the request on its own, without touching the database. Services check rules that depend on stored data, such as an existing category, and throw domain exceptions like CategoryNotFoundException (404).",
+      "explanation_es": "Los validadores revisan la solicitud por sí sola, sin tocar la base de datos. Los servicios revisan reglas que dependen de los datos guardados, como que la categoría exista, y lanzan excepciones de dominio como CategoryNotFoundException (404)."
+    },
+    {
+      "id": 42,
+      "category": "Validation & Error Handling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In ExceptionMiddleware, what kind of expression maps exceptions to status codes?\n\nvar statusCode = exception switch\n{\n    CategoryNotFoundException => StatusCodes.Status404NotFound,\n    CategoryInUseException => StatusCodes.Status409Conflict,\n    _ => StatusCodes.Status500InternalServerError\n};",
+      "options": [
+        {
+          "id": "a",
+          "text": "A switch expression with type patterns; _ is the discard that matches anything else."
+        },
+        {
+          "id": "b",
+          "text": "A traditional switch statement that compares the exception names as strings."
+        },
+        {
+          "id": "c",
+          "text": "A dictionary lookup from exception type to status code, built once when the middleware starts."
+        },
+        {
+          "id": "d",
+          "text": "A chain of catch blocks in the middleware, one for each type of exception."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Each arm matches if the exception is of that type, and the first match wins. The discard _ handles every unexpected exception as 500. Adding a new domain exception only needs one more arm.",
+      "explanation_es": "Cada rama coincide si la excepción es de ese tipo, y gana la primera coincidencia. El descarte _ maneja cualquier excepción inesperada como 500. Agregar una nueva excepción de dominio solo requiere una rama más."
+    },
+    {
+      "id": 43,
+      "category": "Validation & Error Handling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why does the middleware return \"An unexpected error occurred.\" for 500 errors instead of exception.Message?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Internal details like SQL errors, paths or stack traces must not leak to clients; they are logged."
+        },
+        {
+          "id": "b",
+          "text": "Because exception.Message is always empty for exceptions that are not thrown by the application code."
+        },
+        {
+          "id": "c",
+          "text": "Because ProblemDetails can only hold a short, fixed message in Detail."
+        },
+        {
+          "id": "d",
+          "text": "To keep the response small, since 500 errors are sent very often."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Unexpected exceptions may reveal implementation details useful to an attacker. The middleware logs the full exception with LogError and returns a generic message. Expected domain errors (404, 409) are safe to show because their messages were written for the client.",
+      "explanation_es": "Las excepciones inesperadas pueden revelar detalles de implementación útiles para un atacante. El middleware registra la excepción completa con LogError y devuelve un mensaje genérico. Los errores de dominio esperados (404, 409) se pueden mostrar porque sus mensajes se escribieron para el cliente."
+    },
+    {
+      "id": 44,
+      "category": "Validation & Error Handling",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "app.UseMiddleware<ExceptionMiddleware>() is registered before UseAuthentication and MapControllers so that it can catch exceptions thrown later in the pipeline.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "Middleware wraps everything registered after it. Because ExceptionMiddleware awaits _next(context) inside a try block, an exception from a controller or a service bubbles up to it and becomes a ProblemDetails response.",
+      "explanation_es": "El middleware envuelve todo lo que se registra después de él. Como ExceptionMiddleware espera _next(context) dentro de un try, una excepción de un controlador o un servicio sube hasta él y se convierte en una respuesta ProblemDetails."
+    },
+    {
+      "id": 45,
+      "category": "Validation & Error Handling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does `?? throw` do in this line?\n\nvar artwork = await _repository.GetByIdAsync(id) ?? throw new ArtworkNotFoundException(id);",
+      "options": [
+        {
+          "id": "a",
+          "text": "If GetByIdAsync returns null, the exception is thrown; otherwise artwork gets the result."
+        },
+        {
+          "id": "b",
+          "text": "It throws when the artwork is not null, to stop duplicates from being created."
+        },
+        {
+          "id": "c",
+          "text": "It catches any exception thrown by GetByIdAsync and replaces it with an ArtworkNotFoundException."
+        },
+        {
+          "id": "d",
+          "text": "It runs the query a second time when the first attempt returns null."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Since C# 7, throw can be used as an expression on the right side of ??. It is a compact way to combine a null check with an exception, and afterwards the compiler knows that artwork is not null.",
+      "explanation_es": "Desde C# 7, throw puede usarse como expresión en el lado derecho de ??. Es una forma compacta de combinar la validación de null con una excepción, y después el compilador sabe que artwork no es null."
+    },
+    {
+      "id": 46,
+      "category": "Validation & Error Handling",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does ReorderMediaRequestValidator check that there are no duplicates, and the service checks existingIds.SetEquals(request.MediaIds)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The validator rejects a malformed list on its own; the service checks it against the artwork's media in the database."
+        },
+        {
+          "id": "b",
+          "text": "The two checks do the same thing; the service repeats the validator's check only as a backup in case the validator was skipped."
+        },
+        {
+          "id": "c",
+          "text": "SetEquals already detects duplicates, so the validator rule is never actually reached."
+        },
+        {
+          "id": "d",
+          "text": "Because FluentValidation cannot compare two lists, so the service has to repeat the check."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Distinct().Count() == ids.Count only needs the request. SetEquals compares the ids with the media stored for the artwork, ignoring order: it fails if an id is missing, extra or belongs to another artwork. The result is a 400 InvalidMediaOrderException.",
+      "explanation_es": "Distinct().Count() == ids.Count solo necesita la solicitud. SetEquals compara los ids con los medios guardados de la obra, sin importar el orden: falla si falta un id, sobra uno o pertenece a otra obra. El resultado es un 400 por InvalidMediaOrderException."
+    },
+    {
+      "id": 47,
+      "category": "Validation & Error Handling",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which status code does the API return when you try to delete a category that still has artworks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "409 Conflict"
+        },
+        {
+          "id": "b",
+          "text": "404 Not Found"
+        },
+        {
+          "id": "c",
+          "text": "400 Bad Request"
+        },
+        {
+          "id": "d",
+          "text": "500 Internal Server Error"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The service checks HasArtworksAsync and throws CategoryInUseException, which the middleware maps to 409: the request is valid, but it conflicts with the current state of the data.",
+      "explanation_es": "El servicio revisa HasArtworksAsync y lanza CategoryInUseException, que el middleware convierte en 409: la solicitud es válida, pero entra en conflicto con el estado actual de los datos."
+    },
+    {
+      "id": 48,
+      "category": "Authentication & Authorization",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does the fallback authorization policy do in Legacy Archive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Endpoints without any [Authorize] or [AllowAnonymous] attribute require an authenticated Admin."
+        },
+        {
+          "id": "b",
+          "text": "It allows anonymous access to every endpoint, and only actions marked with [Authorize] require a token."
+        },
+        {
+          "id": "c",
+          "text": "It is used only when the JWT is invalid."
+        },
+        {
+          "id": "d",
+          "text": "It redirects users to a login page."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "This makes the API secure by default: a new endpoint without attributes is protected. Public endpoints must opt out explicitly with [AllowAnonymous], so forgetting an attribute causes a 401 instead of a security hole.",
+      "explanation_es": "Esto hace que la API sea segura por defecto: un endpoint nuevo sin atributos queda protegido. Los endpoints públicos deben excluirse explícitamente con [AllowAnonymous], así que olvidar un atributo provoca un 401 en lugar de un agujero de seguridad."
+    },
+    {
+      "id": 49,
+      "category": "Authentication & Authorization",
+      "type": "matching",
+      "difficulty": 2,
+      "question": "Match each status code with the situation in the API:",
+      "pairs": [
+        {
+          "left": "401 Unauthorized",
+          "right": "Missing, invalid or expired token."
+        },
+        {
+          "left": "403 Forbidden",
+          "right": "Valid token, but the user lacks the Admin role."
+        }
+      ],
+      "explanation_en": "401 means the API does not know who you are (authentication failed). 403 means it knows who you are, but you are not allowed to do that (authorization failed).",
+      "explanation_es": "401 significa que la API no sabe quién eres (falló la autenticación). 403 significa que sabe quién eres, pero no tienes permiso para hacer eso (falló la autorización)."
+    },
+    {
+      "id": 50,
+      "category": "Authentication & Authorization",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "app.UseAuthorization() must be added after app.UseAuthentication().",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "Authentication reads the bearer token and builds HttpContext.User. Authorization then checks that user's roles against the policy. In the wrong order, every user would look anonymous to the authorization middleware.",
+      "explanation_es": "La autenticación lee el token bearer y construye HttpContext.User. Después, la autorización compara los roles de ese usuario con la política. En el orden incorrecto, todos los usuarios parecerían anónimos para el middleware de autorización."
+    },
+    {
+      "id": 51,
+      "category": "Authentication & Authorization",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does the login return the same InvalidCredentialsException for an unknown email, a wrong password and a locked account?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To prevent user enumeration: an attacker cannot learn which emails exist or are locked."
+        },
+        {
+          "id": "b",
+          "text": "Because ASP.NET Core Identity cannot tell these three cases apart when it checks the credentials."
+        },
+        {
+          "id": "c",
+          "text": "To make the code shorter."
+        },
+        {
+          "id": "d",
+          "text": "Because all three cases are the same error in HTTP."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Different messages would let anyone test emails and learn which accounts exist. The client always receives 401, while the server logs lockouts for the administrator.",
+      "explanation_es": "Mensajes distintos permitirían a cualquiera probar emails y descubrir qué cuentas existen. El cliente siempre recibe 401, mientras que el servidor registra los bloqueos para el administrador."
+    },
+    {
+      "id": 52,
+      "category": "Authentication & Authorization",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "With the Identity options in this project, what happens after 5 wrong passwords for the admin account?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The account is locked for 15 minutes, and logins fail even with the correct password."
+        },
+        {
+          "id": "b",
+          "text": "The account is deleted, and the administrator has to be seeded again."
+        },
+        {
+          "id": "c",
+          "text": "The password is reset to the value stored in User Secrets."
+        },
+        {
+          "id": "d",
+          "text": "Nothing; Identity only counts failed attempts when a rate limit per IP address is configured."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "AccessFailedAsync increments the counter on each wrong password and locks the account when it reaches MaxFailedAccessAttempts = 5, for DefaultLockoutTimeSpan = 15 minutes. A successful login calls ResetAccessFailedCountAsync.",
+      "explanation_es": "AccessFailedAsync incrementa el contador con cada contraseña incorrecta y bloquea la cuenta al llegar a MaxFailedAccessAttempts = 5, durante DefaultLockoutTimeSpan = 15 minutos. Un inicio de sesión correcto llama a ResetAccessFailedCountAsync."
+    },
+    {
+      "id": 53,
+      "category": "Authentication & Authorization",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "Because the JWT is signed, its claims (email, role, user id) are encrypted and cannot be read by the client.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "A signed JWT is only protected against tampering: the header and payload are Base64Url-encoded and anyone can decode them. Never put secrets in a token. The signature (HMAC-SHA256 with the signing key) proves the server issued it and nobody changed it.",
+      "explanation_es": "Un JWT firmado solo está protegido contra modificaciones: la cabecera y el contenido están codificados en Base64Url y cualquiera puede decodificarlos. Nunca hay que poner secretos en un token. La firma (HMAC-SHA256 con la clave de firma) demuestra que el servidor lo emitió y que nadie lo cambió."
+    },
+    {
+      "id": 54,
+      "category": "Authentication & Authorization",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does ChangePassword take the user id from the token with User.FindFirstValue(JwtRegisteredClaimNames.Sub) instead of from the request body?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A client could send another user's id in the body (IDOR); the token's sub claim is signed by the server."
+        },
+        {
+          "id": "b",
+          "text": "Because a request body cannot contain a Guid; only route values can."
+        },
+        {
+          "id": "c",
+          "text": "Because reading the token is faster than deserializing the request body."
+        },
+        {
+          "id": "d",
+          "text": "Because Identity's ChangePasswordAsync only accepts user ids that come from claims, not from JSON bodies."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "IDOR (insecure direct object reference) happens when the server trusts an id sent by the client. The sub claim cannot be changed without breaking the signature, so the password always changes for the logged-in user.",
+      "explanation_es": "IDOR (referencia directa insegura a objetos) ocurre cuando el servidor confía en un id enviado por el cliente. El claim sub no se puede cambiar sin romper la firma, así que la contraseña siempre cambia para el usuario que inició sesión."
+    },
+    {
+      "id": 55,
+      "category": "Authentication & Authorization",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Why does the JWT configuration set options.MapInboundClaims = false and RoleClaimType = \"role\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To keep short claim names (sub, role) instead of long ClaimTypes URIs, so sub lookups and roles work."
+        },
+        {
+          "id": "b",
+          "text": "To skip token validation for the endpoints that are marked with [AllowAnonymous]."
+        },
+        {
+          "id": "c",
+          "text": "To encrypt the claims inside the token, so the client cannot read the role or the email address that it contains."
+        },
+        {
+          "id": "d",
+          "text": "To make tokens last longer by skipping the check of their expiration date."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "By default the JWT handler renames inbound claims (for example sub → ClaimTypes.NameIdentifier). Turning that off keeps the names the server issued, and RoleClaimType tells ASP.NET Core which claim [Authorize(Roles = \"Admin\")] and the fallback policy should read.",
+      "explanation_es": "Por defecto, el manejador JWT renombra los claims entrantes (por ejemplo sub → ClaimTypes.NameIdentifier). Desactivarlo conserva los nombres que emitió el servidor, y RoleClaimType le indica a ASP.NET Core qué claim deben leer [Authorize(Roles = \"Admin\")] y la política por defecto."
+    },
+    {
+      "id": 56,
+      "category": "Authentication & Authorization",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "The project sets ClockSkew = TimeSpan.FromSeconds(30). What is the default ClockSkew, and why reduce it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 minutes; reducing it makes expired tokens stop working closer to their real expiry."
+        },
+        {
+          "id": "b",
+          "text": "0 seconds; it was raised to 30 so small clock drifts between servers do not reject valid tokens."
+        },
+        {
+          "id": "c",
+          "text": "1 hour; it was reduced so the server keeps fewer tokens in memory."
+        },
+        {
+          "id": "d",
+          "text": "1 day; HS256 signatures require a clock skew below one minute."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "ClockSkew tolerates small clock differences between servers. With the default, a token that expired at 10:00 is still accepted until 10:05. With 30 seconds, the 60-minute expiration is respected almost exactly.",
+      "explanation_es": "ClockSkew tolera pequeñas diferencias de reloj entre servidores. Con el valor por defecto, un token que venció a las 10:00 se sigue aceptando hasta las 10:05. Con 30 segundos, el vencimiento de 60 minutos se respeta casi exactamente."
+    },
+    {
+      "id": 57,
+      "category": "Authentication & Authorization",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "How are user passwords stored by ASP.NET Core Identity in this project?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As a salted hash (PBKDF2), never as plain text."
+        },
+        {
+          "id": "b",
+          "text": "Encrypted with the JWT signing key."
+        },
+        {
+          "id": "c",
+          "text": "As plain text in the AspNetUsers table."
+        },
+        {
+          "id": "d",
+          "text": "In User Secrets."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "UserManager hashes passwords with a random salt and many iterations of PBKDF2. Login uses CheckPasswordAsync, which hashes the attempt and compares; the original password can never be recovered from the database.",
+      "explanation_es": "UserManager aplica un hash a las contraseñas con una sal aleatoria y muchas iteraciones de PBKDF2. El inicio de sesión usa CheckPasswordAsync, que aplica el hash al intento y compara; la contraseña original nunca puede recuperarse desde la base de datos."
+    },
+    {
+      "id": 58,
+      "category": "Authentication & Authorization",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Known limitation 1 says issued tokens cannot be revoked. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "JWTs are stateless: the server checks signature and expiry without a database, so they stay valid until expiry."
+        },
+        {
+          "id": "b",
+          "text": "Because Identity deletes every issued token from its tables after 60 minutes."
+        },
+        {
+          "id": "c",
+          "text": "Because the signing key changes on every request, so the server can no longer find the tokens it issued earlier."
+        },
+        {
+          "id": "d",
+          "text": "Because tokens are stored in browser cookies, which the server cannot delete."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Statelessness is what makes JWTs fast and scalable, but it means a password change does not invalidate tokens already issued. The usual fix is short-lived access tokens plus refresh tokens stored server-side that can be revoked.",
+      "explanation_es": "No tener estado es lo que hace a los JWT rápidos y escalables, pero significa que un cambio de contraseña no invalida los tokens ya emitidos. La solución habitual son tokens de acceso de corta duración más refresh tokens guardados en el servidor que sí se pueden revocar."
+    },
+    {
+      "id": 59,
+      "category": "File Upload & Image Processing",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does ImageSharpProcessor decode the image instead of trusting the file extension?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The user picks the extension; decoding proves the content is an image, so a renamed PDF is rejected."
+        },
+        {
+          "id": "b",
+          "text": "Because Path.GetExtension does not recognize upper-case extensions such as .JPG, so they would be rejected."
+        },
+        {
+          "id": "c",
+          "text": "Because decoding the image first is faster than checking the extension."
+        },
+        {
+          "id": "d",
+          "text": "Because PostgreSQL needs the decoded pixels to store the real content type."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The extension whitelist is only a first filter. If ImageSharp cannot read the content it throws ImageFormatException, which the processor converts into InvalidImageException (400).",
+      "explanation_es": "La lista blanca de extensiones es solo un primer filtro. Si ImageSharp no puede leer el contenido lanza ImageFormatException, que el procesador convierte en InvalidImageException (400)."
+    },
+    {
+      "id": 60,
+      "category": "File Upload & Image Processing",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Why does the processor call Image.IdentifyAsync and check width × height before Image.LoadAsync?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IdentifyAsync reads only the header, so a decompression bomb is rejected before its pixels use memory."
+        },
+        {
+          "id": "b",
+          "text": "Because LoadAsync cannot read TIFF files, so IdentifyAsync first converts them to a format it can decode."
+        },
+        {
+          "id": "c",
+          "text": "Because reading the header first makes generating the thumbnail faster."
+        },
+        {
+          "id": "d",
+          "text": "Because IdentifyAsync converts the image to WebP before it is fully loaded."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "A compressed image can declare enormous dimensions; decoding it would need about 4 bytes per pixel and could exhaust the server's memory. Reading only the header first allows rejecting images above 150 megapixels cheaply.",
+      "explanation_es": "Una imagen comprimida puede declarar dimensiones enormes; decodificarla necesitaría unos 4 bytes por píxel y podría agotar la memoria del servidor. Leer primero solo la cabecera permite rechazar barato las imágenes de más de 150 megapíxeles."
+    },
+    {
+      "id": 61,
+      "category": "File Upload & Image Processing",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Why is the multiplication written as (long)info.Width * info.Height?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Width and Height are int; their product can exceed int.MaxValue and overflow to a wrong value."
+        },
+        {
+          "id": "b",
+          "text": "Because MaxPixels is declared as a string and must be compared as text."
+        },
+        {
+          "id": "c",
+          "text": "Because multiplying two long values is faster than multiplying two int values on 64-bit processors."
+        },
+        {
+          "id": "d",
+          "text": "It makes no difference; an int product would give exactly the same result."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "50,000 × 50,000 = 2,500,000,000, which is larger than int.MaxValue (2,147,483,647). In an unchecked context it would wrap around and could pass the size check. Casting one operand to long makes the whole multiplication use 64 bits.",
+      "explanation_es": "50.000 × 50.000 = 2.500.000.000, que es mayor que int.MaxValue (2.147.483.647). En un contexto sin verificación el valor daría la vuelta y podría pasar el control de tamaño. Convertir un operando a long hace que toda la multiplicación use 64 bits."
+    },
+    {
+      "id": 62,
+      "category": "File Upload & Image Processing",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why does the processor set source.Position = 0 after IdentifyAsync?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IdentifyAsync already read part of the stream, so it is rewound before LoadAsync."
+        },
+        {
+          "id": "b",
+          "text": "To clear the stream content after the header has been read."
+        },
+        {
+          "id": "c",
+          "text": "To close the stream so LoadAsync can open the file again."
+        },
+        {
+          "id": "d",
+          "text": "To skip the file header, so LoadAsync only reads the pixels."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Reading a stream moves its position forward. FileStream is seekable, so setting Position back to 0 lets the same stream be read again from the beginning.",
+      "explanation_es": "Leer un stream mueve su posición hacia adelante. FileStream permite desplazarse (seekable), así que volver Position a 0 permite leer el mismo stream otra vez desde el principio."
+    },
+    {
+      "id": 63,
+      "category": "File Upload & Image Processing",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "LocalFileStorage builds paths with Path.GetFullPath(Path.Combine(_rootPath, relativePath)) and then checks StartsWith(_rootPath + Path.DirectorySeparatorChar). What does this protect against?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Path traversal: ../ or absolute paths cannot escape the root, and the separator blocks sibling folders."
+        },
+        {
+          "id": "b",
+          "text": "Uploading files larger than 100 MB, by checking the length of the final path."
+        },
+        {
+          "id": "c",
+          "text": "Files with upper-case extensions, which Windows would store in another folder."
+        },
+        {
+          "id": "d",
+          "text": "Two uploads with the same original file name overwriting each other's scans inside the same media folder on disk."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "GetFullPath resolves .. segments, and Path.Combine ignores the root when the second path is absolute. Checking the final full path against the root plus a separator makes sure every file stays inside the storage folder.",
+      "explanation_es": "GetFullPath resuelve los segmentos .., y Path.Combine ignora la raíz cuando la segunda ruta es absoluta. Comparar la ruta final con la raíz más un separador garantiza que todos los archivos queden dentro de la carpeta de almacenamiento."
+    },
+    {
+      "id": 64,
+      "category": "File Upload & Image Processing",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does an upload delete the database row first and the folder second when removing a scan, and log a warning if the folder deletion fails?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Orphaned files can be cleaned later, but a database row pointing to deleted files would be lost data."
+        },
+        {
+          "id": "b",
+          "text": "Because the folder on disk cannot be deleted while a database row still references any of the files inside it."
+        },
+        {
+          "id": "c",
+          "text": "Because Cascade deletes the folder automatically."
+        },
+        {
+          "id": "d",
+          "text": "To make the request faster."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Disk and database cannot share a transaction. Choosing the order decides which failure is acceptable: leftover files are harmless and recoverable, while rows that point to missing scans would break the archive.",
+      "explanation_es": "El disco y la base de datos no pueden compartir una transacción. Elegir el orden decide qué falla es aceptable: los archivos sobrantes son inofensivos y recuperables, mientras que filas que apuntan a escaneos inexistentes romperían el archivo."
+    },
+    {
+      "id": 65,
+      "category": "File Upload & Image Processing",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In MediaService.UploadAsync, what does the catch block do?\n\ncatch\n{\n    try { await _fileStorage.DeleteFolderAsync(folder); }\n    catch (Exception cleanupEx) { _logger.LogWarning(cleanupEx, \"...\"); }\n    throw;\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "A compensating action: it deletes the files already written and rethrows the original exception."
+        },
+        {
+          "id": "b",
+          "text": "It hides the error from the client and returns a successful response."
+        },
+        {
+          "id": "c",
+          "text": "It retries the whole upload once before giving up."
+        },
+        {
+          "id": "d",
+          "text": "It rolls back the database transaction that saved the media row, and then rethrows the exception."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "If anything fails after the files are saved (processing, insert), the media folder is removed so no half-uploaded files remain. A cleanup failure is only logged, and throw; rethrows the original error with its stack trace so the middleware can answer correctly.",
+      "explanation_es": "Si algo falla después de guardar los archivos (procesamiento, inserción), se borra la carpeta del medio para que no queden archivos a medio subir. Un fallo en la limpieza solo se registra, y throw; vuelve a lanzar el error original con su traza para que el middleware responda correctamente."
+    },
+    {
+      "id": 66,
+      "category": "File Upload & Image Processing",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why does LocalFileStorage open new files with FileMode.CreateNew?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It throws if the file already exists, so an archived scan can never be overwritten."
+        },
+        {
+          "id": "b",
+          "text": "It appends the new data at the end of the file if it already exists."
+        },
+        {
+          "id": "c",
+          "text": "It creates the file in memory and writes it to disk when disposed."
+        },
+        {
+          "id": "d",
+          "text": "It replaces the existing file with the new content without an error."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Every media gets a new Guid folder, so the file should never exist. CreateNew turns an unexpected collision into an error instead of silently replacing archived data.",
+      "explanation_es": "Cada medio recibe una carpeta con un Guid nuevo, así que el archivo nunca debería existir. CreateNew convierte una colisión inesperada en un error en lugar de reemplazar en silencio datos archivados."
+    },
+    {
+      "id": 67,
+      "category": "File Upload & Image Processing",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "question": "Which are reasons to generate thumbnail and preview variants in WebP? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browsers cannot display TIFF originals."
+        },
+        {
+          "id": "b",
+          "text": "Serving 50 MB originals in a gallery grid would be too slow."
+        },
+        {
+          "id": "c",
+          "text": "WebP files cannot be downloaded by visitors."
+        },
+        {
+          "id": "d",
+          "text": "PostgreSQL can only store WebP files."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b"
+      ],
+      "select_count": 2,
+      "explanation_en": "The gallery needs small, browser-friendly images: 400 px thumbnails for grids and 1600 px previews for full-screen viewing. The archival original stays untouched for the administrator.",
+      "explanation_es": "La galería necesita imágenes pequeñas y compatibles con el navegador: miniaturas de 400 px para las cuadrículas y vistas previas de 1600 px para pantalla completa. El original de archivo queda intacto para el administrador."
+    },
+    {
+      "id": 68,
+      "category": "Async, Streams & Resources",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does `await using var stream = file.OpenReadStream();` do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disposes the stream asynchronously with DisposeAsync() when the method ends."
+        },
+        {
+          "id": "b",
+          "text": "Opens the stream on a background thread."
+        },
+        {
+          "id": "c",
+          "text": "Reads the whole file into memory."
+        },
+        {
+          "id": "d",
+          "text": "Keeps the stream open after the request ends."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "await using works with IAsyncDisposable. The declaration form disposes the stream at the end of the enclosing scope, even if an exception is thrown, without blocking a thread during cleanup.",
+      "explanation_es": "await using funciona con IAsyncDisposable. La forma de declaración libera el stream al final del ámbito que lo contiene, aunque se lance una excepción, sin bloquear un hilo durante la limpieza."
+    },
+    {
+      "id": 69,
+      "category": "Async, Streams & Resources",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Where does the CancellationToken parameter of a controller action come from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is bound automatically to HttpContext.RequestAborted, cancelled when the client disconnects."
+        },
+        {
+          "id": "b",
+          "text": "The client must send it in a request header named Cancellation-Token, or it is CancellationToken.None."
+        },
+        {
+          "id": "c",
+          "text": "It must be registered in dependency injection as a scoped service."
+        },
+        {
+          "id": "d",
+          "text": "It is always CancellationToken.None unless the client asks to cancel."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "When the client closes the connection, the token is cancelled. Passing it down to EF Core, file and ImageSharp calls lets the server stop work nobody is waiting for. Known limitation 7 notes that only the media endpoints do this so far.",
+      "explanation_es": "Cuando el cliente cierra la conexión, el token se cancela. Pasarlo a las llamadas de EF Core, archivos e ImageSharp permite que el servidor detenga trabajo que nadie está esperando. La limitación conocida 7 indica que por ahora solo lo hacen los endpoints de medios."
+    },
+    {
+      "id": 70,
+      "category": "Async, Streams & Resources",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "OpenReadAsync returns Task.FromResult(stream), and DeleteFolderAsync returns Task.CompletedTask. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The interface is async for future storages like S3, but this implementation finishes synchronously."
+        },
+        {
+          "id": "b",
+          "text": "To run the file operations on a background thread from the thread pool, so the request is not blocked."
+        },
+        {
+          "id": "c",
+          "text": "Because a method that returns Task<Stream> cannot be marked async."
+        },
+        {
+          "id": "d",
+          "text": "To make the methods cancel automatically when the request is aborted."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "IFileStorage is designed for storage that may need network I/O. LocalFileStorage does its work immediately, so instead of marking the method async with nothing to await, it returns a completed Task.",
+      "explanation_es": "IFileStorage está pensada para almacenamientos que pueden necesitar E/S de red. LocalFileStorage hace su trabajo de inmediato, así que en lugar de marcar el método como async sin nada que esperar, devuelve una Task ya completada."
+    },
+    {
+      "id": 71,
+      "category": "Async, Streams & Resources",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why does the upload copy the request stream to disk with CopyToAsync instead of reading the file into a byte[] first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Streaming copies the file in small buffers, so memory stays low even for 100 MB scans."
+        },
+        {
+          "id": "b",
+          "text": "Because .NET cannot write a byte array larger than 2 MB to disk with a single asynchronous call."
+        },
+        {
+          "id": "c",
+          "text": "Because CopyToAsync compresses the file while it copies it to disk."
+        },
+        {
+          "id": "d",
+          "text": "Because IFormFile does not expose the Length needed to create a byte array."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Loading the whole file into memory would use 100 MB per concurrent upload. Copying from stream to stream moves the data through a small buffer, so memory stays roughly constant regardless of the file size.",
+      "explanation_es": "Cargar todo el archivo en memoria usaría 100 MB por cada subida simultánea. Copiar de stream a stream mueve los datos a través de un búfer pequeño, así la memoria se mantiene casi constante sin importar el tamaño del archivo."
+    },
+    {
+      "id": 72,
+      "category": "Async, Streams & Resources",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "Known limitation 2 (duplicate page numbers) happens because two uploads can read the same MAX(SortOrder) before either one inserts its row.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "This is a race condition: both requests compute MAX + 1 and get the same value. The fixes would be a lock, a transaction with the right isolation level, or a unique constraint with retry. The project accepts it because the frontend will upload sequentially.",
+      "explanation_es": "Es una condición de carrera: ambas solicitudes calculan MAX + 1 y obtienen el mismo valor. Las soluciones serían un bloqueo, una transacción con el nivel de aislamiento adecuado o una restricción única con reintento. El proyecto lo acepta porque el frontend subirá los archivos de forma secuencial."
+    },
+    {
+      "id": 73,
+      "category": "C# Features in the Project",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does the required keyword mean in UploadMediaRequest?\n\npublic required Stream Content { get; init; }\npublic required string FileName { get; init; }",
+      "options": [
+        {
+          "id": "a",
+          "text": "The compiler forces every object initializer to set Content and FileName."
+        },
+        {
+          "id": "b",
+          "text": "The properties are validated at runtime by FluentValidation."
+        },
+        {
+          "id": "c",
+          "text": "The properties cannot be null in the database."
+        },
+        {
+          "id": "d",
+          "text": "The properties can be changed at any time."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "required members (C# 11) must be assigned when the object is created; forgetting one is a compile-time error. init allows setting them only during initialization, so the request becomes immutable afterwards.",
+      "explanation_es": "Los miembros required (C# 11) deben asignarse al crear el objeto; olvidar uno es un error de compilación. init permite asignarlos solo durante la inicialización, así la solicitud queda inmutable después."
+    },
+    {
+      "id": 74,
+      "category": "C# Features in the Project",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why is ImageProcessingResult declared as a record?\n\npublic record ImageProcessingResult(int Width, int Height, byte[] Thumbnail, byte[] Preview);",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a concise, immutable data carrier with generated constructor, properties, equality and ToString."
+        },
+        {
+          "id": "b",
+          "text": "Because records are mapped automatically by EF Core to their own table, so the result is saved for later."
+        },
+        {
+          "id": "c",
+          "text": "Because records process byte arrays faster than classes do."
+        },
+        {
+          "id": "d",
+          "text": "Because a method cannot return a class that has more than two properties."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "A positional record turns its parameters into public init-only properties. It is ideal for results that only carry data from one layer to another, such as the processed image variants and their dimensions.",
+      "explanation_es": "Un record posicional convierte sus parámetros en propiedades públicas de solo inicialización. Es ideal para resultados que solo transportan datos de una capa a otra, como las variantes procesadas y sus dimensiones."
+    },
+    {
+      "id": 75,
+      "category": "C# Features in the Project",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does Artwork declare its navigation property as `public Category Category { get; set; } = null!;`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With nullable reference types, null! silences the warning for a property EF Core fills when loaded."
+        },
+        {
+          "id": "b",
+          "text": "It sets Category to null permanently, so the category must always be loaded afterwards with a separate query."
+        },
+        {
+          "id": "c",
+          "text": "It throws a NullReferenceException at runtime if Category is still null."
+        },
+        {
+          "id": "d",
+          "text": "It makes the Category relationship optional in the database schema."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The ! (null-forgiving) operator tells the compiler \"trust me, this will not be null when used\". Every artwork has a category, but the value only exists after EF Core loads it, for example with Include.",
+      "explanation_es": "El operador ! (null-forgiving) le dice al compilador \"confía, esto no será null cuando se use\". Toda obra tiene una categoría, pero el valor solo existe después de que EF Core la carga, por ejemplo con Include."
+    },
+    {
+      "id": 76,
+      "category": "C# Features in the Project",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why is MediaRules.AllowedExtensions static readonly instead of const?",
+      "options": [
+        {
+          "id": "a",
+          "text": "const only allows compile-time constants like numbers and strings; a dictionary is built at runtime."
+        },
+        {
+          "id": "b",
+          "text": "Because const fields cannot be public, and the validators in other classes need to read the extensions."
+        },
+        {
+          "id": "c",
+          "text": "Because static readonly fields are read faster than const fields."
+        },
+        {
+          "id": "d",
+          "text": "There is no real reason; declaring it as const would also compile."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Constants like MaxFileSizeMb = 100 can be const. A Dictionary must be built with new at runtime, so static readonly is used: the field cannot point to another dictionary, and exposing it as IReadOnlyDictionary prevents callers from changing it.",
+      "explanation_es": "Constantes como MaxFileSizeMb = 100 pueden ser const. Un Dictionary debe construirse con new en tiempo de ejecución, así que se usa static readonly: el campo no puede apuntar a otro diccionario, y exponerlo como IReadOnlyDictionary impide que otros lo modifiquen."
+    },
+    {
+      "id": 77,
+      "category": "C# Features in the Project",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why is the extension dictionary created with StringComparer.OrdinalIgnoreCase?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So .JPG and .jpg match the same key, and SCAN_UPPER.JPG is accepted."
+        },
+        {
+          "id": "b",
+          "text": "To sort the extensions alphabetically."
+        },
+        {
+          "id": "c",
+          "text": "To make the dictionary thread-safe."
+        },
+        {
+          "id": "d",
+          "text": "To allow duplicate keys."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The comparer decides how keys are compared. Ordinal ignore-case comparison is fast, culture-independent and ideal for file extensions.",
+      "explanation_es": "El comparador decide cómo se comparan las claves. La comparación ordinal sin distinguir mayúsculas es rápida, no depende de la cultura y es ideal para extensiones de archivo."
+    },
+    {
+      "id": 78,
+      "category": "C# Features in the Project",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does PagedResponse calculate TotalPages with a double?\n\npublic int TotalPages => (int)Math.Ceiling(TotalCount / (double)PageSize);",
+      "options": [
+        {
+          "id": "a",
+          "text": "With two ints, 45 / 20 is integer division (2), so Math.Ceiling could not round up to 3."
+        },
+        {
+          "id": "b",
+          "text": "Because TotalCount can have decimals when some artworks have been deleted from the archive."
+        },
+        {
+          "id": "c",
+          "text": "Because TotalPages must be serialized as a decimal number in the JSON response."
+        },
+        {
+          "id": "d",
+          "text": "To round the result down, so the last incomplete page is not counted."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Dividing two integers in C# truncates the decimal part. Converting one operand to double gives 2.25, and Math.Ceiling rounds it up to 3 pages.",
+      "explanation_es": "Dividir dos enteros en C# trunca la parte decimal. Convertir un operando a double da 2,25, y Math.Ceiling lo redondea hacia arriba a 3 páginas."
+    },
+    {
+      "id": 79,
+      "category": "C# Features in the Project",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does this line do in ArtworkService.GetAllAsync?\n\nvar (items, totalCount) = await _repository.GetPagedAsync(query.Page, query.PageSize);",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deconstructs the returned tuple (Items, TotalCount) into two local variables."
+        },
+        {
+          "id": "b",
+          "text": "Creates an anonymous object with two read-only properties named items and totalCount."
+        },
+        {
+          "id": "c",
+          "text": "Calls GetPagedAsync twice: once for the items and once for the count."
+        },
+        {
+          "id": "d",
+          "text": "Declares a positional record with two properties for the paged result."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "GetPagedAsync returns a named tuple. Deconstruction assigns each element to its own variable, which avoids creating a small class just to return two values.",
+      "explanation_es": "GetPagedAsync devuelve una tupla con nombres. La deconstrucción asigna cada elemento a su propia variable, lo que evita crear una clase pequeña solo para devolver dos valores."
+    },
+    {
+      "id": 80,
+      "category": "C# Features in the Project",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Match each C# feature with where Legacy Archive uses it:",
+      "pairs": [
+        {
+          "left": "Switch expression returning a tuple",
+          "right": "Choosing path, content type and file name for a MediaVariant."
+        },
+        {
+          "left": "Collection expression []",
+          "right": "Default value of PagedResponse.Items."
+        },
+        {
+          "left": "Generic extension method",
+          "right": "Reusable FluentValidation rules like ValidTitle<T>."
+        },
+        {
+          "left": "Expression-bodied property",
+          "right": "TotalPages, HasNextPage and HasPreviousPage."
+        }
+      ],
+      "explanation_en": "MediaService.GetContentAsync uses variant switch { ... => (path, type, name) }. Items = [] uses a C# 12 collection expression. ArtworkRules extends IRuleBuilder<T, string> for any T. PagedResponse computes its derived values with =>.",
+      "explanation_es": "MediaService.GetContentAsync usa variant switch { ... => (ruta, tipo, nombre) }. Items = [] usa una expresión de colección de C# 12. ArtworkRules extiende IRuleBuilder<T, string> para cualquier T. PagedResponse calcula sus valores derivados con =>."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+services:
+  exam-simulator:
+    build: .
+    container_name: exam-simulator
+    ports:
+      - "3000:3000"
+    # environment:
+    #   APP_PASSWORD: "change-me"   # ask for a password before showing the simulator
+    volumes:
+      # Question banks: add or edit JSON files here, no rebuild needed.
+      - ./question-bank:/app/question-bank:ro
+      # Attempts and statistics (SQLite). Back up this folder to keep your history.
+      - ./data:/app/data
+    restart: unless-stopped

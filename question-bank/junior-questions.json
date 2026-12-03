@@ -1,0 +1,2967 @@
+{
+  "metadata": {
+    "title": "Banco de Preguntas - Entrevista Desarrollador Junior",
+    "version": "1.1.0",
+    "difficulty": "junior",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "total_questions": 103,
+    "categories": [
+      "Agile & Scrum",
+      "CI/CD & DevOps",
+      "Databases & SQL",
+      "OOP & SOLID Principles",
+      "Design Patterns",
+      "Linux & Bash Scripting",
+      "Git & Version Control",
+      "Software Testing & QA",
+      "Agile Metrics & Jira",
+      "Debugging & Code Quality",
+      "Web Development, HTTP & APIs"
+    ]
+  },
+  "questions": [
+    {
+      "id": 1,
+      "category": "Agile & Scrum",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "The length of a Sprint should be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Short enough to keep the business risk acceptable to the Product Owner."
+        },
+        {
+          "id": "b",
+          "text": "Short enough to be able to synchronize the development work with other business events."
+        },
+        {
+          "id": "c",
+          "text": "No more than one month."
+        },
+        {
+          "id": "d",
+          "text": "All of these answers are correct."
+        }
+      ],
+      "correct_answers": [
+        "d"
+      ],
+      "explanation_es": "Según la Guía de Scrum, los Sprints tienen una duración fija de un mes o menos para crear consistencia. Esta limitación de tiempo ayuda a mantener el riesgo comercial en un nivel aceptable, permite la sincronización con el negocio y asegura inspecciones y adaptaciones regulares.",
+      "explanation_en": "According to the Scrum Guide, Sprints have a fixed duration of one month or less to create consistency. This timebox helps keep business risk at an acceptable level, enables synchronization with business events, and ensures regular inspection and adaptation."
+    },
+    {
+      "id": 2,
+      "category": "Agile & Scrum",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "The purpose of a Sprint is to produce a done increment of working product.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "El corazón de Scrum es el Sprint, y su objetivo fundamental es convertir un conjunto de elementos del Product Backlog en un Incremento de producto valioso, útil y que cumpla con la Definición de Terminado o \"Done\".",
+      "explanation_en": "The heart of Scrum is the Sprint, and its fundamental goal is to turn a set of Product Backlog items into a valuable, useful product Increment that meets the Definition of Done."
+    },
+    {
+      "id": 3,
+      "category": "Agile & Scrum",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "It is a consensus-based, gamified technique for estimating, mostly used to estimate effort or relative size of development goals in software development.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Planning Poker."
+        },
+        {
+          "id": "b",
+          "text": "Test Driven Development."
+        },
+        {
+          "id": "c",
+          "text": "Acceptance Test Driven Development."
+        },
+        {
+          "id": "d",
+          "text": "Timeboxing."
+        },
+        {
+          "id": "e",
+          "text": "Behavior Driven Development."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Planning Poker, también conocido como Scrum poker, es la técnica gamificada por excelencia en las metodologías ágiles donde los miembros del equipo utilizan cartas con valores -usualmente basados en la secuencia de Fibonacci- para estimar el esfuerzo o la complejidad de las tareas de desarrollo por consenso.",
+      "explanation_en": "Planning Poker, also known as Scrum Poker, is the quintessential gamified estimation technique in Agile methodologies where team members use cards—typically based on the Fibonacci sequence—to estimate development effort or relative complexity by consensus."
+    },
+    {
+      "id": 4,
+      "category": "Agile & Scrum",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "question": "Which of the following are the agile values established in the agile manifesto? (select 4 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Working Software Over Comprehensive Documentation."
+        },
+        {
+          "id": "b",
+          "text": "Customer Collaboration Over Contract Negotiation."
+        },
+        {
+          "id": "c",
+          "text": "Responding to Change Over Following a Plan."
+        },
+        {
+          "id": "d",
+          "text": "Responding to Change Over Processes and Tools."
+        },
+        {
+          "id": "e",
+          "text": "Customer Collaboration Over Comprehensive Documentation."
+        },
+        {
+          "id": "f",
+          "text": "Individuals and Interactions Over Processes and Tools."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b",
+        "c",
+        "f"
+      ],
+      "select_count": 4,
+      "explanation_es": "Estas cuatro opciones representan exactamente los cuatro valores fundamentales redactados originalmente en el Manifiesto Ágil. Las opciones 'd' y 'e' son mezclas incorrectas de estos valores.",
+      "explanation_en": "These four choices represent the exact four core values originally stated in the Agile Manifesto. Options 'd' and 'e' are incorrect combinations of those values."
+    },
+    {
+      "id": 5,
+      "category": "Agile & Scrum",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Face-to-face interactions should only be needed when product requirements are not clear",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "Uno de los principios del Manifiesto Ágil establece que \"El método más eficiente y efectivo de comunicar información al equipo de desarrollo y entre sus miembros es la conversación cara a cara\". Por lo tanto, no debe limitarse únicamente a los momentos en que los requisitos no están claros, sino que es el método de comunicación preferido y fomentado de manera continua.",
+      "explanation_en": "One of the principles of the Agile Manifesto states that 'the most efficient and effective method of conveying information to and within a development team is face-to-face conversation.' Therefore, it should not be restricted only to moments when requirements are unclear, but practiced continuously."
+    },
+    {
+      "id": 6,
+      "category": "Agile & Scrum",
+      "type": "matching",
+      "difficulty": 2,
+      "question": "Match the following agile practices with their corresponding definitions:",
+      "pairs": [
+        {
+          "left": "Acceptance Criteria",
+          "right": "It is a set of Test Scenarios that are to be met to confirm that the software is working as expected."
+        },
+        {
+          "left": "Definition of Done (DoD)",
+          "right": "It is a list of requirements that a user story must adhere to for the team to call it complete."
+        }
+      ],
+      "explanation_es": "Los Criterios de Aceptación son específicos para cada historia de usuario y definen las condiciones o escenarios de prueba que esa funcionalidad en particular debe cumplir para funcionar como se espera. Por otro lado, la Definición de Terminado (DoD) es un estándar global o lista de verificación (checklist) que se aplica a todas las historias de usuario para garantizar la calidad antes de que el equipo pueda considerar el trabajo como totalmente \"completo\" o terminado.",
+      "explanation_en": "Acceptance Criteria are specific to each user story and define the conditions or test scenarios that particular feature must satisfy to work as expected. By contrast, the Definition of Done (DoD) is a global standard or checklist applied across all user stories to ensure quality before work is considered complete."
+    },
+    {
+      "id": 7,
+      "category": "Agile & Scrum",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Timeboxing will not be a good choice when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The task objtective is clear and estimations are reliable."
+        },
+        {
+          "id": "b",
+          "text": "The task objtective is unclear and estimations are unreliable."
+        },
+        {
+          "id": "c",
+          "text": "None of the options."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El \"timeboxing\" o asignación de bloques de tiempo límite es una técnica excelente para gestionar el riesgo, evitar la parálisis por análisis y acotar la investigación cuando los objetivos son inciertos o las estimaciones son poco fiables (por ejemplo, al realizar un \"Spike\" arquitectónico). Por el contrario, cuando un objetivo está perfectamente claro y se sabe con fiabilidad cuánto tiempo tomará, el uso de un timebox estricto es menos relevante, ya que el trabajo puede ejecutarse de forma predecible sin necesidad de forzar un límite para mitigar la incertidumbre.",
+      "explanation_en": "Timeboxing is an effective technique for managing risk, avoiding analysis paralysis, and bounding research when goals are uncertain or estimates are unreliable (such as during an architectural Spike). Conversely, when an objective is crystal clear and its duration is reliably known, a strict timebox is less relevant because work can proceed predictably."
+    },
+    {
+      "id": 8,
+      "category": "Agile & Scrum",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Andres is a key stakeholder in your organization and has recently learned about your usage of an Agile framework on your current project. You've invited Andres to a planning meeting, and he says, \"I thought you didn't do formal planning in Agile.\" How should you respond?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"We do plan our projects, but we keep our focus on the immediate items and we value working software over comprehensive documentation during planning.\""
+        },
+        {
+          "id": "b",
+          "text": "\"We plan as much as anyone working on projects and try to incorporate the opinions of many stakeholders to help us do it.\""
+        },
+        {
+          "id": "c",
+          "text": "\"We don't plan normally, but since you are new to Agile we thought we would plan as much as possible until you get comfortable with Agile.\""
+        },
+        {
+          "id": "d",
+          "text": "\"We build plans that we know won't work to meet stakeholder requirements.\""
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Existe un mito común de que en Agile no se planifica. La realidad es que la planificación en Agile es continua e iterativa. En lugar de crear un plan detallado y rígido a largo plazo al inicio del proyecto, los equipos ágiles se enfocan en planificar el trabajo más inmediato (como en el Sprint Planning) y valoran la entrega de valor real -software funcionando- por encima de la creación de documentación extensa, alineándose con los valores del Manifiesto Ágil.",
+      "explanation_en": "A common myth is that Agile involves no planning. In reality, Agile planning is continuous and iterative: instead of building a rigid long-term plan up front, Agile teams plan immediate work (such as Sprint Planning) and prioritize delivering working software over comprehensive documentation."
+    },
+    {
+      "id": 9,
+      "category": "Agile & Scrum",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "CI helps in the project reducing repetitive manual processes by the use of:",
+      "options": [
+        {
+          "id": "a",
+          "text": "YML/YAML files"
+        },
+        {
+          "id": "b",
+          "text": "automated builds"
+        },
+        {
+          "id": "c",
+          "text": "code integration policies"
+        },
+        {
+          "id": "d",
+          "text": "code maturity guidelines levels"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "La Integración Continua (CI) se basa fundamentalmente en la automatización. Al utilizar \"builds\" o compilaciones automatizadas (que a menudo incluyen la ejecución de pruebas automatizadas), los equipos eliminan la necesidad de compilar y probar el código manualmente cada vez que se realiza un cambio, reduciendo así drásticamente los procesos manuales repetitivos.",
+      "explanation_en": "Continuous Integration (CI) relies fundamentally on automation. By using automated builds (which typically include automated test execution), teams eliminate the need to manually compile and test code after every change, drastically reducing repetitive manual work."
+    },
+    {
+      "id": 10,
+      "category": "Agile & Scrum",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "A CI environment helps a development team to identify a broken build.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Uno de los propósitos principales de un entorno de Integración Continua es proporcionar retroalimentación rápida. Cada vez que un desarrollador sube código, el servidor de CI compila el proyecto y ejecuta pruebas. Si hay algún error de integración o de compilación, el sistema alerta inmediatamente al equipo de que la compilación se ha \"roto\" (broken build), permitiendo solucionarlo de inmediato.",
+      "explanation_en": "One of the main purposes of a Continuous Integration environment is providing rapid feedback. Every time a developer pushes code, the CI server builds the project and runs tests, immediately alerting the team if an integration or compilation error breaks the build."
+    },
+    {
+      "id": 11,
+      "category": "CI/CD & DevOps",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "question": "Which are elements of Continuous Integration? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Self-triggered builds."
+        },
+        {
+          "id": "b",
+          "text": "Geographically dispersed team."
+        },
+        {
+          "id": "c",
+          "text": "Automated tests."
+        },
+        {
+          "id": "d",
+          "text": "Nightly builds."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "c"
+      ],
+      "select_count": 2,
+      "explanation_es": "Los pilares de la Integración Continua (CI) son la automatización y la retroalimentación rápida. Las compilaciones que se disparan automáticamente tras cada cambio en el código (self-triggered builds) y la ejecución inmediata de pruebas automatizadas (automated tests) son los elementos esenciales de esta práctica.",
+      "explanation_en": "The pillars of Continuous Integration (CI) are automation and fast feedback. Self-triggered builds that fire automatically upon code changes and immediate automated test execution are essential elements of this practice."
+    },
+    {
+      "id": 12,
+      "category": "CI/CD & DevOps",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "CI should be owned by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Organization."
+        },
+        {
+          "id": "b",
+          "text": "Development Team."
+        },
+        {
+          "id": "c",
+          "text": "DevOps Engineer."
+        },
+        {
+          "id": "d",
+          "text": "Scrum Master. (Opción añadida debido a que la imagen está recortada)"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "En las metodologías ágiles y las prácticas modernas de desarrollo, el Equipo de Desarrollo es multifuncional y autoorganizado. Aunque puedan existir especialistas en la organización, el equipo completo de desarrollo es el propietario y responsable final de asegurar que las prácticas de CI funcionen y mantengan la calidad del código que construyen.",
+      "explanation_en": "In Agile methodologies and modern software engineering, the Development Team is cross-functional and self-organizing. While specialists may exist in the organization, the entire development team owns and is responsible for maintaining CI practices and code quality."
+    },
+    {
+      "id": 13,
+      "category": "CI/CD & DevOps",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "What is recommended about when to implement CI in a project? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Implement it early in the project."
+        },
+        {
+          "id": "b",
+          "text": "Implement it at any time possible."
+        },
+        {
+          "id": "c",
+          "text": "Implement it late in the project."
+        },
+        {
+          "id": "d",
+          "text": "Implement it as a different project."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b"
+      ],
+      "select_count": 2,
+      "explanation_es": "La mejor práctica indiscutible es implementar la Integración Continua lo antes posible (\"early in the project\") para establecer una base sólida y evitar dolores de cabeza de integración a medida que la base de código crece. Sin embargo, si un proyecto ya está en marcha y no tiene CI, la recomendación es implementarla en cualquier momento posible (\"at any time possible\"), ya que los beneficios de la retroalimentación rápida y la automatización siempre superan la deuda técnica de seguir sin ella. Nunca debe dejarse intencionalmente para el final ni tratarse como un proyecto aislado.",
+      "explanation_en": "Best practice is to implement Continuous Integration as early in the project as possible to establish a solid foundation and prevent integration headaches as the codebase grows. If a project is already underway without CI, it should be introduced at any time possible, as rapid feedback always outweighs technical debt."
+    },
+    {
+      "id": 14,
+      "category": "CI/CD & DevOps",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "Continuous Integration is a software development practice where developers frequently integrate code into a shared repository, often multiple times a day. Each integration is verified by an automated build and testing process to detect issues early and improve code quality.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "La afirmación proporciona la definición exacta y estándar de la industria para la Integración Continua (CI). La esencia de la CI es precisamente la integración frecuente del código fuente en un repositorio compartido, respaldada siempre por compilaciones y pruebas automatizadas para garantizar la calidad y detectar errores lo antes posible.",
+      "explanation_en": "This statement gives the standard industry definition of Continuous Integration (CI): frequently integrating source code into a shared repository, backed by automated builds and tests to ensure quality and catch defects as early as possible."
+    },
+    {
+      "id": 15,
+      "category": "CI/CD & DevOps",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In a Continuous Delivery process, \"Done\" means",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accepted."
+        },
+        {
+          "id": "b",
+          "text": "Released."
+        },
+        {
+          "id": "c",
+          "text": "Tested."
+        },
+        {
+          "id": "d",
+          "text": "Blessed by QA team."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "En el contexto de la Entrega Continua (Continuous Delivery), el ciclo de desarrollo se extiende más allá de la simple finalización del código o las pruebas. El objetivo principal es acortar el ciclo de retroalimentación y aportar valor real, por lo que una funcionalidad no se considera verdaderamente \"Terminada\" (Done) hasta que ha sido liberada (Released) a producción y está disponible para los usuarios.",
+      "explanation_en": "In Continuous Delivery, the development lifecycle extends beyond merely finishing code or tests. Because the goal is to shorten feedback loops and deliver real user value, a feature is not truly 'Done' until it is released to production and available to end users."
+    },
+    {
+      "id": 16,
+      "category": "CI/CD & DevOps",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is meant by Continuous Delivery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To get changes automatically released into production environment."
+        },
+        {
+          "id": "b",
+          "text": "To get changes into production, safely and quickly in a sustainable way."
+        },
+        {
+          "id": "c",
+          "text": "To get changes into production, safely at any time."
+        },
+        {
+          "id": "d",
+          "text": "To get changes automatically released into production at nigthly build."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "Esta es la definición estándar de la industria (popularizada por Jez Humble). Es importante diferenciar Continuous Delivery de Continuous Deployment. En Continuous Deployment, los cambios pasan automáticamente a producción (opción a). En Continuous Delivery, el enfoque está en tener el código siempre en un estado listo para ser desplegado de manera segura, rápida y sostenible, dejando la decisión final del despliegue al negocio.",
+      "explanation_en": "This is the standard industry definition popularized by Jez Humble. Unlike Continuous Deployment—where changes are automatically pushed to production—Continuous Delivery focuses on keeping code in a state where it can be safely, quickly, and sustainably deployed at any time, leaving the final release decision to the business."
+    },
+    {
+      "id": 17,
+      "category": "CI/CD & DevOps",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which of the following is a Continuous Delivery artifact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Docker Image."
+        },
+        {
+          "id": "b",
+          "text": "Environment Management."
+        },
+        {
+          "id": "c",
+          "text": "Build Management."
+        },
+        {
+          "id": "d",
+          "text": "Pipeline Management."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Aunque es una práctica, la \"Gestión de la Configuración\" produce archivos de configuración e infraestructura como código que en muchos flujos modernos se almacenan, versionan y tratan como artefactos dentro del pipeline de despliegue.",
+      "explanation_en": "Although Configuration Management is a discipline, it produces configuration files and Infrastructure-as-Code definitions that modern pipelines store, version, and treat as deployable artifacts."
+    },
+    {
+      "id": 18,
+      "category": "CI/CD & DevOps",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Continuous Delivery uses Configuration Management along with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Version Control."
+        },
+        {
+          "id": "b",
+          "text": "Unit Tests."
+        },
+        {
+          "id": "c",
+          "text": "Project Management."
+        },
+        {
+          "id": "d",
+          "text": "Release Planning."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "La base fundamental para que la Entrega Continua (Continuous Delivery) funcione de manera fiable es tener todo el código, las pruebas y, crucialmente, la gestión de la configuración almacenados en un sistema de Control de Versiones. Esto garantiza que cualquier cambio sea rastreable, reproducible y automatizable.",
+      "explanation_en": "The foundational requirement for reliable Continuous Delivery is storing all source code, tests, and—crucially—configuration management files in a Version Control System, ensuring every change is traceable, reproducible, and automatable."
+    },
+    {
+      "id": 19,
+      "category": "CI/CD & DevOps",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which of the following are key practices in a Continuous Delivery pipeline",
+      "options": [
+        {
+          "id": "a",
+          "text": "Automated testing"
+        },
+        {
+          "id": "b",
+          "text": "Continuous integration"
+        },
+        {
+          "id": "c",
+          "text": "Manual code reviews for every change"
+        },
+        {
+          "id": "d",
+          "text": "All of the options"
+        },
+        {
+          "id": "e",
+          "text": "None of the options"
+        },
+        {
+          "id": "f",
+          "text": "Automated deployment to production environments"
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b"
+      ],
+      "select_count": 2,
+      "explanation_es": "La Integración Continua y las pruebas automatizadas son pilares absolutos de la Entrega Continua. Es importante destacar por qué la opción \"f\" no se suele marcar en este contexto estricto: el despliegue automático a los entornos de producción es la definición de Continuous Deployment (Despliegue Continuo). En Continuous Delivery (Entrega Continua), el código se mantiene siempre listo para desplegarse, pero la decisión de liberarlo a producción suele ser un paso manual o de negocio.",
+      "explanation_en": "Continuous Integration and automated tests are core pillars of Continuous Delivery. Automatic deployment to production environments defines Continuous Deployment; in Continuous Delivery, code is kept ready to deploy at any moment while the production release trigger remains a deliberate business decision."
+    },
+    {
+      "id": 20,
+      "category": "CI/CD & DevOps",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the main purpose of Continuous Delivery",
+      "options": [
+        {
+          "id": "a",
+          "text": "To release software only after all features are complete"
+        },
+        {
+          "id": "b",
+          "text": "To make deployments frequent and reliable"
+        },
+        {
+          "id": "c",
+          "text": "To eliminate the need for automated testing"
+        },
+        {
+          "id": "d",
+          "text": "To avoid using a version control system"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "El propósito principal de la Entrega Continua es construir, probar y preparar el software de tal manera que pueda ser liberado a producción en cualquier momento. Esto reduce los riesgos asociados a los despliegues tradicionales y permite lanzar actualizaciones de forma mucho más frecuente, segura y predecible.",
+      "explanation_en": "The primary purpose of Continuous Delivery is to build, test, and package software so it can be released to production at any time, reducing traditional deployment risks and enabling frequent, safe, predictable releases."
+    },
+    {
+      "id": 21,
+      "category": "CI/CD & DevOps",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which is the average-case complexity for binary search?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Linear O(n)."
+        },
+        {
+          "id": "b",
+          "text": "Logarithmic O(log n)."
+        },
+        {
+          "id": "c",
+          "text": "Exponential O(2^n)."
+        },
+        {
+          "id": "d",
+          "text": "Quadratic O(n^2)."
+        },
+        {
+          "id": "e",
+          "text": "Factorial O(n!)."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "El algoritmo de búsqueda binaria funciona dividiendo repetidamente a la mitad la porción de la lista (que debe estar previamente ordenada) que podría contener el elemento buscado. Dado que el espacio de búsqueda se reduce a la mitad en cada paso, su complejidad temporal en el caso promedio y en el peor de los casos es logarítmica, denotada matemáticamente como O(log n).",
+      "explanation_en": "Binary search works by repeatedly halving the portion of a sorted list that could contain the target value. Because the search space is divided in two at every step, its average-case and worst-case time complexity is logarithmic: O(log n)."
+    },
+    {
+      "id": 22,
+      "category": "Databases & SQL",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "What is the amortized time complexity of the \"push\" operation in a dynamic array, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O(1) on average because resizing occurs infrequently, and the cost is distributed across multiple operations."
+        },
+        {
+          "id": "b",
+          "text": "O(1) because all operations are constant time."
+        },
+        {
+          "id": "c",
+          "text": "O(n) because resizing always takes O(n) time."
+        },
+        {
+          "id": "d",
+          "text": "O(log n) because array doubling is logarithmic in nature."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Insertar un elemento al final de un arreglo dinámico toma tiempo constante O(1). Cuando el arreglo se llena, debe redimensionarse (generalmente duplicando su tamaño), lo cual toma O(n). Sin embargo, como este redimensionamiento ocurre con poca frecuencia, el costo pesado se \"amortiza\" o distribuye entre todas las inserciones simples, resultando en un tiempo promedio de O(1).",
+      "explanation_en": "Appending an element to the end of a dynamic array takes constant O(1) time. When capacity is reached, resizing (typically doubling the array) takes O(n), but because resizing happens exponentially rarely, that cost is amortized across all insertions, yielding O(1) amortized time."
+    },
+    {
+      "id": 23,
+      "category": "Databases & SQL",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "A sorting algorithm is said to be stable if there are two or more objects with equal keys which don't appear in the same order before and after sorting.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "Es exactamente lo opuesto. Un algoritmo de ordenamiento es \"estable\" si los elementos con claves iguales sí mantienen su orden relativo original después de ser ordenados.",
+      "explanation_en": "It is the exact opposite: a sorting algorithm is defined as 'stable' when elements with equal keys preserve their original relative order after sorting."
+    },
+    {
+      "id": 24,
+      "category": "Databases & SQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which of the following statements is a false about recursion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A recursive function can be replaced by a non-recursive function."
+        },
+        {
+          "id": "b",
+          "text": "Every recursive function must have a base case."
+        },
+        {
+          "id": "c",
+          "text": "Recursive calls take up less memory."
+        },
+        {
+          "id": "d",
+          "text": "Recursion is different than the iteration approach."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "Esta afirmación es falsa. Las llamadas recursivas generalmente consumen más memoria porque cada llamada a la función añade un nuevo marco (frame) a la pila de llamadas (call stack) del sistema, lo que puede llevar a un desbordamiento de pila (stack overflow) si la recursión es muy profunda.",
+      "explanation_en": "This statement is false. Recursive calls generally consume more memory because each function invocation pushes a new stack frame onto the call stack, risking a stack overflow if recursion depth is too large."
+    },
+    {
+      "id": 25,
+      "category": "Databases & SQL",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "The binary search begins by comparing the middle element of the array with the target value.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "El algoritmo de búsqueda binaria funciona exactamente así: encuentra el elemento central de un arreglo ordenado, lo compara con el valor buscado y, dependiendo del resultado, descarta la mitad izquierda o derecha para continuar la búsqueda.",
+      "explanation_en": "Binary search works precisely this way: it inspects the middle element of a sorted array, compares it against the target value, and discards either the left or right half to continue searching."
+    },
+    {
+      "id": 26,
+      "category": "Databases & SQL",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "Is DML a set of commands that are used to manipulate the data in the database?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "DML significa \"Data Manipulation Language\" (Lenguaje de Manipulación de Datos). Incluye comandos como INSERT, UPDATE y DELETE, que sirven precisamente para manipular la información almacenada en las tablas.",
+      "explanation_en": "DML stands for 'Data Manipulation Language.' It includes SQL commands such as INSERT, UPDATE, and DELETE, which are used to manipulate data stored inside database tables."
+    },
+    {
+      "id": 27,
+      "category": "Databases & SQL",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Which DBMS advantage is described in each option?",
+      "pairs": [
+        {
+          "left": "All data is stored at a centralized location, any change is reflected immediately.",
+          "right": "DBMS reduces data redundancy."
+        },
+        {
+          "left": "DBMS provides a locking mechanism that prevents the same set of data from being changed by two users at the same time.",
+          "right": "Data Concurrency"
+        },
+        {
+          "left": "Authorized users are allowed to access the database.",
+          "right": "Data Security"
+        },
+        {
+          "left": "DBMS stores a complete transaction in the database.",
+          "right": "Data Atomicity"
+        },
+        {
+          "left": "DBMS makes it possible to retrieve information writing queries.",
+          "right": "Data searching"
+        }
+      ],
+      "explanation_es": "El almacenamiento centralizado elimina las copias duplicadas (reduce la redundancia de datos); los mecanismos de bloqueo gestionan el acceso simultáneo (concurrencia de datos); la autenticación y la autorización protegen la información (seguridad de datos); la ejecución de tipo \"todo o nada\" garantiza la integridad de las transacciones (atomicidad de datos); y las consultas declarativas permiten recuperar la información (búsqueda de datos).",
+      "explanation_en": "Centralized storage eliminates duplicate copies (reducing data redundancy); locking mechanisms manage simultaneous access (data concurrency); authentication and authorization protect data (data security); all-or-nothing execution ensures transaction integrity (data atomicity); and declarative queries enable information retrieval (data searching)."
+    },
+    {
+      "id": 28,
+      "category": "Databases & SQL",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Which option is not true when talking about avoiding indexes creation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Indexes should not be used on columns that have very few values."
+        },
+        {
+          "id": "b",
+          "text": "Indexes should not be used on small tables."
+        },
+        {
+          "id": "c",
+          "text": "Indexes should not be used on columns that contains high number of NULL values."
+        },
+        {
+          "id": "d",
+          "text": "Indexes should not be used on columns that frequently change values."
+        },
+        {
+          "id": "e",
+          "text": "Indexes should not be used on columns that has too many different values."
+        }
+      ],
+      "correct_answers": [
+        "e"
+      ],
+      "explanation_es": "Esta es la afirmación falsa. De hecho, las columnas con una alta cardinalidad (muchos valores diferentes o únicos, como IDs, números de documento o correos electrónicos) son los mejores candidatos para crear índices, ya que el índice permite filtrar y encontrar registros de manera sumamente eficiente.",
+      "explanation_en": "This statement is false. Columns with high cardinality (many distinct or unique values, such as IDs, national IDs, or email addresses) are actually the best candidates for indexing because indexes filter and locate specific rows very efficiently."
+    },
+    {
+      "id": 29,
+      "category": "Databases & SQL",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "Is a query a request for data from a database table or combination of tables?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Una \"query\" o consulta (por ejemplo, una sentencia SELECT en SQL) es, por definición, una petición estructurada para recuperar datos específicos de una o más tablas.",
+      "explanation_en": "A database query (such as a SQL SELECT statement) is by definition a structured request to retrieve data from one or more database tables."
+    },
+    {
+      "id": 30,
+      "category": "Databases & SQL",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Do Unique indexes help to mantain data integrity in a table?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Los índices únicos previenen la inserción de valores duplicados en una columna o conjunto de columnas. Esto es fundamental para hacer cumplir reglas de negocio y mantener la integridad de dominio y entidad en la base de datos.",
+      "explanation_en": "Unique indexes prevent duplicate values from being inserted into a column or set of columns, enforcing business rules and preserving domain and entity integrity in the database."
+    },
+    {
+      "id": 31,
+      "category": "Databases & SQL",
+      "type": "matching",
+      "difficulty": 2,
+      "question": "Which affirmation matches which SQL command?:",
+      "pairs": [
+        {
+          "left": "A commit and rollback statements can be performed:",
+          "right": "DML (Data Manipulation Language)"
+        },
+        {
+          "left": "A commit and rollback statements cannot be performed:",
+          "right": "DDL (Data Definition Language)"
+        },
+        {
+          "left": "It is used to remove the table or a Key:",
+          "right": "DROP"
+        }
+      ],
+      "explanation_es": "Los comandos DML como INSERT, UPDATE y DELETE permiten el uso de transacciones que pueden ser confirmadas o revertidas).* Los comandos DDL como CREATE o ALTER generalmente hacen un \"commit\" automático y no pueden revertirse mediante un ROLLBACK en muchos motores de bases de datos).* DROP es el comando DDL específico para eliminar estructuras completas como tablas o claves.",
+      "explanation_en": "DML commands (INSERT, UPDATE, DELETE) support transactions that can be committed or rolled back. DDL commands (CREATE, ALTER) typically trigger an implicit commit and cannot be rolled back in many database engines. DROP is the DDL command used to remove entire structures such as tables or keys."
+    },
+    {
+      "id": 32,
+      "category": "Databases & SQL",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "When two or more columns are part of the ORDER BY sentence, adding DESC at the end of the sentence should be enough to apply this sort order to all the columns.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "En SQL, el modificador DESC (o ASC) se aplica únicamente a la columna que le precede inmediatamente. Para ordenar múltiples columnas de forma descendente, debes especificar DESC después de cada una de ellas, por ejemplo: ORDER BY columna1 DESC, columna2 DESC.",
+      "explanation_en": "In SQL, the DESC (or ASC) modifier applies only to the column immediately preceding it. To sort multiple columns in descending order, DESC must be specified after each column (e.g., ORDER BY column1 DESC, column2 DESC)."
+    },
+    {
+      "id": 33,
+      "category": "Databases & SQL",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Given the following data what is the result expected after executing the query:\n\n------------------\nid | full_name\n------------------\n1 | Ana Palacios\n2 | Carlos Aguilar\n3 | Roger arias\n4 | Amelia Centellas\n5 | Reyna Caceres\n\nSELECT full_name\nFROM employee\nWHERE full_name LIKE '%A%';",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ana Palacios, Carlos Aguilar, Amelia Centellas"
+        },
+        {
+          "id": "b",
+          "text": "Ana Palacios, Carlos Aguilar, Amelia Centellas, Reyna Caceres"
+        },
+        {
+          "id": "c",
+          "text": "Ana Palacios, Carlos Aguilar, Roger arias, Amelia Centellas, Reyna Caceres"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Asumiendo el comportamiento estándar \"case-sensitive\" (sensible a mayúsculas/minúsculas) del operador LIKE en SQL, la consulta busca específicamente la letra \"A\" mayúscula en cualquier posición. Los únicos registros que contienen una \"A\" mayúscula son el 1, 2 y 4.",
+      "explanation_en": "Assuming standard case-sensitive behavior for the SQL LIKE operator, the query specifically searches for an uppercase 'A' in any position. Only rows 1, 2, and 4 contain an uppercase 'A'."
+    },
+    {
+      "id": 34,
+      "category": "Databases & SQL",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Which sentence matches which description about LIKE and wildcards behavior?",
+      "pairs": [
+        {
+          "left": "WHERE name LIKE '%A%'",
+          "right": "Finds any values that have \"A\" in any position."
+        },
+        {
+          "left": "WHERE name LIKE '_A' (o _A%)",
+          "right": "Finds any values that have \"A\" in the second position."
+        },
+        {
+          "left": "WHERE name LIKE '%A'",
+          "right": "Finds any values that end with \"A\"."
+        },
+        {
+          "left": "WHERE name LIKE 'A%'",
+          "right": "Finds any values that starts with \"A\"."
+        }
+      ],
+      "explanation_es": "En SQL con el operador LIKE, el comodín % representa cero, uno o múltiples caracteres, mientras que el guion bajo _ representa exactamente un único carácter.",
+      "explanation_en": "In SQL LIKE patterns, the percent wildcard (%) matches zero, one, or multiple characters, whereas the underscore wildcard (_) matches exactly one single character."
+    },
+    {
+      "id": 35,
+      "category": "Databases & SQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which clause is mandatory if the SELECT contains a group function?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Group by"
+        },
+        {
+          "id": "b",
+          "text": "Having"
+        },
+        {
+          "id": "c",
+          "text": "Order by"
+        },
+        {
+          "id": "d",
+          "text": "From"
+        },
+        {
+          "id": "e",
+          "text": "Where"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "En el contexto de estas evaluaciones, se asume que si mezclas columnas normales con funciones de agrupación (como SUM, MAX, COUNT), la cláusula GROUP BY es estrictamente obligatoria para que el motor SQL sepa cómo agrupar los resultados. Nota técnica: La cláusula FROM siempre es obligatoria en una consulta a tablas, pero GROUP BY es la respuesta esperada cuando se introduce una función de agrupación.",
+      "explanation_en": "When mixing regular columns with aggregate functions (such as SUM, MAX, or COUNT) in a SELECT list, the GROUP BY clause is mandatory so the SQL engine knows how to group rows. (While FROM is always required when querying tables, GROUP BY is specifically required when introducing aggregate functions alongside non-aggregated columns)."
+    },
+    {
+      "id": 36,
+      "category": "Databases & SQL",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Does the ORDER BY keyword must always be with ASC or DESC keyword?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "Las palabras clave ASC y DESC son opcionales. Si omites esta especificación, la cláusula ORDER BY ordenará los datos de forma ascendente (ASC) por defecto.",
+      "explanation_en": "The ASC and DESC keywords are optional in SQL. If omitted, ORDER BY sorts results in ascending (ASC) order by default."
+    },
+    {
+      "id": 37,
+      "category": "Databases & SQL",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Is the IN operator a shorthand for AND conditions?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "El operador IN es una abreviatura para múltiples condiciones OR, no AND. Por ejemplo, WHERE id IN (1, 2, 3) es exactamente lo mismo que escribir WHERE id = 1 OR id = 2 OR id = 3.",
+      "explanation_en": "The IN operator is shorthand for multiple OR conditions, not AND conditions. For example, WHERE id IN (1, 2, 3) is equivalent to WHERE id = 1 OR id = 2 OR id = 3."
+    },
+    {
+      "id": 38,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "How does polymorphism support the Open/Closed Principle in object-oriented programming?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It allows objects to be extended with new behavior without modifying existing code."
+        },
+        {
+          "id": "b",
+          "text": "It enforces the use of only static methods in classes."
+        },
+        {
+          "id": "c",
+          "text": "It ensures that abstract classes cannot have multiple implementations."
+        },
+        {
+          "id": "d",
+          "text": "It eliminates the need for interfaces or abstract classes."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El principio Abierto/Cerrado (Open/Closed Principle) dicta que el software debe estar abierto a la extensión pero cerrado a la modificación. El polimorfismo permite esto al habilitar que un código que usa una interfaz o clase base pueda interactuar con nuevas clases derivadas sin necesidad de alterar dicho código original.",
+      "explanation_en": "The Open/Closed Principle states that software entities should be open for extension but closed for modification. Polymorphism supports this by allowing client code written against a base class or interface to work with new derived classes without modifying the existing code."
+    },
+    {
+      "id": 39,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is the difference between composition and inheritance, and why is composition often preferred in OOP?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Composition favors reusability by assembling objects, while inheritance can lead to rigid hierarchies."
+        },
+        {
+          "id": "b",
+          "text": "Inheritance enables method overriding, while composition does not."
+        },
+        {
+          "id": "c",
+          "text": "Composition creates a tight coupling between objects."
+        },
+        {
+          "id": "d",
+          "text": "Inheritance allows polymorphism, but composition does not."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "\"Favorecer la composición sobre la herencia\" es un mantra clave en POO. La composición ofrece mayor flexibilidad y un acoplamiento más débil al ensamblar comportamientos en tiempo de ejecución, mientras que la herencia crea jerarquías estáticas y rígidas en tiempo de compilación.",
+      "explanation_en": "'Favor composition over inheritance' is a core OOP principle. Composition provides greater flexibility and looser coupling by assembling behaviors at runtime, whereas inheritance creates rigid, static hierarchies at compile time."
+    },
+    {
+      "id": 40,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "How does the Dependency Inversion Principle improve code maintainability in object-oriented systems?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It promotes relying on abstractions rather than concrete implementations, reducing coupling."
+        },
+        {
+          "id": "b",
+          "text": "It eliminates the need for interfaces in class design."
+        },
+        {
+          "id": "c",
+          "text": "It allows direct access to private members of other classes."
+        },
+        {
+          "id": "d",
+          "text": "It ensures all dependencies are resolved at compile time."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El Principio de Inversión de Dependencias (la 'D' en SOLID) establece que los módulos de alto nivel no deben depender de los de bajo nivel; ambos deben depender de abstracciones (interfaces). Esto desacopla el sistema y facilita enormemente las pruebas y el mantenimiento.",
+      "explanation_en": "The Dependency Inversion Principle (the 'D' in SOLID) states that high-level modules should not depend on low-level modules; both should depend on abstractions (interfaces), decoupling the system and simplifying testing and maintenance."
+    },
+    {
+      "id": 41,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which statement is true regarding interfaces and polymorphism?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Interfaces cannot be instantiated directly and serve as a contract that derived classes must implement."
+        },
+        {
+          "id": "b",
+          "text": "Interfaces are classes that contain full implementations of methods and properties."
+        },
+        {
+          "id": "c",
+          "text": "Polymorphism only refers to a class's ability to inherit from multiple classes."
+        },
+        {
+          "id": "d",
+          "text": "Interfaces and polymorphism are unrelated in object-oriented programming."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Por definición, una interfaz no puede ser instanciada directamente porque es una estructura abstracta. Funciona como un contrato estricto: cualquier clase que implemente la interfaz está obligada a proporcionar el código real para los métodos definidos en ella. Esto es clave para el polimorfismo, ya que permite que el código interactúe con diferentes clases a través de una misma interfaz común.",
+      "explanation_en": "By definition, an interface cannot be instantiated directly because it is an abstract contract. Any class implementing the interface must provide concrete implementations for its methods, enabling polymorphism across unrelated classes through a shared interface."
+    },
+    {
+      "id": 42,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which are the four fundamental pillars of object-oriented programming?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Classes, Objects, Functions, Variables"
+        },
+        {
+          "id": "b",
+          "text": "Encapsulation, Inheritance, Polymorphism, Abstraction"
+        },
+        {
+          "id": "c",
+          "text": "Interfaces, Classes, Inheritance, Functions"
+        },
+        {
+          "id": "d",
+          "text": "Objects, Encapsulation, Functions, Variables"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "Estos son universalmente reconocidos como los cuatro pilares o conceptos fundamentales sobre los que se construye la Programación Orientada a Objetos (POO): Abstracción (ocultar la complejidad), Encapsulamiento (agrupar y proteger los datos), Herencia (reutilización y jerarquía) y Polimorfismo (capacidad de un objeto de tomar múltiples formas).",
+      "explanation_en": "These are universally recognized as the four foundational pillars of Object-Oriented Programming (OOP): Abstraction (hiding complexity), Encapsulation (bundling and protecting state), Inheritance (hierarchical reuse), and Polymorphism (allowing objects to take multiple forms)."
+    },
+    {
+      "id": 43,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "How does the concept of encapsulation help manage complexity in object-oriented systems?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It restricts direct access to object data and provides controlled access through methods."
+        },
+        {
+          "id": "b",
+          "text": "It ensures all object properties are public for flexibility."
+        },
+        {
+          "id": "c",
+          "text": "It eliminates the need for modular design."
+        },
+        {
+          "id": "d",
+          "text": "It prevents the creation of abstract classes."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "La encapsulación es el mecanismo de ocultar el estado interno de un objeto y requerir que toda interacción se realice a través de los métodos de ese objeto (como getters y setters). Esto previene que el código externo altere los datos de manera inesperada, reduciendo así la complejidad y los errores.",
+      "explanation_en": "Encapsulation hides an object's internal state and requires all external interaction to go through controlled methods (such as getters and setters), preventing unexpected state mutations and reducing system complexity."
+    },
+    {
+      "id": 44,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Whic OOP design principle states \"Client should not be forced to depend on methods it does not use\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ISP."
+        },
+        {
+          "id": "b",
+          "text": "LSP."
+        },
+        {
+          "id": "c",
+          "text": "SRP."
+        },
+        {
+          "id": "d",
+          "text": "OCP."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "ISP se refiere al \"Interface Segregation Principle\" (Principio de Segregación de Interfaces). Este principio dicta que es mejor tener muchas interfaces específicas para cada cliente que una sola interfaz de propósito general.",
+      "explanation_en": "ISP stands for 'Interface Segregation Principle,' which states that clients should not be forced to depend on interfaces they do not use—favoring many specific, focused interfaces over a single general-purpose interface."
+    },
+    {
+      "id": 45,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In polymorphism, what does method overriding allow you to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Define multiple methods with the same name but different parameters"
+        },
+        {
+          "id": "b",
+          "text": "Provide a specific implementation of a method in a subclass"
+        },
+        {
+          "id": "c",
+          "text": "Inherit multiple parent classes"
+        },
+        {
+          "id": "d",
+          "text": "Combine two classes into one"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "La sobreescritura de métodos (overriding) es una característica del polimorfismo dinámico que permite a una clase hija proveer su propia implementación específica para un método que ya está definido en su clase padre.",
+      "explanation_en": "Method overriding is a runtime polymorphism feature that allows a subclass to provide its own specific implementation for a method already defined in its superclass."
+    },
+    {
+      "id": 46,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Whic OOP design principle states \"No client should be forced to depend on methods it does not use\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ISP."
+        },
+        {
+          "id": "b",
+          "text": "LSP."
+        },
+        {
+          "id": "c",
+          "text": "SRP."
+        },
+        {
+          "id": "d",
+          "text": "OCP."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Como se vio en una imagen anterior, esto es la definición exacta del Principio de Segregación de Interfaces.",
+      "explanation_en": "This is the exact definition of the Interface Segregation Principle (ISP): keeping interfaces lean and role-specific so implementing classes and clients only depend on the methods they actually need."
+    },
+    {
+      "id": 47,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "It is a particular definition of a subtyping relation, called behavioral subtyping:",
+      "options": [
+        {
+          "id": "a",
+          "text": "LSP."
+        },
+        {
+          "id": "b",
+          "text": "SRP."
+        },
+        {
+          "id": "c",
+          "text": "ISP."
+        },
+        {
+          "id": "d",
+          "text": "OCP."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "LSP es el \"Liskov Substitution Principle\" (Principio de Sustitución de Liskov). Se basa en el concepto de \"subtipado conductual\", estableciendo que los objetos de una superclase deben poder ser reemplazados por objetos de sus subclases sin romper la aplicación.",
+      "explanation_en": "LSP stands for 'Liskov Substitution Principle,' which defines behavioral subtyping: objects of a superclass must be replaceable with objects of its subclasses without breaking the correctness of the program."
+    },
+    {
+      "id": 48,
+      "category": "OOP & SOLID Principles",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In SOLID, what the \"L\" stands for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Liskov Substitution Principle."
+        },
+        {
+          "id": "b",
+          "text": "Law of Demeter."
+        },
+        {
+          "id": "c",
+          "text": "Loose Coupling Principle."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Los principios SOLID son: Single responsibility, Open-closed, Liskov substitution, Interface segregation, y Dependency inversion.",
+      "explanation_en": "The five SOLID principles are: Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion."
+    },
+    {
+      "id": 49,
+      "category": "OOP & SOLID Principles",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "The \"Separation of Concerns\" (SoC) principle refers to the practice of dividing a program into parts that address different concerns or functionalities.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Esa es la definición exacta de SoC. Consiste en separar un programa en secciones distintas de modo que cada sección se ocupe de una tarea o información separada y específica.",
+      "explanation_en": "This is the exact definition of Separation of Concerns (SoC): dividing a computer program into distinct sections so each section addresses a separate, well-defined responsibility."
+    },
+    {
+      "id": 50,
+      "category": "Design Patterns",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "Adapter pattern converts the interface of a class into another interface based on the requirement.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "El patrón de diseño Adapter actúa exactamente como un adaptador del mundo real, permitiendo que clases con interfaces incompatibles trabajen juntas envolviendo una interfaz dentro de la otra.",
+      "explanation_en": "The Adapter design pattern works like a physical power adapter, wrapping an existing class with a new interface so two incompatible interfaces can work together seamlessly."
+    },
+    {
+      "id": 51,
+      "category": "Design Patterns",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Behavioral design patterns are design patterns that identify common communication patterns between objects and realize these patterns. By doing so, these patterns increase flexibility in carrying out this communication.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Los patrones de comportamiento (como Observer, Strategy o Command) se centran específicamente en cómo los objetos colaboran, se comunican y delegan responsabilidades de manera flexible.",
+      "explanation_en": "Behavioral design patterns (such as Observer, Strategy, and Command) focus specifically on how objects collaborate, communicate, and distribute responsibilities flexibly."
+    },
+    {
+      "id": 52,
+      "category": "Design Patterns",
+      "type": "true_false",
+      "difficulty": 4,
+      "question": "The difference between 'Adapter' and 'Mediator\" patterns is: Mediator should be used when you don't know how to communicate with other objects or you aren't allowed to, and Adapter should be used when you know exactly how to communicate with objects.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "Esta afirmación mezcla conceptos de manera inexacta. La verdadera diferencia es que el patrón Adapter se usa para hacer compatibles dos interfaces diferentes, mientras que el patrón Mediator se usa para centralizar la comunicación compleja y reducir dependencias directas entre un gran número de objetos que ya se conocen (haciendo que se comuniquen a través del mediador en lugar de directamente entre ellos.",
+      "explanation_en": "This statement inaccurately mixes both patterns. Adapter converts one incompatible interface into another so two classes can work together, whereas Mediator centralizes complex many-to-many communication among collaborating objects so they communicate through the mediator instead of referencing each other directly."
+    },
+    {
+      "id": 53,
+      "category": "Design Patterns",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "question": "Which of the following are advantages of Design Patterns? (select 3 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Design Patterns allow designing performant applications."
+        },
+        {
+          "id": "b",
+          "text": "Design Patterns provide a modern way to design architectures."
+        },
+        {
+          "id": "c",
+          "text": "Design Patterns provide transparency to the design of an application."
+        },
+        {
+          "id": "d",
+          "text": "Design Patterns capture software engineering experiences."
+        },
+        {
+          "id": "e",
+          "text": "Design Patterns provide a solution that helps to define the system architecture."
+        }
+      ],
+      "correct_answers": [
+        "c",
+        "d",
+        "e"
+      ],
+      "select_count": 3,
+      "explanation_es": "Los patrones de diseño aportan un vocabulario estándar que da transparencia y facilita la comunicación. Capturan las mejores prácticas experimentadas en la industria (soluciones probadas), y proporcionan plantillas abstractas que ayudan a estructurar y definir la arquitectura a un nivel superior. No siempre hacen el código más \"rápido\" (rendimiento) y definitivamente no son \"modernos\", ya que el concepto base lleva décadas.",
+      "explanation_en": "Design patterns provide a shared technical vocabulary that improves team communication, capture proven industry best practices, and offer reusable architectural templates. They do not inherently make code execute faster, nor are they a brand-new concept."
+    },
+    {
+      "id": 54,
+      "category": "Design Patterns",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which of the following design patterns is a creational pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Decorator"
+        },
+        {
+          "id": "b",
+          "text": "Proxy"
+        },
+        {
+          "id": "c",
+          "text": "Abstract Factory"
+        },
+        {
+          "id": "d",
+          "text": "Command"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "Abstract Factory lidia con la creación de familias de objetos relacionados o dependientes. Decorator y Proxy son patrones estructurales, mientras que Command es un patrón de comportamiento.",
+      "explanation_en": "Abstract Factory is a creational pattern focused on creating families of related or dependent objects. Decorator and Proxy are structural patterns, while Command is a behavioral pattern."
+    },
+    {
+      "id": 55,
+      "category": "Design Patterns",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "According to GOF, how many creational design patterns exists?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El libro original del \"Gang of Four\" (GoF) define exactamente 5 patrones creacionales: Singleton, Factory Method, Abstract Factory, Builder y Prototype.",
+      "explanation_en": "The original Gang of Four (GoF) book defines exactly 5 creational design patterns: Singleton, Factory Method, Abstract Factory, Builder, and Prototype."
+    },
+    {
+      "id": 56,
+      "category": "Linux & Bash Scripting",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Assuming you have root access, what does \"cd ~/ && mkdir foo\" do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gives a permission error"
+        },
+        {
+          "id": "b",
+          "text": "Gives an error for an unrecognized character in the path"
+        },
+        {
+          "id": "c",
+          "text": "creates a directory in the user home directory"
+        },
+        {
+          "id": "d",
+          "text": "None of the options"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "En sistemas tipo Unix/Linux, el símbolo ~ (virgulilla) representa el directorio \"home\" del usuario actual. El comando cd ~/ navega a ese directorio. El operador && asegura que el siguiente comando solo se ejecute si el primero tuvo éxito. Finalmente, mkdir foo crea una carpeta llamada \"foo\" en esa ubicación. Al tener acceso \"root\" (o ser cualquier usuario en su propio home), no habrá problemas de permisos.",
+      "explanation_en": "In Unix/Linux systems, ~ represents the current user's home directory. cd ~/ navigates to the home directory, && ensures the next command runs only if the first succeeds, and mkdir foo creates a directory named 'foo' inside it."
+    },
+    {
+      "id": 57,
+      "category": "Linux & Bash Scripting",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does \"tail -f \" do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prints a formatted output of the last 10 lines of the file"
+        },
+        {
+          "id": "b",
+          "text": "Prints the the last ten lines of the given file"
+        },
+        {
+          "id": "c",
+          "text": "Outputs appended data as the file grows"
+        },
+        {
+          "id": "d",
+          "text": "None of the options"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "El comando tail por sí solo muestra las últimas 10 líneas de un archivo. Sin embargo, al añadir la bandera -f (que significa \"follow\" o seguir), el comando se queda ejecutándose y muestra en tiempo real cualquier dato nuevo que se añada al final del archivo. Es muy útil para monitorear logs.",
+      "explanation_en": "By itself, tail displays the last 10 lines of a file. Adding the -f (follow) flag keeps the process running and streams newly appended lines in real time—ideal for monitoring live log files."
+    },
+    {
+      "id": 58,
+      "category": "Linux & Bash Scripting",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In scripting, what is the purpose of a shebang (#!) at the beginning of a script file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To specify the interpreter that should execute the script."
+        },
+        {
+          "id": "b",
+          "text": "To indicate the end of a script file."
+        },
+        {
+          "id": "c",
+          "text": "To define global variables for the script."
+        },
+        {
+          "id": "d",
+          "text": "To comment out the first line of the script."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El \"shebang\" (#!) en la primera línea de un script (por ejemplo, #!/bin/bash o #!/usr/bin/python3) le indica al sistema operativo qué programa o intérprete debe utilizar para leer y ejecutar el resto del archivo.",
+      "explanation_en": "A shebang (#!) on the first line of a script (such as #!/bin/bash or #!/usr/bin/python3) tells the operating system which interpreter binary should execute the file."
+    },
+    {
+      "id": 59,
+      "category": "Linux & Bash Scripting",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In Unix-based systems, how can you make a script executable from the terminal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use the chmod +x <script_name> command to set execute permissions."
+        },
+        {
+          "id": "b",
+          "text": "Add the .sh extension to the file name."
+        },
+        {
+          "id": "c",
+          "text": "Save the script in the /usr/bin directory."
+        },
+        {
+          "id": "d",
+          "text": "Run the script with the sudo command."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "A diferencia de Windows, en los sistemas basados en Unix (como Linux o macOS), la extensión del archivo (como .sh) no determina si un archivo es ejecutable o no. Lo que lo hace ejecutable son sus permisos. El comando chmod +x añade el permiso de ejecución (eXecute) al archivo.",
+      "explanation_en": "Unlike Windows, Unix-based systems (Linux, macOS) rely on file permission bits rather than file extensions to determine executability. Running chmod +x grants execute permission on the script."
+    },
+    {
+      "id": 60,
+      "category": "Linux & Bash Scripting",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "How should \"file.txt\" end up after executing this command?: `echo \"foo\" >> file.txt && echo \"bar\" > file.txt`",
+      "options": [
+        {
+          "id": "a",
+          "text": "The file contains \"\"foobar\"\""
+        },
+        {
+          "id": "b",
+          "text": "The file contains \"\"foo\"\" and \"\"bar\"\" in two different lines"
+        },
+        {
+          "id": "c",
+          "text": "The file contains \"\"bar\"\""
+        },
+        {
+          "id": "d",
+          "text": "None of the options"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "El comando tiene dos partes separadas por && (que significa: ejecuta el segundo comando solo si el primero fue exitoso).*\n\n1. *echo \"foo\" >> file.txt: El operador >> añade \"foo\" al final del archivo.*\n2. *echo \"bar\" > file.txt: El operador > sobrescribe completamente el archivo con \"bar\". Por lo tanto, no importa qué había antes (incluyendo el \"foo\" recién añadido), el archivo terminará conteniendo únicamente \"bar\".",
+      "explanation_en": "The && operator runs the second command if the first succeeds. First, echo 'foo' >> file.txt appends 'foo' to file.txt; next, echo 'bar' > file.txt uses single > redirection, which truncates and completely overwrites file.txt with 'bar'. Therefore, the file ends up containing only 'bar'."
+    },
+    {
+      "id": 61,
+      "category": "Linux & Bash Scripting",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In a shell script, what does the $? variable represent, and how is it used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stores the exit status code of the most recently executed command (0 for success, non-zero for failure) and is used for error handling."
+        },
+        {
+          "id": "b",
+          "text": "It represents the process ID of the current shell."
+        },
+        {
+          "id": "c",
+          "text": "It stores the number of lines in the script."
+        },
+        {
+          "id": "d",
+          "text": "It contains the total execution time of the script."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "En un script de shell (como Bash), la variable $? almacena el código de estado de salida (exit status) del último comando ejecutado. Un valor de 0 significa éxito, mientras que cualquier valor distinto de 0 indica un error, por lo que se usa en condicionales para el manejo de errores. (Nota: La opción 'b' corresponde a la variable $$).",
+      "explanation_en": "In shell scripting (Bash), the $? variable stores the exit status code of the most recently executed command. A value of 0 indicates success, while any non-zero value indicates an error, making it essential for conditional error handling. (Note: Option 'b' describes the $$ variable)."
+    },
+    {
+      "id": 62,
+      "category": "Git & Version Control",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "question": "Which of the following statements describe Distributed Version Control Systems? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not provide offline access."
+        },
+        {
+          "id": "b",
+          "text": "Merging is really painful."
+        },
+        {
+          "id": "c",
+          "text": "Every developer has their own local repository."
+        },
+        {
+          "id": "d",
+          "text": "Branching and merging is much easier compared to centralized version control repositories."
+        }
+      ],
+      "correct_answers": [
+        "c",
+        "d"
+      ],
+      "select_count": 2,
+      "explanation_es": "c. Every developer has their own local repository: En los sistemas distribuidos (como Git), cada persona tiene una copia local completa del repositorio, con todo el historial.\n d. Branching and merging is much easier compared to centralized version control repositories: Al trabajar de forma local, crear ramas (branching) y fusionarlas (merging) es un proceso rápido y fundamental en el flujo de trabajo distribuido. (La opción \"a\" es incorrecta porque sí permiten acceso offline, y la \"b\" es incorrecta porque justamente facilitan el proceso de merge).",
+      "explanation_en": "In Distributed Version Control Systems (such as Git), every developer has a full local copy of the repository including its complete history, making offline work possible and branching/merging fast and lightweight compared to centralized systems."
+    },
+    {
+      "id": 63,
+      "category": "Git & Version Control",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "question": "Which of the following statements describe Centralized Version Control Systems? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not provide offline access."
+        },
+        {
+          "id": "b",
+          "text": "Branching and merging is much easier."
+        },
+        {
+          "id": "c",
+          "text": "Has a single point of failure, which is the remote central VCS instance."
+        },
+        {
+          "id": "d",
+          "text": "Every developer has their own local repository."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "c"
+      ],
+      "select_count": 2,
+      "explanation_es": "a. Do not provide offline access: A diferencia de los sistemas distribuidos, en los centralizados (como SVN) necesitas conexión al servidor central para realizar la mayoría de las operaciones (como hacer un commit o ver el historial).\n c. Has a single point of failure, which is the remote central VCS instance: Si el servidor central se cae, nadie puede colaborar ni guardar cambios hasta que se recupere. (La opción \"b\" es falsa porque ramificar suele ser más complejo, y la \"d\" describe a un sistema distribuido, no centralizado).",
+      "explanation_en": "In Centralized Version Control Systems (such as SVN), developers depend on network access to a central server for commits and history lookups, creating a single point of failure if the central VCS server goes offline."
+    },
+    {
+      "id": 64,
+      "category": "Git & Version Control",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "In Source Control Management, merging is an event that occurs when we solve all conflicts and update a branch",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Nota técnica: Aunque puedes hacer un merge (fusión) sin que existan conflictos (como un fast-forward), la definición general en el contexto de estas evaluaciones es verdadera, ya que el evento de merge actualiza la rama destino y requiere obligatoriamente que se resuelvan todos los conflictos en caso de que existan para poder completarse.",
+      "explanation_en": "Technical note: While a merge can occur without conflicts (such as a fast-forward merge), in SCM terminology a merge integrates changes into a target branch and can only be finalized once all merge conflicts have been resolved."
+    },
+    {
+      "id": 65,
+      "category": "Git & Version Control",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the main purpose of tags in Source Control Management (SCM)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tags mark important points in the project's history, like releases or key versions, making them easy to find and access."
+        },
+        {
+          "id": "b",
+          "text": "Tags automatically combine branches and fix code conflicts."
+        },
+        {
+          "id": "c",
+          "text": "Tags let developers create backups for personal use."
+        },
+        {
+          "id": "d",
+          "text": "Tags provide a detailed log of every change and who made it."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "a. Tags mark important points in the project's history, like releases or key versions, making them easy to find and access: Los tags (etiquetas) se usan típicamente para marcar versiones específicas del código (por ejemplo, v1.0.0 o v2.1.3) para facilitar su identificación en el historial.",
+      "explanation_en": "Tags mark specific, immutable milestones in a repository's commit history—such as software releases or version checkpoints (e.g., v1.0.0)—making them easy to locate and reference."
+    },
+    {
+      "id": 66,
+      "category": "Git & Version Control",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "A branch allows you to create a copy (or snapshot) of the repository that you can modify in parallel without altering the main set",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Una rama (branch) te permite crear una línea de desarrollo independiente para trabajar en nuevas características o correcciones de errores sin afectar el código principal (main/master).",
+      "explanation_en": "A branch creates an independent line of development in a repository, allowing developers to build features or fix bugs in isolation without altering the main codebase."
+    },
+    {
+      "id": 67,
+      "category": "Git & Version Control",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "In a Version Control context, what is a repository?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a database of all the edits and/or historical versions of your project."
+        },
+        {
+          "id": "b",
+          "text": "It is a development practice where developers integrate code into a shared database frequently."
+        },
+        {
+          "id": "c",
+          "text": "It is a File server where you can store all your code and files."
+        },
+        {
+          "id": "d",
+          "text": "It is a database that stores unstructured data that is classified and tagged with metadata."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "a. It is a database of all the edits and/or historical versions of your project: Un repositorio en control de versiones no es solo un servidor de archivos; es una base de datos que rastrea y almacena todo el historial de cambios, confirmaciones (commits) y versiones de tu proyecto. (La opción \"b\" describe la Integración Continua, la \"c\" describe un simple servidor de archivos FTP/NFS, y la \"d\" describe un Data Lake o almacenamiento de objetos).",
+      "explanation_en": "A version control repository is a database that tracks and stores all edits, commits, metadata, and historical versions of a project over time."
+    },
+    {
+      "id": 68,
+      "category": "Software Testing & QA",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Which definition matches which type of testing?",
+      "pairs": [
+        {
+          "left": "It determines whether the combined modules are working as expected",
+          "right": "Integration Testing"
+        },
+        {
+          "left": "It tests the functionality of each module/unit",
+          "right": "Unit Testing"
+        },
+        {
+          "left": "It tests the funtionality of modules/units combined",
+          "right": "Integration Testing"
+        }
+      ],
+      "explanation_es": "Unit Testing (pruebas unitarias) se realiza durante la fase de desarrollo para verificar cada módulo o unidad de código de forma aislada y confirmar que está listo para usarse. Integration Testing (pruebas de integración) verifica que los módulos combinados funcionen correctamente juntos y suele involucrar también a los testers/QA.",
+      "explanation_en": "Unit Testing is performed during the development phase to test each isolated module/unit and confirm it is ready for use. Integration Testing verifies that combined modules work properly together and often involves QA testers."
+    },
+    {
+      "id": 69,
+      "category": "Software Testing & QA",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which statement accurately describes Black-box testing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tester has visibility into the internal workings of the component or system being tested."
+        },
+        {
+          "id": "b",
+          "text": "Tests that are done can be either functional or non-functional."
+        },
+        {
+          "id": "c",
+          "text": "The tester is aware of the internal structure of the item being tested."
+        },
+        {
+          "id": "d",
+          "text": "The tester does not have access to or visibility into the internal workings of the component or system."
+        },
+        {
+          "id": "e",
+          "text": "The internal structure of the item being tested is not known to the Tester."
+        }
+      ],
+      "correct_answers": [
+        "d"
+      ],
+      "explanation_es": "d. The tester does not have access to or visibility into the internal workings of the component or system: En las pruebas de caja negra (Black-box), quien evalúa se enfoca en las entradas y salidas sin ver ni conocer el código fuente o la lógica interna.",
+      "explanation_en": "In Black-box testing, the tester evaluates inputs and expected outputs without having access to or visibility into the internal source code or implementation details of the system."
+    },
+    {
+      "id": 70,
+      "category": "Software Testing & QA",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which of the following options best describes the purpose of End-to-End (E2E) testing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Testing the interaction between individual components of the system."
+        },
+        {
+          "id": "b",
+          "text": "Verifying that the entire workflow of the application works correctly, simulating the user experience."
+        },
+        {
+          "id": "c",
+          "text": "Evaluating the functionality of isolated code units."
+        },
+        {
+          "id": "d",
+          "text": "Identifying issues in communication between different modules of the system."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "b. Verifying that the entire workflow of the application works correctly, simulating the user experience: Las pruebas E2E (End-to-End) prueban el sistema completo desde el principio hasta el final (por ejemplo, desde que el usuario hace login hasta que completa una compra y se guarda en la base de datos) para asegurar que el flujo real funcione como se espera.",
+      "explanation_en": "End-to-End (E2E) testing validates the complete application workflow from start to finish—simulating real user journeys across UI, backend, and database layers."
+    },
+    {
+      "id": 71,
+      "category": "Software Testing & QA",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "When a mock is required in unit tests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "when the unit being tested has external dependencies."
+        },
+        {
+          "id": "b",
+          "text": "when the unit being tested requires input parameters."
+        },
+        {
+          "id": "c",
+          "text": "when the unit being tested is too complex."
+        },
+        {
+          "id": "d",
+          "text": "when the unit being tested will not return an specific result."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "a. when the unit being tested has external dependencies: Los \"mocks\" (simulacros) se utilizan para reemplazar dependencias externas (como bases de datos, APIs de terceros, o servicios web) para poder aislar y probar únicamente la lógica de la unidad de código en cuestión.",
+      "explanation_en": "Mocks are test doubles used to replace external dependencies (such as databases, third-party APIs, or network services) so the unit under test can be verified in isolation."
+    },
+    {
+      "id": 72,
+      "category": "Software Testing & QA",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the purpose of integration testing in the testing pyramid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Verify the visual appearance of the interface."
+        },
+        {
+          "id": "b",
+          "text": "Test the functionality of services or components together."
+        },
+        {
+          "id": "c",
+          "text": "Validate application performance under heavy loads."
+        },
+        {
+          "id": "d",
+          "text": "Evaluate application usability."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "b. Test the functionality of services or components together: El propósito de las pruebas de integración es verificar que los distintos módulos o servicios individuales funcionen correctamente cuando se conectan e interactúan entre sí.",
+      "explanation_en": "The purpose of integration testing in the testing pyramid is to verify that multiple individual services, modules, or components communicate and function properly when combined."
+    },
+    {
+      "id": 73,
+      "category": "Software Testing & QA",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In Unit Testing, what does AAA stands for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arrange, Act, Assert"
+        },
+        {
+          "id": "b",
+          "text": "Arrange, Assert, Abort (in error scenarios)"
+        },
+        {
+          "id": "c",
+          "text": "Alter, Act, Assert"
+        },
+        {
+          "id": "d",
+          "text": "Alter, Act, Affirm"
+        },
+        {
+          "id": "e",
+          "text": "Alter, Act, Abort (in error scenarios)"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "a. Arrange, Act, Assert: Es el patrón estándar para escribir pruebas unitarias. Arrange (preparar los datos y variables), Act (ejecutar la función a probar) y Assert (comprobar que el resultado es el esperado).",
+      "explanation_en": "AAA stands for 'Arrange, Act, Assert'—the standard three-phase structure for writing clean unit tests: setting up preconditions (Arrange), invoking the unit under test (Act), and verifying outcomes (Assert)."
+    },
+    {
+      "id": 74,
+      "category": "Agile Metrics & Jira",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Which of the following sentences is incorrect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stories should contain all the available scope definition. Tasks represent the specific pieces of work needed to achieve the scope of the Story"
+        },
+        {
+          "id": "b",
+          "text": "Tasks should have the effort or duration estimate in time units"
+        },
+        {
+          "id": "c",
+          "text": "Stories should always have the effort or duration estimate in time units"
+        },
+        {
+          "id": "d",
+          "text": "A properly defined Task has clear information in regards to what is the expected outcome of the Task"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "c. Stories should always have the effort or duration estimate in time units: En metodologías ágiles (como Scrum), las Historias de Usuario (Stories) generalmente se estiman usando puntos de historia (Story Points) basados en complejidad y esfuerzo relativo, no en unidades de tiempo exactas (horas/días). Las Tareas (Tasks), por otro lado, sí se suelen estimar en horas.",
+      "explanation_en": "This statement is incorrect (making it the right choice). In Agile frameworks like Scrum, User Stories are typically estimated using relative complexity units (Story Points), whereas child Tasks are broken down and estimated in time units (hours)."
+    },
+    {
+      "id": 75,
+      "category": "Agile Metrics & Jira",
+      "type": "single_choice",
+      "difficulty": 5,
+      "question": "In Wiki Markup, what does \"\"{{var myVar;}}\"\" (without double quotes) do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Renders a heading."
+        },
+        {
+          "id": "b",
+          "text": "Renders a bold text."
+        },
+        {
+          "id": "c",
+          "text": "Renders a monospace code text."
+        },
+        {
+          "id": "d",
+          "text": "Nothing. It is not valid Wiki markup."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "c. Renders a monospace code text: En sistemas que usan Wiki Markup (como Jira o Confluence), encerrar texto entre llaves dobles {{ }} se utiliza para formatear el texto como código en línea (monospace), lo que es útil para resaltar variables o fragmentos de código en medio de un párrafo.",
+      "explanation_en": "In Wiki Markup (used by Jira and Confluence), wrapping text in double curly braces {{ }} renders it as inline monospace code text."
+    },
+    {
+      "id": 76,
+      "category": "Agile Metrics & Jira",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "It is a graphical representation that focuses on the cycle time of individual issues.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Burndown chart"
+        },
+        {
+          "id": "b",
+          "text": "Gantt chart"
+        },
+        {
+          "id": "c",
+          "text": "Control chart"
+        },
+        {
+          "id": "d",
+          "text": "PERT Chart"
+        },
+        {
+          "id": "e",
+          "text": "Cause-Effect chart"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "En metodologías ágiles (especialmente en Kanban), un Control Chart (Gráfico de Control) se utiliza específicamente para medir y visualizar el \"cycle time\" (tiempo de ciclo) de tareas o incidencias individuales, ayudando a identificar valores atípicos y medir la previsibilidad del flujo de trabajo.",
+      "explanation_en": "In Agile and Kanban workflows, a Control Chart plots the cycle time of individual issues over time, helping teams spot outliers and measure workflow predictability."
+    },
+    {
+      "id": 77,
+      "category": "Agile Metrics & Jira",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In Markdown, how do you strikethrough a text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "~~Strikethrough text~~"
+        },
+        {
+          "id": "b",
+          "text": "~Strikethrough text~"
+        },
+        {
+          "id": "c",
+          "text": "-Strikethrough text-"
+        },
+        {
+          "id": "d",
+          "text": "--Strikethrough text--"
+        },
+        {
+          "id": "e",
+          "text": "<strike>Strikethrough text</strike>"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "En la sintaxis extendida de Markdown, comúnmente utilizada en plataformas como GitHub o Slack, para tachar un texto debes envolverlo utilizando dos tildes de la ñ (virgulillas) a cada lado.",
+      "explanation_en": "In extended Markdown syntax (such as GitHub Flavored Markdown and Slack), wrapping text in double tildes (~~text~~) renders strikethrough formatting."
+    },
+    {
+      "id": 78,
+      "category": "Agile Metrics & Jira",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "In Markdown, what does \"===\" (without double quotes) do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Marks above line to be a Heading."
+        },
+        {
+          "id": "b",
+          "text": "Marks below line to be a Heading."
+        },
+        {
+          "id": "c",
+          "text": "Creates a Horizontal Rule."
+        },
+        {
+          "id": "d",
+          "text": "Opens a Block Quote."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "En Markdown existe un estilo de encabezados llamado \"Setext\". Si colocas tres o más signos de igual (===) debajo de una línea de texto, Markdown convierte automáticamente esa línea superior en un encabezado principal o de nivel 1 (equivalente a <h1> en HTML o a # Encabezado). Para crear una línea horizontal, se suelen usar guiones --- o asteriscos",
+      "explanation_en": "In Setext-style Markdown headings, placing three or more equals signs (===) directly beneath a line of text turns that line into a level-1 heading (equivalent to <h1> or # Heading), whereas --- creates a horizontal rule or level-2 heading."
+    },
+    {
+      "id": 79,
+      "category": "Debugging & Code Quality",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "An issue tracking system is meant to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Manage and maintain lists of issues."
+        },
+        {
+          "id": "b",
+          "text": "Define a software project schedule."
+        },
+        {
+          "id": "c",
+          "text": "Manage software projects."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Aunque los sistemas de seguimiento de incidencias modernos (como Jira) suelen tener integradas funciones de gestión de proyectos, su propósito fundamental y central (por definición de \"issue tracking\") es gestionar, registrar, priorizar y mantener listas de problemas, errores o tareas (\"issues\") reportadas.",
+      "explanation_en": "While modern issue trackers (such as Jira) include broader project management tools, the core purpose of an issue tracking system is to log, prioritize, and maintain lists of bugs, tasks, and reported issues."
+    },
+    {
+      "id": 80,
+      "category": "Debugging & Code Quality",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "When is more appropriate to use remote debugging?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the target program is running in a different language and runtime as the debugger program."
+        },
+        {
+          "id": "b",
+          "text": "When the target program is running in a different CPU architecture as the the debugger program."
+        },
+        {
+          "id": "c",
+          "text": "When the target program is running in a different computer as the debugger program."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "La \"depuración remota\" consiste literalmente en que la herramienta de depuración (debugger) se ejecuta en una máquina local, mientras que el código o la aplicación que se está probando se ejecuta en una máquina física o virtual separada (diferente ordenador/servidor) conectada a través de una red.",
+      "explanation_en": "Remote debugging attaches a debugger running on a local developer machine to a target application executing on a separate physical or virtual machine over a network."
+    },
+    {
+      "id": 81,
+      "category": "Debugging & Code Quality",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which are the two major components of step-through debugging?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A debugger that is listening for debug information."
+        },
+        {
+          "id": "b",
+          "text": "A TCP connection enabling remote debugging."
+        },
+        {
+          "id": "c",
+          "text": "An underneath virtual machine."
+        },
+        {
+          "id": "d",
+          "text": "A process that is sending debug information."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "d"
+      ],
+      "select_count": 2,
+      "explanation_es": "A nivel de arquitectura fundamental, el \"step-through debugging\" (depuración paso a paso) requiere dos partes principales comunicándose entre sí: el proceso de la aplicación objetivo (que pausa la ejecución y emite o envía el estado/información) y el cliente del depurador (que escucha, recibe esta información y presenta la interfaz al usuario para controlar el flujo.",
+      "explanation_en": "At an architectural level, step-through debugging consists of two main components: the target application process being debugged (which pauses and reports state) and the debugger client/frontend (which controls execution and inspects variables)."
+    },
+    {
+      "id": 82,
+      "category": "Debugging & Code Quality",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "What is a break point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is an intentional stopping or pausing place in a program used for debugging purposes."
+        },
+        {
+          "id": "b",
+          "text": "It is a program condition to stop or pause a program during runtime."
+        },
+        {
+          "id": "c",
+          "text": "It is an extension provided by a programming language to stop the execution of a program under specific conditions."
+        },
+        {
+          "id": "d",
+          "text": "None of the options."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "En el contexto del desarrollo de software, un punto de interrupción (breakpoint) se define de manera estándar como una marca intencional colocada por el desarrollador para indicarle a la herramienta de depuración que detenga temporalmente la ejecución del código. Esto permite inspeccionar el estado del programa, el valor de las variables y la pila de llamadas en ese momento exacto.",
+      "explanation_en": "A breakpoint is an intentional pause marker set by a developer instructing the debugger to suspend program execution at a specific line so variables, memory, and the call stack can be inspected."
+    },
+    {
+      "id": 83,
+      "category": "Debugging & Code Quality",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "While debugging, consider the following code with your current instruction pointer (the line that will be executed next, indicated by ->) at the f(x) line in g(), having been called by the g(2) line in main():\n\npublic class TestProg {\n    static void f(int x) {\n        System.out.println(\"num is \" + (x+0));\n    }\n    static void g(int x) {\n->      f(x);\n        f(1);\n    }\n    public static void main (String args[]) {\n        g(2);\n        g(3);\n    }\n}\n\nIf you were to step into, which one would be the next statement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You will move to println() line in f()."
+        },
+        {
+          "id": "b",
+          "text": "You will move to f(1) line in g()."
+        },
+        {
+          "id": "c",
+          "text": "You will move to g(3) line in main()."
+        },
+        {
+          "id": "d",
+          "text": "None of the options."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "En el contexto de la depuración de código (debugging), la acción \"step into\" (adentrarse o paso a paso por instrucciones) se utiliza para entrar dentro del método que se está a punto de ejecutar. Según el planteamiento, el puntero de instrucción (indicado por ->) está detenido justo antes de ejecutar la llamada al método f(x). Al presionar \"step into\", el depurador abandonará temporalmente el método g() y entrará en la declaración del método f(int x), deteniéndose en su primera línea de código ejecutable, la cual es la instrucción System.out.println(\"num is \" + (x+0));. Por el contrario, si se usara la acción \"step over\", el programa ejecutaría la función completa y pasaría a la línea f(1);.",
+      "explanation_en": "In debugging, 'Step Into' enters the body of the method about to be invoked. Since the instruction pointer (->) is at f(x) inside g(), stepping into enters f(int x) and stops at its first executable statement: System.out.println('num is ' + (x+0));. By contrast, 'Step Over' would execute f(x) completely and advance to f(1);."
+    },
+    {
+      "id": 84,
+      "category": "Debugging & Code Quality",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Is Unit Testing a supporting tool for debugging?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Las pruebas unitarias aíslan partes específicas del código para verificar su funcionamiento. Cuando una prueba unitaria falla, ayuda enormemente al proceso de depuración (debugging) al reducir y señalar exactamente qué pequeña unidad de código o módulo contiene el error, sirviendo como una excelente herramienta de soporte.",
+      "explanation_en": "Unit tests isolate small units of code to verify expected behavior. When a unit test fails, it pinpoints the exact module or function containing the defect, making unit testing an effective supporting tool for debugging."
+    },
+    {
+      "id": 85,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "A method is about to be invoked, and you want to debug into the code of that method, so the next step is to go into that method and continue debugging step-by-step. Which debugger options achieves this result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Step into."
+        },
+        {
+          "id": "b",
+          "text": "Step over."
+        },
+        {
+          "id": "c",
+          "text": "Step return."
+        },
+        {
+          "id": "d",
+          "text": "Resume."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "La opción \"Step into\" (adentrarse) indica al depurador que debe entrar en el cuerpo del método que está a punto de ser invocado. Esto te permite cambiar el contexto y continuar examinando la ejecución del código instrucción por instrucción dentro de ese método específico. Por el contrario, \"Step over\" ejecutaría el método completo de un solo paso sin entrar a mostrarte sus detalles internos.",
+      "explanation_en": "'Step Into' instructs the debugger to enter the invoked method and pause at its first internal line so you can trace it line by line, whereas 'Step Over' executes the entire method call in one step."
+    },
+    {
+      "id": 86,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which is the mechanism of basing an object or class upon another object or class, retaining similar implementation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inheritance"
+        },
+        {
+          "id": "b",
+          "text": "Encapsulation"
+        },
+        {
+          "id": "c",
+          "text": "Composition"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "La herencia (Inheritance) es el mecanismo fundamental en la programación orientada a objetos que permite crear una nueva clase basándose en una clase existente, heredando y reutilizando sus atributos y métodos.",
+      "explanation_en": "Inheritance is the fundamental OOP mechanism that allows a new class to be based upon an existing class, inheriting and reusing its fields and methods."
+    },
+    {
+      "id": 87,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which principle is defined as: \"Every piece of knowledge must have a single, unambiguous, authoritative representation within a system\" ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DRY"
+        },
+        {
+          "id": "b",
+          "text": "KISS"
+        },
+        {
+          "id": "c",
+          "text": "YAGNI"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "DRY significa \"Don't Repeat Yourself\" (No te repitas). Esta frase es la definición original del principio formulada por Andy Hunt y Dave Thomas en su libro \"The Pragmatic Programmer\", la cual busca evitar la duplicación lógica y de código en el desarrollo de software.",
+      "explanation_en": "DRY stands for 'Don't Repeat Yourself,' originally formulated by Andy Hunt and Dave Thomas in 'The Pragmatic Programmer' to prevent duplication of knowledge and logic across a codebase."
+    },
+    {
+      "id": 88,
+      "category": "Web Development, HTTP & APIs",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "We as developers focus on creating maintainable code by following the rule \"low coupling, high cohesion\"",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Una de las reglas de oro en la ingeniería de software para diseñar sistemas robustos y fáciles de mantener es buscar un \"bajo acoplamiento\" (los distintos módulos o clases son independientes y las dependencias entre ellos son mínimas) y una \"alta cohesión\" (las responsabilidades dentro de una misma clase o módulo están fuertemente relacionadas y enfocadas en un único propósito.",
+      "explanation_en": "A foundational rule of software engineering for building maintainable systems is aiming for low coupling (minimal interdependence between modules) and high cohesion (strongly focused, related responsibilities within each module)."
+    },
+    {
+      "id": 89,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which principle states that most systems work best if they are kept simple rather than made complicated; therefore, simplicity should be a key goal in design, and unnecessary complexity should be avoided ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "KISS"
+        },
+        {
+          "id": "b",
+          "text": "DRY"
+        },
+        {
+          "id": "c",
+          "text": "YAGNI"
+        },
+        {
+          "id": "d",
+          "text": "Single Level of Abstraction"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "KISS es el acrónimo de \"Keep It Simple, Stupid\" (o \"Keep It Super Simple\"). Es un principio de diseño que establece exactamente lo descrito en el enunciado: los sistemas funcionan mejor cuando se mantienen simples en lugar de hacerlos complejos, por lo que la simplicidad debe primar en el diseño y el código, evitando cualquier nivel de complejidad que no sea estrictamente necesario.",
+      "explanation_en": "KISS stands for 'Keep It Simple, Stupid' (or 'Keep It Super Simple'), a design principle stating that systems work best when kept simple rather than unnecessarily complex."
+    },
+    {
+      "id": 90,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which concept refers to the degree of interdependence between software modules; a measure of how closely connected two or more modules are; the strength of the relationships between modules.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Coupling"
+        },
+        {
+          "id": "b",
+          "text": "Cohesion"
+        },
+        {
+          "id": "c",
+          "text": "Composition"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "En ingeniería de software, el acoplamiento (Coupling) es la medida exacta del grado de interdependencia entre diferentes módulos. Un acoplamiento bajo (lo ideal) significa que los módulos son independientes y pueden ser modificados o probados sin afectar severamente a otros módulos. Por el contrario, la cohesión (Cohesion) mide la relación de los elementos dentro de un mismo módulo.",
+      "explanation_en": "Coupling measures the degree of interdependence between separate software modules. Low coupling allows modules to change independently without cascading impacts, whereas cohesion measures how closely related elements are within a single module."
+    },
+    {
+      "id": 91,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which principle states that classes should achieve polymorphic behavior and code reuse by their composition (by containing instances of other classes that implement the desired functionality) rather than inheritance from a base or parent class.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Composition over inheritance"
+        },
+        {
+          "id": "b",
+          "text": "Single level of abstraction"
+        },
+        {
+          "id": "c",
+          "text": "Dependency inversion principle"
+        },
+        {
+          "id": "d",
+          "text": "Interface segregation principle"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El principio de \"Composición sobre herencia\" dicta exactamente lo que describe el enunciado: es mejor reutilizar código y lograr polimorfismo incluyendo (componiendo) objetos de otras clases como atributos, en lugar de extender o heredar directamente de una clase padre. Esto reduce el acoplamiento y aumenta la flexibilidad del diseño.",
+      "explanation_en": "The 'Composition over Inheritance' principle states that classes should achieve polymorphic behavior and code reuse by composing objects with desired functionality rather than inheriting from a base class, reducing tight hierarchical coupling."
+    },
+    {
+      "id": 92,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "The HTML <canvas> element is used to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "draw graphics"
+        },
+        {
+          "id": "b",
+          "text": "create draggable elements"
+        },
+        {
+          "id": "c",
+          "text": "display database records"
+        },
+        {
+          "id": "d",
+          "text": "display xml elements"
+        },
+        {
+          "id": "e",
+          "text": "display another webpage"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El elemento <canvas> de HTML se utiliza como un contenedor para dibujar gráficos sobre la marcha en una página web mediante secuencias de comandos (scripts), generalmente utilizando JavaScript.",
+      "explanation_en": "The HTML <canvas> element provides a resolution-dependent bitmap drawing surface used to render dynamic graphics on the fly via scripting (typically JavaScript)."
+    },
+    {
+      "id": 93,
+      "category": "Web Development, HTTP & APIs",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "In CSS inline elements are normally displayed without starting a new line.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "En CSS, los elementos en línea (inline elements, como <span>, <a> o <strong>) ocupan solo el ancho necesario para su contenido y se muestran de forma continua en la misma línea que el texto u otros elementos adyacentes. Son los elementos de bloque (block elements, como <div> o <p>) los que normalmente fuerzan un salto y comienzan en una nueva línea.",
+      "explanation_en": "In CSS, inline elements (such as <span>, <a>, and <strong>) take up only as much width as needed and flow on the same line without starting a new line, unlike block-level elements (such as <div> or <p>)."
+    },
+    {
+      "id": 94,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "What is the correct hierarchy to define the specificity of a CSS selector? Consider 1 as highest and 4 as lowest.",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) Inline styles (2) Elements and pseudo elements (3) Classes, attributes and pseudo classes (4) Ids"
+        },
+        {
+          "id": "b",
+          "text": "(1) Inline styles (2) Classes, attributes and pseudo classes (3) Elements and pseudo elements (4) Ids"
+        },
+        {
+          "id": "c",
+          "text": "(1) Inline styles (2) Ids (3) Classes, attributes and pseudo classes (4) Elements and pseudo elements"
+        },
+        {
+          "id": "d",
+          "text": "(1) Ids (2) Inline styles (3) Classes, attributes and pseudo classes (4) Elements and pseudo elements"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "La especificidad en CSS determina qué regla se aplica cuando varias reglas apuntan al mismo elemento. La jerarquía estricta, de mayor peso (1) a menor peso (4), es: primero los estilos en línea declarados directamente en la etiqueta HTML, luego los selectores de ID (#), después los selectores de clase (.), atributos ([]) y pseudo-clases (:hover), y finalmente, con el peso más bajo, los selectores de elementos (etiquetas como h1, div) y pseudo-elementos (::before).",
+      "explanation_en": "CSS selector specificity is evaluated from highest to lowest weight in this exact order: 1) Inline styles, 2) IDs (#id), 3) Classes (.class), attributes ([attr]), and pseudo-classes (:hover), and 4) Elements (div, h1) and pseudo-elements (::before)."
+    },
+    {
+      "id": 95,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which HTML attribute specifies an alternate text for an image in case the image cannot be displayed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "alt"
+        },
+        {
+          "id": "b",
+          "text": "title"
+        },
+        {
+          "id": "c",
+          "text": "src"
+        },
+        {
+          "id": "d",
+          "text": "fallback"
+        },
+        {
+          "id": "e",
+          "text": "text"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El atributo alt (alternative text) se utiliza dentro de la etiqueta <img> en HTML. Su propósito es definir un texto descriptivo que aparecerá en caso de que el navegador falle al cargar la imagen. Además, es un atributo crucial para la accesibilidad web, ya que los lectores de pantalla lo utilizan para describir las imágenes a los usuarios con discapacidad visual.",
+      "explanation_en": "The alt attribute on an HTML <img> tag specifies fallback alternative text displayed if the image fails to load and read aloud by screen readers for web accessibility."
+    },
+    {
+      "id": 96,
+      "category": "Web Development, HTTP & APIs",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "The data stored in sessionStorage persists until is explicitly deleted. Changes made are saved and available for all current and future visits to the site.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "La afirmación describe el comportamiento de localStorage. Los datos en sessionStorage no están disponibles para futuras visitas; se borran automáticamente tan pronto como se cierra la pestaña o ventana específica del navegador.",
+      "explanation_en": "This statement describes localStorage. Data stored in sessionStorage is scoped to a single browser tab/window and is automatically cleared as soon as that tab or window is closed."
+    },
+    {
+      "id": 97,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In CSS, what is the default value of the \"position\" property?",
+      "options": [
+        {
+          "id": "a",
+          "text": "static"
+        },
+        {
+          "id": "b",
+          "text": "relative"
+        },
+        {
+          "id": "c",
+          "text": "absolute"
+        },
+        {
+          "id": "d",
+          "text": "fixed"
+        },
+        {
+          "id": "e",
+          "text": "default"
+        },
+        {
+          "id": "f",
+          "text": "inherit"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Por defecto, todos los elementos HTML tienen la propiedad position: static. Esto significa que el elemento se posiciona de acuerdo con el flujo normal del documento y no se ve afectado por las propiedades de desplazamiento top, bottom, left o right.",
+      "explanation_en": "By default, every HTML element has position: static, meaning it follows the normal document flow and ignores top, right, bottom, and left offset properties."
+    },
+    {
+      "id": 98,
+      "category": "Web Development, HTTP & APIs",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "The HTTP method DELETE is idempotent.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "En el contexto de las API REST y el protocolo HTTP, \"idempotente\" significa que hacer una solicitud idéntica múltiples veces tiene el mismo efecto en el estado del servidor que hacerla una sola vez. Si envías un DELETE para eliminar un recurso, el recurso se borra. Si envías ese mismo DELETE diez veces más, el estado final del servidor sigue siendo el mismo (el recurso sigue borrado), sin importar si el servidor responde con un 200 la primera vez y un 404 las siguientes.",
+      "explanation_en": "In HTTP and REST APIs, an idempotent method produces the same server state whether called once or multiple times identically. Deleting a resource with DELETE removes it on the first call, and subsequent identical DELETE calls leave the server in that same deleted state."
+    },
+    {
+      "id": 99,
+      "category": "Web Development, HTTP & APIs",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "HTTP is a stateful protocol, meaning it retains information about previous requests and interactions between the client and server.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "HTTP es inherentemente un protocolo stateless (sin estado). Por diseño, el servidor no guarda ninguna memoria (estado) sobre solicitudes anteriores del mismo cliente. Cada petición se trata como una transacción completamente nueva e independiente. Para \"simular\" el estado (como mantener una sesión iniciada), los desarrolladores deben usar mecanismos externos como Cookies, Tokens (JWT) o variables de sesión.",
+      "explanation_en": "HTTP is inherently a stateless protocol: by design, the server retains no session state between independent requests. Stateful sessions are built on top of HTTP using mechanisms like cookies, session IDs, or JWT tokens."
+    },
+    {
+      "id": 100,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the purpose of the HTTP status code 401?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unauthorized access"
+        },
+        {
+          "id": "b",
+          "text": "Request successful"
+        },
+        {
+          "id": "c",
+          "text": "Internal server error"
+        },
+        {
+          "id": "d",
+          "text": "Resource not found"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El código de estado HTTP 401 significa \"Unauthorized\" (No autorizado). Se utiliza cuando la petición requiere autenticación del usuario y esta ha fallado o no se ha proporcionado. Es decir, el cliente debe autenticarse para obtener la respuesta solicitada.",
+      "explanation_en": "HTTP status code 401 (Unauthorized) indicates that the request lacks valid authentication credentials for the target resource, requiring the client to authenticate first."
+    },
+    {
+      "id": 101,
+      "category": "Web Development, HTTP & APIs",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "A status code of 403 Forbidden indicates that the client has provided valid credentials but does not have permission to access the resource.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "El código 403 (Forbidden) indica que el servidor ha entendido la solicitud y conoce la identidad del cliente (las credenciales pueden ser válidas), pero se niega a autorizar la acción porque el cliente carece de los roles o privilegios específicos para acceder a ese recurso en particular.",
+      "explanation_en": "HTTP status code 403 (Forbidden) indicates that the server understood the request and recognized the client's identity, but refuses to authorize access because the client lacks sufficient permissions."
+    },
+    {
+      "id": 102,
+      "category": "Web Development, HTTP & APIs",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Is an application layer protocol for distributed, collaborative, hypermedia information systems. It's considered the foundation of data communication for the World Wide Web, where hypertext documents include hyperlinks to other resources that the user can easily access, for example by a mouse click or by tapping the screen in a web browser.",
+      "options": [
+        {
+          "id": "a",
+          "text": "HTTP"
+        },
+        {
+          "id": "b",
+          "text": "FTP"
+        },
+        {
+          "id": "c",
+          "text": "SSH"
+        },
+        {
+          "id": "d",
+          "text": "TCP"
+        },
+        {
+          "id": "e",
+          "text": "SMTP"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El texto proporciona la definición clásica y fundamental de HTTP (Hypertext Transfer Protocol). Es el protocolo de la capa de aplicación diseñado para transferir documentos hipertexto y es la base subyacente de toda la comunicación de datos en la web.",
+      "explanation_en": "This is the classic definition of HTTP (Hypertext Transfer Protocol), the application-layer protocol for distributed, collaborative, hypermedia information systems that underpins data communication on the World Wide Web."
+    },
+    {
+      "id": 103,
+      "category": "Web Development, HTTP & APIs",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which of the following HTTP methods are typically used for modifying or changing a resource on the server? (Select all that apply)",
+      "options": [
+        {
+          "id": "a",
+          "text": "POST"
+        },
+        {
+          "id": "b",
+          "text": "UPDATE"
+        },
+        {
+          "id": "c",
+          "text": "PUT"
+        },
+        {
+          "id": "d",
+          "text": "GET"
+        },
+        {
+          "id": "e",
+          "text": "PATCH"
+        },
+        {
+          "id": "f",
+          "text": "HEAD"
+        },
+        {
+          "id": "g",
+          "text": "OPTIONS"
+        },
+        {
+          "id": "h",
+          "text": "DELETE"
+        }
+      ],
+      "correct_answers": [
+        "c",
+        "e"
+      ],
+      "select_count": 2,
+      "explanation_es": "Es importante notar que \"UPDATE\" es un comando de bases de datos SQL, no un método HTTP válido. GET, HEAD y OPTIONS son métodos de solo lectura (no modifican recursos). DELETE se usa para eliminar.",
+      "explanation_en": "PUT (full replacement) and PATCH (partial update) are the HTTP methods specifically designed to modify existing server resources. UPDATE is a SQL keyword rather than an HTTP method, while GET, HEAD, and OPTIONS are read-only safe methods."
+    }
+  ]
+}

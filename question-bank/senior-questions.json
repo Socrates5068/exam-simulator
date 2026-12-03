@@ -1,0 +1,2931 @@
+{
+  "metadata": {
+    "title": "Banco de Preguntas - Entrevista Desarrollador Senior",
+    "version": "1.1.0",
+    "difficulty": "senior",
+    "total_questions": 101,
+    "categories": [
+      "Kanban & Lean",
+      "CI/CD",
+      "Databases (SQL & NoSQL)",
+      "OOP & Software Design Principles",
+      "Design Patterns & Anti-Patterns",
+      "Git & Version Control",
+      "Testing, Code Coverage & Profiling",
+      "Cloud Computing & Docker",
+      "Software Architecture & Anti-Patterns",
+      "Frontend, REST & GraphQL"
+    ],
+    "languages": [
+      "es",
+      "en"
+    ]
+  },
+  "questions": [
+    {
+      "id": 1,
+      "category": "Kanban & Lean",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Using Story Points or any sizing criteria is critical for Kanban to work properly.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "En Kanban, el enfoque principal está en optimizar el flujo continuo de trabajo y establecer límites de trabajo en progreso (WIP limits). Aunque tener tareas de un tamaño relativamente uniforme puede ayudar a mejorar la predictibilidad del flujo, el uso de estimaciones formales como Story Points u otros criterios de tamaño no es obligatorio ni \"crítico\" para que el método funcione, a diferencia de marcos como Scrum.",
+      "explanation_en": "In Kanban, the primary focus is on optimizing continuous workflow and establishing Work In Progress (WIP) limits. While having uniformly sized tasks can improve flow predictability, using formal estimations like Story Points or other sizing criteria is neither mandatory nor critical for the method to function, unlike frameworks such as Scrum."
+    },
+    {
+      "id": 2,
+      "category": "Kanban & Lean",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which of the following are typical meetings used by the Kanban approach? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Standup meeting."
+        },
+        {
+          "id": "b",
+          "text": "Operations review."
+        },
+        {
+          "id": "c",
+          "text": "Sprint planning meeting."
+        },
+        {
+          "id": "d",
+          "text": "Project steering committee meeting."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b"
+      ],
+      "select_count": 2,
+      "explanation_es": "El método Kanban define una serie de reuniones regulares conocidas como \"cadencias\". Entre las principales se encuentran la reunión diaria (Daily Kanban o Standup meeting) para sincronizar al equipo, y la Revisión de Operaciones (Operations review) para analizar la eficiencia del flujo en múltiples sistemas o equipos. La opción \"Sprint planning\" es una ceremonia exclusiva de Scrum, y el \"Project steering committee\" es un concepto de la gestión de proyectos tradicional.",
+      "explanation_en": "The Kanban method defines regular meetings known as 'cadences.' Key cadences include the Daily Kanban (or Standup meeting) to synchronize the team, and the Operations Review to analyze flow efficiency across multiple systems or teams. Sprint planning is exclusive to Scrum, and a Project steering committee comes from traditional project management."
+    },
+    {
+      "id": 3,
+      "category": "Kanban & Lean",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "What does WIP stand for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Work in progress\""
+        },
+        {
+          "id": "b",
+          "text": "\"Waste in planning\""
+        },
+        {
+          "id": "c",
+          "text": "The Japanese term for \"work item\""
+        },
+        {
+          "id": "d",
+          "text": "\"Work is pulled\""
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "WIP son las siglas de \"Work In Progress\" (Trabajo en Progreso). En la metodología Kanban, se refiere a todas las tareas que han comenzado pero que aún no han sido finalizadas.",
+      "explanation_en": "WIP stands for 'Work In Progress.' In Kanban, it refers to all tasks that have been started but are not yet completed."
+    },
+    {
+      "id": 4,
+      "category": "Kanban & Lean",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Which of the following statements is NOT correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kanban is recommended for a project that implies updates/maintenance of software"
+        },
+        {
+          "id": "b",
+          "text": "SCRUM teams can use Kanban for tasks follow up."
+        },
+        {
+          "id": "c",
+          "text": "Kanban is the same as SCRUM but without some SCRUM ceremonies"
+        },
+        {
+          "id": "d",
+          "text": "Kanban is not recommended for new products/features implementation"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "Esta afirmación es incorrecta (por lo tanto, la opción a elegir). Kanban y Scrum son metodologías con filosofías distintas: Scrum se basa en iteraciones fijas (Sprints) y roles definidos, mientras que Kanban se centra en un flujo continuo de trabajo y la limitación estricta del trabajo en progreso (WIP limits). Tratar a Kanban como si fuera simplemente un \"Scrum reducido\" es un error conceptual.",
+      "explanation_en": "This statement is incorrect (making it the right choice). Kanban and Scrum have distinct philosophies: Scrum relies on fixed iterations (Sprints) and defined roles, whereas Kanban focuses on continuous flow and strict WIP limits. Treating Kanban simply as a 'stripped-down Scrum' is a conceptual mistake."
+    },
+    {
+      "id": 5,
+      "category": "Kanban & Lean",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Check the statement which is true.",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is an ISO standard defining the details of kanban practices"
+        },
+        {
+          "id": "b",
+          "text": "Kanban is incompatible with knowledge work"
+        },
+        {
+          "id": "c",
+          "text": "Kanban requires single piece flow"
+        },
+        {
+          "id": "d",
+          "text": "Kanban is an aspect of lean management"
+        }
+      ],
+      "correct_answers": [
+        "d"
+      ],
+      "explanation_es": "Kanban nació en el marco del Sistema de Producción Toyota y es uno de los pilar e instrumentos principales de la gestión Lean (Lean Management). No existe un estándar ISO para Kanban, es ampliamente utilizado en el trabajo del conocimiento como el desarrollo de software, y no exige estrictamente un flujo de pieza única.",
+      "explanation_en": "Kanban originated within the Toyota Production System and is one of the core pillars of Lean Management. There is no ISO standard defining Kanban, it is widely applied in knowledge work such as software development, and it does not strictly require single-piece flow."
+    },
+    {
+      "id": 6,
+      "category": "Kanban & Lean",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does it mean when we say that work is pulled?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It means that there should never be any buffer queues between two phases of the value stream."
+        },
+        {
+          "id": "b",
+          "text": "It means that work should be started on an item as soon as work in the previous phase of the value stream has been completed."
+        },
+        {
+          "id": "c",
+          "text": "It means that work is not started on an item in a given phase of the value stream until a) the previous phase has been completed; and b) a slot is open in the next phase or resource, such that the WIP limit is respected."
+        },
+        {
+          "id": "d",
+          "text": "It means that any worker on a team has the right to remove work from a queue if that person has the knowledge needed to perform that work."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "En un sistema \"Pull\" (de tracción/extracción), el trabajo no se \"empuja\" a la siguiente fase tan pronto como se termina, sino que la fase subsiguiente \"jala\" la nueva tarea solo cuando tiene capacidad disponible, respetando siempre el límite de trabajo en progreso o WIP limit.",
+      "explanation_en": "In a 'Pull' system, work is not pushed to the next stage as soon as it finishes; instead, the downstream stage pulls a new item only when it has available capacity, strictly respecting the Work In Progress (WIP) limit."
+    },
+    {
+      "id": 7,
+      "category": "CI/CD",
+      "type": "multiple_choice",
+      "difficulty": 4,
+      "question": "Choose all that apply. Following a CI process demands a set up for every environment such as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Application server configuration."
+        },
+        {
+          "id": "b",
+          "text": "None of the options."
+        },
+        {
+          "id": "c",
+          "text": "Constant values configuration."
+        },
+        {
+          "id": "d",
+          "text": "Database connection information."
+        },
+        {
+          "id": "e",
+          "text": "Dependency injection configuration."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "c",
+        "d"
+      ],
+      "select_count": 3,
+      "explanation_es": "Un proceso de Integración Continua que gestiona múltiples entornos (como desarrollo, staging o producción) exige parametrizar y configurar cada ambiente de forma independiente. Esto incluye las credenciales e información de conexión a las bases de datos de cada entorno, los valores constantes/variables de entorno específicos y la configuración del servidor de aplicaciones correspondiente.",
+      "explanation_en": "A Continuous Integration process across multiple environments (such as development, staging, and production) requires independent parameterization for each environment, including database connection details, environment-specific constants/variables, and application server configurations."
+    },
+    {
+      "id": 8,
+      "category": "CI/CD",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which of these are common types of tests in a CI pipeline",
+      "options": [
+        {
+          "id": "a",
+          "text": "Design Tests"
+        },
+        {
+          "id": "b",
+          "text": "Smoke Tests"
+        },
+        {
+          "id": "c",
+          "text": "All of the options"
+        },
+        {
+          "id": "d",
+          "text": "Integration Tests"
+        },
+        {
+          "id": "e",
+          "text": "None of the options"
+        },
+        {
+          "id": "f",
+          "text": "Production Tests"
+        },
+        {
+          "id": "g",
+          "text": "Unit Tests"
+        }
+      ],
+      "correct_answers": [
+        "b",
+        "d",
+        "g"
+      ],
+      "select_count": 3,
+      "explanation_es": "Las pruebas unitarias (Unit Tests), las pruebas de integración (Integration Tests) y las pruebas de humo (Smoke Tests) son tipos esenciales de pruebas automatizadas que se ejecutan dentro del pipeline de CI para garantizar la calidad del software antes de aprobar cualquier cambio en el código.",
+      "explanation_en": "Unit Tests, Integration Tests, and Smoke Tests are essential automated test types executed inside a CI pipeline to verify software quality before approving code changes."
+    },
+    {
+      "id": 9,
+      "category": "CI/CD",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which of the following are primary goals of Continuous Integration",
+      "options": [
+        {
+          "id": "a",
+          "text": "Automate testing"
+        },
+        {
+          "id": "b",
+          "text": "None of the options"
+        },
+        {
+          "id": "c",
+          "text": "Reduce the frequency of code commits"
+        },
+        {
+          "id": "d",
+          "text": "Maintain a stable mainline"
+        },
+        {
+          "id": "e",
+          "text": "Detect integration issues early"
+        },
+        {
+          "id": "f",
+          "text": "Increase deployment times"
+        },
+        {
+          "id": "g",
+          "text": "All of the options"
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "d",
+        "e"
+      ],
+      "select_count": 3,
+      "explanation_es": "Los objetivos principales de la Integración Continua (CI) son ejecutar pruebas automatizadas con cada cambio, detectar fallos de integración de forma temprana y asegurar que la rama principal (mainline) se mantenga estable y compilable en todo momento. CI incentiva realizar commits de forma más frecuente (por lo que c es incorrecta) y reduce los tiempos de despliegue en lugar de aumentarlos (por lo que f es incorrecta).",
+      "explanation_en": "The primary goals of Continuous Integration (CI) are running automated tests on every change, detecting integration issues early, and maintaining a stable, buildable mainline at all times. CI encourages more frequent commits and reduces deployment times rather than increasing them."
+    },
+    {
+      "id": 10,
+      "category": "CI/CD",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "One of the benefits of CI with continuous automated testing is immediate feedback on system-wide impact of local changes",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Uno de los mayores valores de CI junto con las pruebas automatizadas es proporcionar retroalimentación rápida (fast feedback). Tan pronto como un desarrollador sube un cambio local, el pipeline valida si dicha modificación rompió alguna otra funcionalidad en el resto del sistema.",
+      "explanation_en": "One of the greatest benefits of CI paired with continuous automated testing is fast feedback. As soon as a developer pushes a local change, the pipeline validates whether that modification broke functionality elsewhere in the system."
+    },
+    {
+      "id": 11,
+      "category": "CI/CD",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "In CI, which methods can help detect issues introduced by a recent code change",
+      "options": [
+        {
+          "id": "a",
+          "text": "Waiting until the next release to test"
+        },
+        {
+          "id": "b",
+          "text": "Performing code reviews with CI feedback"
+        },
+        {
+          "id": "c",
+          "text": "Allowing only senior developers to push changes"
+        },
+        {
+          "id": "d",
+          "text": "All of the options"
+        },
+        {
+          "id": "e",
+          "text": "Running automated tests on each commit"
+        },
+        {
+          "id": "f",
+          "text": "None of the options"
+        },
+        {
+          "id": "g",
+          "text": "Checking the build status immediately after a commit"
+        }
+      ],
+      "correct_answers": [
+        "b",
+        "e",
+        "g"
+      ],
+      "select_count": 3,
+      "explanation_es": "En la Integración Continua (CI), la detección temprana de errores se logra ejecutando pruebas automatizadas con cada commit (e), verificando inmediatamente si la compilación/build del proyecto fue exitosa (g) y realizando revisiones de código respaldadas por la información que genera el sistema de CI en los pull requests (b).",
+      "explanation_en": "In Continuous Integration, early issue detection is achieved by running automated tests on every commit, checking the build status immediately after a commit, and performing code reviews backed by CI pipeline feedback on pull requests."
+    },
+    {
+      "id": 12,
+      "category": "CI/CD",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "A CI server helps to trigger scheduled builds and:",
+      "options": [
+        {
+          "id": "a",
+          "text": "On-demand builds."
+        },
+        {
+          "id": "b",
+          "text": "External builds."
+        },
+        {
+          "id": "c",
+          "text": "Nightly builds."
+        },
+        {
+          "id": "d",
+          "text": "Early morning builds."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Un servidor de CI maneja dos formas principales de disparar ejecuciones (builds): las programadas en el tiempo (scheduled builds, como las nocturnas) y las que se ejecutan a bajo demanda o por eventos (on-demand builds), que se activan inmediatamente cuando un desarrollador realiza un commit, abre un pull request o ejecuta manualmente el pipeline.",
+      "explanation_en": "A CI server handles two main types of build triggers: time-based scheduled builds (such as nightly builds) and event-driven or manual on-demand builds triggered immediately upon a commit, pull request, or manual run."
+    },
+    {
+      "id": 13,
+      "category": "CI/CD",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Continuous Delivery helps to mitigate the following anti-pattern:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deploying software manually."
+        },
+        {
+          "id": "b",
+          "text": "Deploying software periodically."
+        },
+        {
+          "id": "c",
+          "text": "Swiss Army Knife."
+        },
+        {
+          "id": "d",
+          "text": "Death by Planning."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Desplegar software de manera manual es un antipatrón clásico en el desarrollo de software, ya que es un proceso lento, propenso a errores humanos y difícil de replicar. La Entrega Continua (Continuous Delivery) mitiga esto automatizando todo el flujo de despliegue para hacerlo rápido, seguro y repetible.",
+      "explanation_en": "Deploying software manually is a classic software delivery anti-pattern because it is slow, error-prone, and hard to reproduce. Continuous Delivery mitigates this by automating the entire deployment pipeline to make releases fast, safe, and repeatable."
+    },
+    {
+      "id": 14,
+      "category": "CI/CD",
+      "type": "multiple_choice",
+      "difficulty": 4,
+      "question": "Which are valid CD pipeline metrics? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Escaped defects."
+        },
+        {
+          "id": "b",
+          "text": "Number of failures per build."
+        },
+        {
+          "id": "c",
+          "text": "Cyclomatic complexity."
+        },
+        {
+          "id": "d",
+          "text": "Number of defects."
+        },
+        {
+          "id": "e",
+          "text": "Automated test coverage (code coverage)."
+        }
+      ],
+      "correct_answers": [
+        "b",
+        "e"
+      ],
+      "select_count": 2,
+      "explanation_es": "Las métricas del pipeline de CD miden la salud y la efectividad del proceso de integración y entrega. La cantidad de fallos por compilación (number of failures per build) evalúa la estabilidad de los cambios integrados, y la cobertura de pruebas automatizadas (code coverage) mide qué proporción del código está protegida por la suite de pruebas del pipeline.",
+      "explanation_en": "CD pipeline metrics measure the health and effectiveness of the integration and delivery process. The number of failures per build evaluates the stability of integrated changes, while automated test coverage measures how much of the codebase is protected by the pipeline's test suite."
+    },
+    {
+      "id": 15,
+      "category": "CI/CD",
+      "type": "multiple_choice",
+      "difficulty": 4,
+      "question": "Which of the following are valid CD resources? Choose all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gherkin."
+        },
+        {
+          "id": "b",
+          "text": "Configuration management tools."
+        },
+        {
+          "id": "c",
+          "text": "None of the options."
+        },
+        {
+          "id": "d",
+          "text": "Environment variables."
+        }
+      ],
+      "correct_answers": [
+        "b",
+        "d"
+      ],
+      "select_count": 2,
+      "explanation_es": "En el contexto de Entrega Continua, las herramientas de gestión de la configuración (como Ansible, Terraform, Puppet o Chef) y las variables de entorno son recursos clave que permiten aprovisionar infraestructura y adaptar el comportamiento del software de manera automatizada según el entorno de destino.",
+      "explanation_en": "In Continuous Delivery, configuration management tools (such as Ansible, Terraform, Puppet, or Chef) and environment variables are key resources that automate infrastructure provisioning and adapt application behavior to each target environment."
+    },
+    {
+      "id": 16,
+      "category": "CI/CD",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In Continuous Delivery, which testing process is often automated to prevent defects from moving forward in the pipeline",
+      "options": [
+        {
+          "id": "a",
+          "text": "Manual exploratory testing"
+        },
+        {
+          "id": "b",
+          "text": "Unit testing only"
+        },
+        {
+          "id": "c",
+          "text": "Automated acceptance testing"
+        },
+        {
+          "id": "d",
+          "text": "Production testing"
+        },
+        {
+          "id": "e",
+          "text": "None of the options"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "En Entrega Continua, las pruebas de aceptación automatizadas (Automated Acceptance Testing) son fundamentales para validar que el sistema cumple con los requisitos del negocio y los criterios de calidad antes de avanzar hacia producción. La opción \"b\" es errónea porque no solo se automatizan las pruebas unitarias, sino múltiples niveles de la pirámide de pruebas.",
+      "explanation_en": "In Continuous Delivery, Automated Acceptance Testing is critical for validating that the system meets business requirements and quality criteria before advancing toward production. Automating unit tests alone is insufficient across the testing pyramid."
+    },
+    {
+      "id": 17,
+      "category": "CI/CD",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "A way to automate the code analysis within the CD pipeline is achieved by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The creation of E2E stage."
+        },
+        {
+          "id": "b",
+          "text": "The creation of unit test stage."
+        },
+        {
+          "id": "c",
+          "text": "The creation of build stage."
+        },
+        {
+          "id": "d",
+          "text": "Nothing. Code analysis is not part of CD pipeline"
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "El análisis estático de código (linters, métricas de calidad y escaneo de vulnerabilidades) se integra comúnmente dentro de la etapa de construcción (build stage) o como un paso previo inmediato en el pipeline, asegurando que el código cumpla con los estándares definidos antes o durante su compilación.",
+      "explanation_en": "Static code analysis (linters, quality metrics, and vulnerability scans) is commonly integrated into the build stage or an immediate pre-build step in the pipeline to ensure code adheres to defined standards before or during compilation."
+    },
+    {
+      "id": 18,
+      "category": "CI/CD",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Mainly a CD pipeline helps the development team having visibility on:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The flow of deprecated vendors in the released application."
+        },
+        {
+          "id": "b",
+          "text": "The flow of blocked features in the released application."
+        },
+        {
+          "id": "c",
+          "text": "The flow of changes in the released application."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "Un pipeline de Entrega Continua otorga al equipo de desarrollo visibilidad completa y trazabilidad sobre cómo cada cambio, arreglo o nueva característica fluye desde el repositorio hasta los entornos de despliegue y la aplicación liberada.",
+      "explanation_en": "A Continuous Delivery pipeline gives the development team end-to-end visibility and traceability over how every change, bug fix, or new feature flows from the repository through deployment stages into the released application."
+    },
+    {
+      "id": 19,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "Is a Subquery a query within another query?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Por definición en SQL, una subconsulta (subquery) es una sentencia SELECT incrustada o anidada dentro de otra consulta principal, sirviendo para recuperar datos que serán utilizados por la consulta contenedora.",
+      "explanation_en": "By definition in SQL, a subquery is a SELECT statement nested inside another main query, used to retrieve data that will be evaluated or consumed by the outer query."
+    },
+    {
+      "id": 20,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Can a subquery only be part of WHERE clause?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "Las subconsultas no se limitan únicamente a la cláusula WHERE. También pueden emplearse en la cláusula FROM (como tablas derivadas), en la cláusula SELECT (como campos calculados o escalares), en la cláusula HAVING o como parte de expresiones JOIN.",
+      "explanation_en": "Subqueries are not restricted to the WHERE clause. They can also be used in the FROM clause (as derived tables), the SELECT clause (as scalar subqueries), the HAVING clause, or inside JOIN expressions."
+    },
+    {
+      "id": 21,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Which affirmation is not true when talking about Views?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A View can be created from just one table."
+        },
+        {
+          "id": "b",
+          "text": "A View is a virtual table based on the result of an SQL statement."
+        },
+        {
+          "id": "c",
+          "text": "A View contain columns and rows."
+        },
+        {
+          "id": "d",
+          "text": "A View can be updated with CREATE OR REPLACE VIEW statement."
+        },
+        {
+          "id": "e",
+          "text": "A View can be created from one or many tables."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "Aunque una vista se comporta y presenta visualmente como una tabla con filas y columnas, técnicamente una vista no almacena ni contiene filas de datos en sí misma; es únicamente una consulta SQL almacenada que recupera los datos dinámicamente desde las tablas base subyacentes cada vez que se consulta.",
+      "explanation_en": "Although a view behaves and appears visually like a table with rows and columns, technically a view does not store or contain data rows itself; it is solely a stored SQL query that dynamically fetches data from underlying base tables whenever queried."
+    },
+    {
+      "id": 22,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "Is this a valid SQL statement?\n\nINSERT INTO student(student_id, first_name, last_name, birth_date)\nSELECT id, nombre, apellido, null\nFROM estudiante\nWHERE nombre like 'A%';",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "La sintaxis INSERT INTO ... SELECT ... es completamente válida en el estándar ANSI SQL. Permite insertar directamente los resultados de una consulta SELECT dentro de otra tabla, haciendo coincidir el número y tipo de columnas (en este caso 4 campos, utilizando un valor literal null para la fecha de nacimiento).",
+      "explanation_en": "The INSERT INTO ... SELECT ... syntax is completely valid in ANSI SQL. It inserts the result set of a SELECT query directly into another table by matching the number and data types of the columns (here, 4 fields using a literal null for birth_date)."
+    },
+    {
+      "id": 23,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "single_choice",
+      "difficulty": 5,
+      "question": "Please, review the query below and pick the affirmation that is true for the query.\n\nSELECT s.supplier_id, s.supplier_name\nFROM supplier s\nWHERE EXISTS (SELECT p.product_name\nFROM product p\nWHERE p.supplier_id = s.supplier_id\nAND p.price > 50\n);",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a valid query, it will return the supplier information that has the same supplier_id that the products with price greater than 50."
+        },
+        {
+          "id": "b",
+          "text": "It is an invalid query, EXISTS operator needs a column from supplier table to compare the result from the subquery."
+        },
+        {
+          "id": "c",
+          "text": "It is a valid query, it will return the supplier information for all products with price greater than 50."
+        },
+        {
+          "id": "d",
+          "text": "It is an invalid query, it is not possible to use the alias from the main query into the subquery."
+        },
+        {
+          "id": "e",
+          "text": "It is a valid query, it will return the supplier information for all suppliers with the same product_name as the result from the subquery."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Es una subconsulta correlacionada perfectamente válida. El operador EXISTS evalúa si la subconsulta devuelve al menos una fila. En este caso, filtra y retorna los proveedores (supplier) que tienen registrado al menos un producto en la tabla product con un precio mayor a 50.",
+      "explanation_en": "This is a valid correlated subquery. The EXISTS operator evaluates whether the subquery returns at least one row. Here, it filters and returns suppliers that have at least one product registered in the product table with a price greater than 50."
+    },
+    {
+      "id": 24,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Is the operator IN a valid one for being used with subqueries?\n\nSELECT *\nFROM student\nWHERE student_id IN ( );",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "El operador IN es uno de los operadores más utilizados con subconsultas en SQL, ya que permite comparar un valor contra una lista o conjunto de resultados devueltos por una subconsulta ejecutable dentro de los paréntesis.",
+      "explanation_en": "The IN operator is widely used with subqueries in SQL, allowing a value to be compared against a list or single-column result set returned by an executable subquery inside the parentheses."
+    },
+    {
+      "id": 25,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Which database matches which type of NoSQL database?",
+      "pairs": [
+        {
+          "left": "MongoDB",
+          "right": "Document-based"
+        },
+        {
+          "left": "Dynamo",
+          "right": "Key-Value"
+        },
+        {
+          "left": "Cassandra",
+          "right": "Column-based"
+        },
+        {
+          "left": "Apache CouchDB",
+          "right": "Document-based"
+        },
+        {
+          "left": "Redis",
+          "right": "Key-Value"
+        },
+        {
+          "left": "Allegro",
+          "right": "Graph-based"
+        }
+      ],
+      "explanation_es": "Corresponde a la clasificación estándar de bases de datos NoSQL segun su modelo de datos: MongoDB y CouchDB son orientadas a documentos; Dynamo y Redis funcionan como almacenes clave-valor; Cassandra es de familia de columnas/orientada a columnas; y AllegroGraph es una base de datos orientada a grafos.",
+      "explanation_en": "Standard NoSQL database classification by data model: MongoDB and Apache CouchDB are document-based; Dynamo and Redis are key-value stores; Cassandra is column-family/column-based; and AllegroGraph is a graph-based database."
+    },
+    {
+      "id": 26,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "Is it possible to store additional properties as key-value pairs in nodes and edges for Graph-based NoSQL db?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "En las bases de datos NoSQL orientadas a grafos (como los modelos de grafos de propiedades), tanto los nodos como las aristas o relaciones pueden almacenar atributos o propiedades adicionales representadas como pares clave-valor.",
+      "explanation_en": "In graph-based NoSQL databases (such as labeled property graph models), both nodes and edges (relationships) can store additional metadata or attributes as key-value pairs."
+    },
+    {
+      "id": 27,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Which description matches which type of data that NoSQL includes?",
+      "pairs": [
+        {
+          "left": "Code/data in a specific format, written in such a way that search engines understand it",
+          "right": "Structured data"
+        },
+        {
+          "left": "Data that contains tags/markers to separate semantic elements and enforce hierarchies of records and fields within the data",
+          "right": "Semi-structured data"
+        },
+        {
+          "left": "Information that either does not have a pre-defined data model or is not organized in a pre-defined manner",
+          "right": "Unstructured data"
+        },
+        {
+          "left": "Data that can be transformed to any distinct data type as required",
+          "right": "Polymorphic data"
+        }
+      ],
+      "explanation_es": "Corresponde a la clasificación estándar de tipos de datos: los datos semiestructurados emplean etiquetas o marcadores como XML o JSON; los datos no estructurados carecen de un modelo predefinido como videos o texto libre; los datos estructurados siguen formatos estrictos y parseables; y los datos polimórficos pueden adaptarse a múltiples tipos de estructuras.",
+      "explanation_en": "Standard data classification: semi-structured data uses tags or markers (like XML or JSON) to enforce hierarchies; unstructured data lacks a predefined data model (like videos or free text); structured data follows strict, parseable schemas; and polymorphic data can adapt to multiple distinct structures as required."
+    },
+    {
+      "id": 28,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Does NoSQL document-based store documents as MS Word, PDF, and other type of documents?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "En el contexto de NoSQL, el término \"documento\" hace referencia a estructuras de datos semiestructuradas (generalmente JSON, BSON o XML), no a archivos de ofimática o documentos de texto digital como MS Word o PDF.",
+      "explanation_en": "In NoSQL terminology, a 'document' refers to semi-structured data formats (typically JSON, BSON, or XML), not office suite files or binary text documents like MS Word or PDF."
+    },
+    {
+      "id": 29,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which one is not a category of NoSQL database:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Markers based"
+        },
+        {
+          "id": "b",
+          "text": "Key-Value"
+        },
+        {
+          "id": "c",
+          "text": "Document based"
+        },
+        {
+          "id": "d",
+          "text": "Column based"
+        },
+        {
+          "id": "e",
+          "text": "Graph based"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Las cuatro categorías principales y reconocidas de bases de datos NoSQL son: Clave-Valor (Key-Value), Orientadas a Documentos (Document-based), Orientadas a Columnas (Column-based) y Orientadas a Grafos (Graph-based). \"Markers based\" no es una categoría de NoSQL.",
+      "explanation_en": "The four recognized NoSQL database categories are Key-Value, Document-based, Column-based, and Graph-based. 'Markers based' is not a NoSQL database category."
+    },
+    {
+      "id": 30,
+      "category": "Databases (SQL & NoSQL)",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which one is the most accepted term for NoSQL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Not Only SQL"
+        },
+        {
+          "id": "b",
+          "text": "NO SQL"
+        },
+        {
+          "id": "c",
+          "text": "Not On SQL"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El acrónimo NoSQL es ampliamente aceptado en la industria moderna de desarrollo de software como \"Not Only SQL\" (No solo SQL), enfatizando que los sistemas de bases de datos NoSQL y relacionales se complementan según las necesidades de la arquitectura.",
+      "explanation_en": "In modern software engineering, the acronym NoSQL is widely accepted to mean 'Not Only SQL,' emphasizing that relational and non-relational databases complement one another depending on architectural needs."
+    },
+    {
+      "id": 31,
+      "category": "OOP & Software Design Principles",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "How is \"Dependency Inversion Principle\" implemented in OOP?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By making high-level modules dependent on low-level modules"
+        },
+        {
+          "id": "b",
+          "text": "By using abstract classes or interfaces for dependencies"
+        },
+        {
+          "id": "c",
+          "text": "By using concrete classes directly in high-level modules"
+        },
+        {
+          "id": "d",
+          "text": "By avoiding the use of inheritance"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "El Principio de Inversión de Dependencias (DIP) establece que los módulos de alto nivel no deben depender de los módulos de bajo nivel, sino que ambos deben depender de abstracciones. En la programación orientada a objetos, esto se logra haciendo que las dependencias se definan mediante interfaces o clases abstractas en lugar de clases concretas.",
+      "explanation_en": "The Dependency Inversion Principle (DIP) states that high-level modules should not depend on low-level modules; both should depend on abstractions. In OOP, this is implemented by typing dependencies using interfaces or abstract classes rather than concrete classes."
+    },
+    {
+      "id": 32,
+      "category": "OOP & Software Design Principles",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "It is a design principle for separating a computer program into distinct sections such that each section addresses a separate concern.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Separation of Concerns."
+        },
+        {
+          "id": "b",
+          "text": "Command Query Separation."
+        },
+        {
+          "id": "c",
+          "text": "Interface Segregation."
+        },
+        {
+          "id": "d",
+          "text": "Separation of Mechanism and Policy."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El principio de Separación de Intereses (Separation of Concerns - SoC) propone modularizar un sistema dividiéndolo en secciones distintas, donde cada sección se encarga exclusivamente de una responsabilidad o interés particular, como la interfaz de usuario, la lógica de negocio o el acceso a datos.",
+      "explanation_en": "Separation of Concerns (SoC) is a design principle that modularizes a program into distinct sections, where each section addresses a single responsibility or concern (such as UI, business logic, or data persistence)."
+    },
+    {
+      "id": 33,
+      "category": "OOP & Software Design Principles",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Law of Demeter can be summarized in this way: \"Each unit should only talk to its friends; don't talk to strangers\".",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "La Ley de Deméter (o Principio del Mínimo Conocimiento) sostiene informalmente que un objeto debe interactuar únicamente con sus colaboradores directos (\"amigos\") y no debe conocer la estructura interna de otros objetos alcanzados a través de cadenas de llamadas (\"extraños\").",
+      "explanation_en": "The Law of Demeter (or Principle of Least Knowledge) is informally summarized as 'only talk to your immediate friends, don't talk to strangers,' meaning an object should only interact with its direct collaborators rather than reaching deep into chained internal object structures."
+    },
+    {
+      "id": 34,
+      "category": "OOP & Software Design Principles",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "The advantage of following the Law of Demeter is that the resulting software tends to be more maintainable and adaptable. Since objects are less dependent on the internal structure of other objects.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Al evitar que los objetos dependan de las estructuras internas complejas de otras clases, se reduce el acoplamiento general del sistema. Esto facilita refactorizar, modificar o extender componentes sin provocar fallos en cascada.",
+      "explanation_en": "By preventing objects from depending on the internal structure of other classes, overall system coupling is reduced. This makes components easier to refactor, modify, or extend without triggering cascading failures."
+    },
+    {
+      "id": 35,
+      "category": "OOP & Software Design Principles",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does CQS principle stand for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Command Query Separation."
+        },
+        {
+          "id": "b",
+          "text": "Composite Query Separation."
+        },
+        {
+          "id": "c",
+          "text": "Central Query Structure."
+        },
+        {
+          "id": "d",
+          "text": "Communication Queue Structure."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "CQS significa \"Command Query Separation\" (Separación de Comandos y Consultas). Plantea que un método debe ser un comando que realiza una acción cambiando el estado del sistema, o una consulta que devuelve información sin alterar el estado, pero no ambas cosas a la vez.",
+      "explanation_en": "CQS stands for 'Command Query Separation.' It states that every method should either be a command that performs an action and mutates state, or a query that returns data without side effects, but never both."
+    },
+    {
+      "id": 36,
+      "category": "OOP & Software Design Principles",
+      "type": "true_false",
+      "difficulty": 4,
+      "question": "One of the main benefits when following the Law of Demeter results in not having to write many wrapper methos to propagate calls to components, so we avoid adding noticeable time and space overhead in our systems.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "De hecho, una de las principales desventajas o críticas hacia la Ley de Deméter es que a menudo obliga a escribir numerosos métodos contenedores o envolventes (wrapper / delegation methods) para propagar llamadas internamente, lo que puede aumentar la cantidad de código repetitivo y añadir una ligera sobrecarga.",
+      "explanation_en": "In fact, one of the main drawbacks of strictly following the Law of Demeter is that it often forces developers to write numerous wrapper or delegation methods to propagate calls across components, increasing boilerplate code and adding slight runtime/memory overhead."
+    },
+    {
+      "id": 37,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Observer Pattern creates one to many relationship between objects.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "El patrón Observer define una dependencia de uno a muchos (one-to-many) entre objetos, de modo que cuando el objeto principal (sujeto) cambia de estado, todos sus dependientes (observadores) son notificados y actualizados automáticamente.",
+      "explanation_en": "The Observer pattern defines a one-to-many dependency between objects so that when one object (the subject) changes state, all its dependents (observers) are notified and updated automatically."
+    },
+    {
+      "id": 38,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which pattern is used to provide a simplified interface to a larger body of code?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Facade"
+        },
+        {
+          "id": "b",
+          "text": "Adapter"
+        },
+        {
+          "id": "c",
+          "text": "Proxy"
+        },
+        {
+          "id": "d",
+          "text": "Bridge"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El patrón de diseño estructural Facade (Fachada) proporciona una interfaz unificada y simplificada para interactuar con un conjunto complejo de clases, una biblioteca o un subsistema entero.",
+      "explanation_en": "The Facade structural design pattern provides a unified, simplified interface to a complex subsystem, library, or set of classes."
+    },
+    {
+      "id": 39,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is the main benefit of the Factory Method pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ensures only one instance of an object exists."
+        },
+        {
+          "id": "b",
+          "text": "Simplifies object creation by providing a high-level interface."
+        },
+        {
+          "id": "c",
+          "text": "Notifies objects of state changes."
+        },
+        {
+          "id": "d",
+          "text": "Provides a way to copy objects."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "Factory Method abstrae la lógica de instanciación de objetos. En lugar de llamar directamente a new con clases concretas, desacopla el código cliente al proveer una interfaz de creación de alto nivel.",
+      "explanation_en": "Factory Method abstracts object instantiation logic. Instead of calling new directly on concrete classes, it decouples client code by providing a high-level creation interface that lets subclasses decide which class to instantiate."
+    },
+    {
+      "id": 40,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which design pattern is used to get a way to access the elements of a collection object in sequential manner?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Observer"
+        },
+        {
+          "id": "b",
+          "text": "Iterator"
+        },
+        {
+          "id": "c",
+          "text": "Chain of Responsibility"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "El patrón Iterator (Iterador) permite recorrer de manera secuencial los elementos de una colección u objeto compuesto sin necesidad de exponer su estructura interna o representación subyacente.",
+      "explanation_en": "The Iterator pattern provides a way to sequentially access the elements of an aggregate or collection object without exposing its underlying internal representation."
+    },
+    {
+      "id": 41,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "multiple_choice",
+      "difficulty": 4,
+      "question": "Mention which design patterns will be helpful to add new functionality to an existing object? (select 3 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Builder."
+        },
+        {
+          "id": "b",
+          "text": "Decorator."
+        },
+        {
+          "id": "c",
+          "text": "Composite."
+        },
+        {
+          "id": "d",
+          "text": "Observer."
+        }
+      ],
+      "correct_answers": [
+        "b",
+        "c",
+        "d"
+      ],
+      "select_count": 3,
+      "explanation_es": "El patrón Decorator agrega nuevas responsabilidades y funcionalidades a un objeto individual dinámicamente; Composite permite componer objetos y extender su comportamiento estructural; y Observer permite agregar nuevos comportamientos reactivos ante cambios de estado sin modificar el objeto principal. Por su parte, Builder es un patrón creacional cuyo propósito es construir objetos complejos paso a paso, no añadir funcionalidad a una instancia existente.",
+      "explanation_en": "Decorator dynamically attaches additional responsibilities to an individual object; Composite composes objects into tree structures to extend structural behavior; and Observer adds reactive behaviors on state changes without modifying the subject. Builder, by contrast, is a creational pattern for constructing complex objects step by step."
+    },
+    {
+      "id": 42,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Coupling means that the class is focused on what it should be doing.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "La frase \"que la clase esté enfocada en lo que debe hacer\" define el concepto de Cohesión (Cohesion). Por el contrario, el Acoplamiento (Coupling) mide el nivel de interdependencia o conexión entre diferentes clases o módulos.",
+      "explanation_en": "Being focused on a single, well-defined responsibility defines Cohesion. Coupling, by contrast, measures the degree of interdependence between separate classes or modules."
+    },
+    {
+      "id": 43,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "Having applied a perfectly good pattern in the wrong context could be the reason to incurre in a possible anti-pattern.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Aplicar un patrón de diseño válido en un contexto inadecuado (por ejemplo, forzar el uso de Singleton en todas partes o sobreingenierizar una solución simple) convierte dicho patrón en un antipatrón, como el \"Martillo de Oro\" / Golden Hammer.",
+      "explanation_en": "Applying an otherwise valid design pattern in the wrong context (such as overusing Singleton globally or over-engineering a simple problem) turns it into an anti-pattern, such as the Golden Hammer."
+    },
+    {
+      "id": 44,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is an Anti-Pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a toolkit of solutions to common problems in software design."
+        },
+        {
+          "id": "b",
+          "text": "It is a commonly occurring solution to a problem that generates negative consequences."
+        },
+        {
+          "id": "c",
+          "text": "It is typical solution to common problems in software design."
+        },
+        {
+          "id": "d",
+          "text": "None of the options."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "Un antipatrón es una respuesta o solución común a un problema recurrente que, aunque a primera vista parece adecuada, en la práctica resulta ineficaz, contraproducente y genera consecuencias negativas en el sistema.",
+      "explanation_en": "An anti-pattern is a commonly occurring response to a recurring problem that initially looks appealing or intuitive, but in practice proves ineffective and generates negative consequences."
+    },
+    {
+      "id": 45,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "true_false",
+      "difficulty": 4,
+      "question": "Poltergeists anti-pattern is aslo know as \"No Object-Oriented\" anti-pattern.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "El antipatrón conocido como \"No Object-Oriented\" es en realidad la Decomposición Funcional (Functional Decomposition). El antipatrón Poltergeists (u objetos fantasma) es conocido también como \"Gypsy\", \"Proliferación de clases\" o \"Big Do It Controller Class\".",
+      "explanation_en": "The anti-pattern also known as 'No Object-Oriented' is Functional Decomposition. The Poltergeists anti-pattern is also known as 'Gypsy,' 'Class Proliferation,' or 'Big Do It Controller Class.'"
+    },
+    {
+      "id": 46,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 5,
+      "question": "\"For non-demonstration software, use production-quality input algorithms. For example, lexical analysis and parsing software is readily available as freeware.\" is a refactored solution for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Walking through a Minefield"
+        },
+        {
+          "id": "b",
+          "text": "Input Kludge"
+        },
+        {
+          "id": "c",
+          "text": "Cut-And-Paste Programming"
+        },
+        {
+          "id": "d",
+          "text": "Dead End"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "El antipatrón Input Kludge ocurre cuando se emplean algoritmos ad-hoc o empíricos para procesar la entrada de datos del usuario en lugar de analizadores formales. Su solución refactorizada prescribe explícitamente el uso de algoritmos de entrada con calidad de producción, como herramientas de análisis léxico y sintáctico (lex/yacc).",
+      "explanation_en": "The Input Kludge anti-pattern occurs when ad-hoc algorithms are used to parse user input instead of formal parsers. Its refactored solution explicitly recommends production-quality lexical analysis and parsing tools (such as lex/yacc)."
+    },
+    {
+      "id": 47,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which of the following is an anti-pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Factory Method."
+        },
+        {
+          "id": "b",
+          "text": "Chain of Responsibility."
+        },
+        {
+          "id": "c",
+          "text": "Memento."
+        },
+        {
+          "id": "d",
+          "text": "Poltergeists."
+        }
+      ],
+      "correct_answers": [
+        "d"
+      ],
+      "explanation_es": "Poltergeists es un antipatrón de diseño que ocurre cuando existen clases efímeras sin un propósito claro ni estado duradero, creadas únicamente para invocar otro método o iniciar una acción y luego desaparecer. Por otro lado, Factory Method, Chain of Responsibility y Memento son patrones de diseño válidos del libro Gang of Four.",
+      "explanation_en": "Poltergeists is a design anti-pattern involving short-lived, stateless classes created solely to invoke methods on other classes and then disappear. Factory Method, Chain of Responsibility, and Memento are valid Gang of Four design patterns."
+    },
+    {
+      "id": 48,
+      "category": "Design Patterns & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Well DRY applied could avoid the _____ anti-pattern.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dead End"
+        },
+        {
+          "id": "b",
+          "text": "Cut-And-Paste Programming"
+        },
+        {
+          "id": "c",
+          "text": "Lava Flow"
+        },
+        {
+          "id": "d",
+          "text": "Spaghetti Code"
+        },
+        {
+          "id": "e",
+          "text": "Functional Decomposition"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "El principio DRY (\"Don't Repeat Yourself\") promueve evitar la duplicación de lógica en el código. Al aplicarlo correctamente, se previene directamente el antipatrón \"Cut-And-Paste Programming\", el cual consiste en copiar y pegar bloques de código repetidamente en lugar de abstraerlos o reutilizarlos mediante funciones o clases.",
+      "explanation_en": "The DRY ('Don't Repeat Yourself') principle eliminates duplicated logic. Properly applying DRY directly prevents the Cut-And-Paste Programming anti-pattern, where code blocks are repeatedly copied instead of abstracted into reusable functions or classes."
+    },
+    {
+      "id": 49,
+      "category": "Git & Version Control",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "The \"git reset\" creates a new commit that undoes the changes of a previous commit, while \"git revert\" modifies the commit history and can delete commits.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "La afirmación invierte la definición de ambos comandos. En realidad, git revert es el comando seguro que crea un nuevo commit deshaciendo los cambios de un commit previo (sin alterar el historial). Por el contrario, git reset altera directamente el historial de commits al mover el puntero HEAD hacia atrás, pudiendo descartar o eliminar commits del historial.",
+      "explanation_en": "The statement reverses both commands. git revert safely creates a new commit that undoes the changes of a previous commit without rewriting history, whereas git reset moves the HEAD pointer backward, altering commit history and potentially discarding commits."
+    },
+    {
+      "id": 50,
+      "category": "Git & Version Control",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "How do you create a new branch in Git?",
+      "options": [
+        {
+          "id": "a",
+          "text": "git branch branch_name"
+        },
+        {
+          "id": "b",
+          "text": "git checkout -b branch_name"
+        },
+        {
+          "id": "c",
+          "text": "git branch -b branch_name"
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b"
+      ],
+      "select_count": 2,
+      "explanation_es": "Ambas opciones son válidas para crear una rama: git branch nombre_rama crea la nueva rama en el repositorio, mientras que git checkout -b nombre_rama crea la rama y cambia inmediatamente a ella. La opción \"c\" (git branch -b) es una sintaxis de comando no válida en Git.",
+      "explanation_en": "Both git branch branch_name (creates the branch) and git checkout -b branch_name (creates and switches to the branch) are valid Git commands. git branch -b is invalid syntax."
+    },
+    {
+      "id": 51,
+      "category": "Git & Version Control",
+      "type": "multiple_choice",
+      "difficulty": 4,
+      "question": "In Git, what does commit object contain? (select 3 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reference to parent commit objects."
+        },
+        {
+          "id": "b",
+          "text": "A SHA-1 name, a 40 character string that uniquely identifies the commit object."
+        },
+        {
+          "id": "c",
+          "text": "A set of files, representing the state of a project at a given point of time."
+        },
+        {
+          "id": "d",
+          "text": "The name of all the modified files."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b",
+        "c"
+      ],
+      "select_count": 3,
+      "explanation_es": "Un objeto commit en Git contiene una referencia a su commit padre (o padres en caso de un merge), un identificador único SHA-1 de 40 caracteres, y una puntero a un árbol de directorio que representa el estado/instantánea (snapshot) completa de los archivos del proyecto en ese momento específico.",
+      "explanation_en": "A Git commit object contains references to its parent commit(s), a unique 40-character SHA-1 hash identifier, and a pointer to a tree object representing the complete snapshot of project files at that point in time."
+    },
+    {
+      "id": 52,
+      "category": "Git & Version Control",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which command should you use to initialize a new Git repository?",
+      "options": [
+        {
+          "id": "a",
+          "text": "git init"
+        },
+        {
+          "id": "b",
+          "text": "git start"
+        },
+        {
+          "id": "c",
+          "text": "git install"
+        },
+        {
+          "id": "d",
+          "text": "git new"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El comando git init crea un nuevo repositorio de Git vacío o rebloquea uno existente inicializando el directorio oculto .git.",
+      "explanation_en": "The git init command initializes a new empty Git repository by creating the hidden .git metadata directory."
+    },
+    {
+      "id": 53,
+      "category": "Git & Version Control",
+      "type": "multiple_choice",
+      "difficulty": 4,
+      "question": "Which of the following are valid statements about \"git remote\"? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "You can have more than one remote configured."
+        },
+        {
+          "id": "b",
+          "text": "When you clone a repository a default remote named \"master\" is created."
+        },
+        {
+          "id": "c",
+          "text": "When you clone a repository a default remote named \"origin\" is created."
+        },
+        {
+          "id": "d",
+          "text": "You can only one remote configured."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "c"
+      ],
+      "select_count": 2,
+      "explanation_es": "Un repositorio local de Git permite configurar múltiples repositorios remotos (por ejemplo, origin, upstream). Al clonar un repositorio por primera vez, Git asigna automáticamente el nombre predeterminado origin al servidor desde el cual se clonó.",
+      "explanation_en": "A local Git repository can have multiple remotes configured (such as origin and upstream). When cloning a repository, Git automatically creates a default remote named origin pointing to the source server."
+    },
+    {
+      "id": 54,
+      "category": "Git & Version Control",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which file can you configure to ensure that certain file types are never committed to the local Git repository?",
+      "options": [
+        {
+          "id": "a",
+          "text": ".gitignore"
+        },
+        {
+          "id": "b",
+          "text": "ignore.git"
+        },
+        {
+          "id": "c",
+          "text": "gitignore.txt"
+        },
+        {
+          "id": "d",
+          "text": "git.ignore"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El archivo .gitignore es un archivo de texto en la raíz o subdirectorios de un proyecto donde se especifican patrones de nombres de archivos y carpetas que Git debe ignorar explícitamente para no incluirlos en el control de versiones.",
+      "explanation_en": "The .gitignore file specifies file and directory name patterns that Git should intentionally ignore so untracked files matching those rules are never staged or committed."
+    },
+    {
+      "id": 55,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "true_false",
+      "difficulty": 4,
+      "question": "In unit testing, is an in-memory database a good example of a Mock?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "En la clasificación de Dobles de Prueba (Test Doubles), una base de datos en memoria (como H2 o SQLite :memory:) es un ejemplo de Fake (una implementación real y funcional pero simplificada para pruebas). Un Mock, en cambio, es un objeto preprogramado con expectativas de comportamiento para verificar llamadas a métodos.",
+      "explanation_en": "In Test Double terminology, an in-memory database (like H2 or SQLite :memory:) is an example of a Fake—a working, simplified implementation used for testing. A Mock is an object pre-programmed with behavioral expectations to verify method invocations."
+    },
+    {
+      "id": 56,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "A Test Double is a term used for any case where an object needs to be replaced for testing purposes",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "\"Test Double\" (Doble de prueba) es el término genérico acuñado por Gerard Meszaros para referirse a cualquier objeto que reemplaza a un componente real dentro del entorno de pruebas, abarcando stubs, mocks, fakes, dummies y spies.",
+      "explanation_en": "'Test Double' is the generic term coined by Gerard Meszaros for any object that replaces a real dependency for testing purposes, encompassing dummies, stubs, spies, mocks, and fakes."
+    },
+    {
+      "id": 57,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is Code Coverage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a measure to verify the degree to which the source code of a program has been executed when a test runs."
+        },
+        {
+          "id": "b",
+          "text": "It is performed when a test runs."
+        },
+        {
+          "id": "c",
+          "text": "It is a measure to check if the source code of a program has errors."
+        },
+        {
+          "id": "d",
+          "text": "It is a unit testing measure to verify if the unit test is performant."
+        },
+        {
+          "id": "e",
+          "text": "None of the options"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "La cobertura de código (Code Coverage) es una métrica cuantitativa que mide el porcentaje o proporción del código fuente que ha sido ejecutado durante la corrida de una suite de pruebas.",
+      "explanation_en": "Code Coverage is a quantitative metric that measures the degree or percentage of a program's source code executed when a test suite runs."
+    },
+    {
+      "id": 58,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "Test Coverage and Code Coverage are synonyms.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "Aunque a menudo se usan indistintamente de forma informal, teóricamente no son sinónimos exactos. Code Coverage es una métrica técnica de caja blanca calculada automáticamente basada en la ejecución de líneas/ramas del código; mientras que Test Coverage es un concepto de más alto nivel que mide en qué grado las pruebas cubren los requisitos de software o casos de uso del negocio.",
+      "explanation_en": "Although often used interchangeably in casual speech, they are not exact synonyms. Code Coverage is a white-box technical metric measuring executed lines/branches, whereas Test Coverage is a higher-level metric measuring how thoroughly tests cover business requirements or functional specifications."
+    },
+    {
+      "id": 59,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "matching",
+      "difficulty": 4,
+      "question": "Which definition matches which type of Coverage Criteria?",
+      "pairs": [
+        {
+          "left": "It is used to check whether every loop in the program has been executed at least once",
+          "right": "Loop Coverage"
+        },
+        {
+          "left": "It is used to check whether each statement in the program has been executed/called",
+          "right": "Statement Coverage"
+        },
+        {
+          "left": "It is used to check whether each branch of each control structure has been executed/called",
+          "right": "Branch Coverage"
+        },
+        {
+          "left": "It is used to check whether each boolean sub-expression has been evaluated for both (true/false)",
+          "right": "Condition Coverage"
+        },
+        {
+          "left": "It is used to check whether each subroutine in the program has been executed/called",
+          "right": "Method/Function Coverage"
+        }
+      ],
+      "explanation_es": "Corresponde a la clasificación estándar de los criterios de cobertura de código en pruebas de software según el tipo de estructura de control evaluada.",
+      "explanation_en": "Standard white-box code coverage criteria: Loop Coverage verifies every loop executes at least once; Statement Coverage checks each executable statement; Branch Coverage checks every outcome of control structures; Condition Coverage checks boolean sub-expressions for both true and false; and Method/Function Coverage checks whether each subroutine was called."
+    },
+    {
+      "id": 60,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Does the Statement Coverage measure the percentage of code statements executed when a test runs?",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "La Cobertura de Sentencias (Statement Coverage) calcula precisamente el porcentaje de sentencias o instrucciones ejecutables del código fuente que fueron atravesadas durante la ejecución de las pruebas.",
+      "explanation_en": "Statement Coverage calculates the exact percentage of executable statements in the source code that were traversed during test execution."
+    },
+    {
+      "id": 61,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "Profilers, which at the same time are programs themselves, analyze other target programs by collecting information on their execution.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Un profiler o analizador de rendimiento es una herramienta de software que monitorea y analiza la ejecución de otro programa en tiempo real, recolectando métricas dinámicas sobre el uso de CPU, asignación de memoria, hilos y llamadas a métodos.",
+      "explanation_en": "A profiler is a dynamic program analysis tool that monitors a target program at runtime, collecting telemetry on CPU usage, memory allocation, thread states, and method call frequency."
+    },
+    {
+      "id": 62,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In a profiler, what is usually visible on a CPU Usage view?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A list of functions ordered by longest running, with the longest running function at the top."
+        },
+        {
+          "id": "b",
+          "text": "A list of functions ordered by memory usage, with the higher usage at the top."
+        },
+        {
+          "id": "c",
+          "text": "A list of variables ordered by longest running, with the longest running function at the top."
+        },
+        {
+          "id": "d",
+          "text": "A list of variables ordered by memory usage, with the higher usage at the top."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "La vista de uso de CPU en un profiler organiza las funciones/métodos del programa ordenándolos según el tiempo de ejecución o ciclos de CPU consumidos, ubicando en la parte superior las funciones que más tiempo o procesamiento requieren.",
+      "explanation_en": "The CPU Usage view in a profiler ranks functions by execution time or CPU cycles consumed, placing the longest-running or most CPU-intensive functions at the top."
+    },
+    {
+      "id": 63,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In a profiler tool, for example, you can look at the number and size of objects on the heap. Which type of metric is this related to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memory usage."
+        },
+        {
+          "id": "b",
+          "text": "CPU usage."
+        },
+        {
+          "id": "c",
+          "text": "Number of events."
+        },
+        {
+          "id": "d",
+          "text": "Thread deadlocks."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El conteo, tamaño y tipo de objetos asignados en la memoria dinámica (heap) son métricas directamente relacionadas con el uso e inspección de memoria.",
+      "explanation_en": "Tracking the count, size, and allocation of objects on the heap directly relates to Memory Usage profiling."
+    },
+    {
+      "id": 64,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "single_choice",
+      "difficulty": 5,
+      "question": "Having the following pseudocode of a software designed to control an elevator. This part of the program is executed whenever anyone inside the elevator presses the button for a given floor:\n\n1: When a button is pressed:\n2: Get some memory, which will be used to remember the floor number\n3: Put the floor number into the memory\n4: Are we already on the target floor?\n5: If so, we have nothing to do: finished\n6: Otherwise:\n7: Wait until the lift is idle\n8: Go to the required floor\n9: Release the memory we used to remember the floor number\n\nFind the line where a memory leak could be caused.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Line 4"
+        },
+        {
+          "id": "b",
+          "text": "Line 3"
+        },
+        {
+          "id": "c",
+          "text": "Line 2"
+        },
+        {
+          "id": "d",
+          "text": "Line 8"
+        },
+        {
+          "id": "e",
+          "text": "Line 5"
+        },
+        {
+          "id": "f",
+          "text": "No memory leaks should be caused."
+        }
+      ],
+      "correct_answers": [
+        "e"
+      ],
+      "explanation_es": "En la línea 2 se reserva memoria dinámica (\"Get some memory...\"). Si el ascensor ya se encuentra en el piso destino, la línea 5 finaliza la ejecución inmediatamente (\"finished\") sin liberar la memoria previamente reservada en la línea 9, generando una fuga de memoria o memory leak.",
+      "explanation_en": "Line 2 allocates dynamic memory ('Get some memory...'). If the elevator is already on the target floor, Line 5 exits immediately ('finished') without reaching Line 9 to release the allocated memory, causing a memory leak."
+    },
+    {
+      "id": 65,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "true_false",
+      "difficulty": 4,
+      "question": "A memory leak is a type of resource leak that occurs when a computer program invokes garbage collection incorrectly in a way that memory which is no longer needed is not released.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "La definición presentada es falsa. Una fuga de memoria ocurre cuando el programa retiene referencias a objetos o recursos no utilizados impidiendo que el recolector de basura los libere (o cuando en lenguajes sin GC no se invoca la liberación manual). No se debe a \"invocar incorrectamente la recolección de basura\".",
+      "explanation_en": "This definition is false. A memory leak occurs when a program retains references to unused objects so the garbage collector cannot reclaim them (or fails to manually free memory in unmanaged languages)—not because garbage collection was 'invoked incorrectly.'"
+    },
+    {
+      "id": 66,
+      "category": "Testing, Code Coverage & Profiling",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In profiling, what is sampling?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a profiling method that lets an application to run without any runtime modifications."
+        },
+        {
+          "id": "b",
+          "text": "It is a technique that automatically inserts samples of source code to functions."
+        },
+        {
+          "id": "c",
+          "text": "Both options are correct."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El perfilado por muestreo (sampling profiling) inspecciona periódicamente el estado del programa y el call stack a intervalos regulares de tiempo sin modificar el código fuente ni inyectar instrucciones en tiempo de ejecución, a diferencia de las técnicas de instrumentación.",
+      "explanation_en": "Sampling profiling periodically inspects the program's call stack at fixed intervals without modifying the binary or injecting instrumentation hooks at runtime."
+    },
+    {
+      "id": 67,
+      "category": "Cloud Computing & Docker",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "Cloud computing avoids or minimizes up-front IT infrastructure costs, allowing enterprises to get their applications up and running faster, with improved manageability and less maintenance.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Uno de los pilares fundamentales del modelo de Computación en la Nube es sustituir las grandes inversiones iniciales de capital (CapEx) en infraestructura física por un modelo de gastos operativos (OpEx), acelerando el despliegue de soluciones y reduciendo la carga de mantenimiento.",
+      "explanation_en": "Cloud computing replaces heavy upfront capital expenditure (CapEx) on physical hardware with operational expenditure (OpEx), enabling faster application deployment, easier management, and lower maintenance overhead."
+    },
+    {
+      "id": 68,
+      "category": "Cloud Computing & Docker",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Providers deliver a computing platform, typically including operating system, programming-language execution environment, database, and web server where developers develop and run their software on a cloud platform instead of directly buying and managing the underlying hardware and software layers.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Platform as a service (PaaS)."
+        },
+        {
+          "id": "b",
+          "text": "Infrastructure as a service (IaaS)."
+        },
+        {
+          "id": "c",
+          "text": "Software as a service (SaaS)."
+        },
+        {
+          "id": "d",
+          "text": "Function as a service (FaaS)."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Plataforma como Servicio (PaaS) provee el entorno de ejecución completo (sistema operativo, motor de base de datos, servidor web y runtimes de lenguajes), permitiendo a los desarrolladores enfocar sus esfuerzos exclusivamente en crear y desplegar código.",
+      "explanation_en": "Platform as a Service (PaaS) provides a complete managed runtime environment (OS, database engine, web server, and language runtimes), allowing developers to focus purely on writing and deploying application code."
+    },
+    {
+      "id": 69,
+      "category": "Cloud Computing & Docker",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Choose the Service Model that best matches the statement: The capability provided to the consumer is to use the provider's applications running on a cloud infrastructure. The applications are accessible from various client devices through either a thin client interface, such as a web browser, or a program interface. The consumer does not manage or control the underlying cloud infrastructure including network, servers, operating systems, storage, or even individual application capabilities, with the possible exception of limited user-specific application configuration settings.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Software as a service (SaaS)."
+        },
+        {
+          "id": "b",
+          "text": "Infrastructure as a service (IaaS)."
+        },
+        {
+          "id": "c",
+          "text": "Platform as a service (PaaS)."
+        },
+        {
+          "id": "d",
+          "text": "Function as a service (FaaS)."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Corresponde a la definición formal de Software como Servicio (SaaS) del NIST. En este modelo, el usuario final interactúa con aplicaciones listas para usar (a través de un navegador web o cliente ligero) sin administrar los servidores, redes o sistemas operativos subyacentes.",
+      "explanation_en": "This matches the official NIST definition of Software as a Service (SaaS), where consumers use ready-made provider applications via a web browser or client interface without managing underlying cloud infrastructure."
+    },
+    {
+      "id": 70,
+      "category": "Cloud Computing & Docker",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Refers to online services that provide high-level APIs used to abstract various low-level details of underlying network infrastructure like physical computing resources, location, data partitioning, scaling, security, backup, etc.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infrastructure as a service (IaaS)."
+        },
+        {
+          "id": "b",
+          "text": "Platform as a service (PaaS)."
+        },
+        {
+          "id": "c",
+          "text": "Software as a service (SaaS)."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Infraestructura como Servicio (IaaS) es el modelo que abstrae los recursos físicos (procesamiento, almacenamiento, redes) y los expone mediante APIs de alto nivel para permitir el aprovisionamiento dinámico de máquinas virtuales y almacenamiento.",
+      "explanation_en": "Infrastructure as a Service (IaaS) abstracts low-level physical compute, storage, and networking resources behind high-level APIs for dynamic provisioning and scaling."
+    },
+    {
+      "id": 71,
+      "category": "Cloud Computing & Docker",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Where the consumer is able to deploy and run arbitrary software, which can include operating systems and applications. The consumer does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications; and possibly limited control of select networking components.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infrastructure as a service (IaaS)."
+        },
+        {
+          "id": "b",
+          "text": "Platform as a service (PaaS)."
+        },
+        {
+          "id": "c",
+          "text": "Software as a service (SaaS)."
+        },
+        {
+          "id": "d",
+          "text": "Function as a service (FaaS)."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Corresponde a la definición estándar del NIST para Infraestructura como Servicio (IaaS). En este modelo, el cliente alquila recursos de computación y tiene control total sobre el sistema operativo, almacenamiento y aplicaciones desplegadas, mientras que el proveedor administra la infraestructura física subyacente.",
+      "explanation_en": "This matches the NIST definition of Infrastructure as a Service (IaaS), where the consumer controls operating systems, storage, and deployed applications while the provider manages the underlying physical hardware."
+    },
+    {
+      "id": 72,
+      "category": "Cloud Computing & Docker",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Choose the Service Model that best matches the statement: The capability provided to the consumer is to deploy onto the cloud infrastructure consumer-created or acquired applications created using programming languages, libraries, services, and tools supported by the provider. The consumer does not manage or control the underlying cloud infrastructure including network, servers, operating systems, or storage, but has control over the deployed applications and possibly configuration settings for the application-hosting environment.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Platform as a service (PaaS)."
+        },
+        {
+          "id": "b",
+          "text": "Infrastructure as a service (IaaS)."
+        },
+        {
+          "id": "c",
+          "text": "Software as a service (SaaS)."
+        },
+        {
+          "id": "d",
+          "text": "Function as a service (FaaS)."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Define el modelo de Plataforma como Servicio (PaaS) según el NIST. El desarrollador solo gestiona el código de sus aplicaciones y las configuraciones del entorno de ejecución, desligándose del manejo de servidores, redes o sistemas operativos.",
+      "explanation_en": "This matches the NIST definition of Platform as a Service (PaaS), where consumers deploy their own applications using provider-supported languages and tools while controlling only application code and hosting configurations."
+    },
+    {
+      "id": 73,
+      "category": "Cloud Computing & Docker",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "The \"Dockerfile\" is a new version of the \"docker-compose.yml\", and is also backward compatible",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "Un Dockerfile y un docker-compose.yml cumplen propósitos distintos en el ecosistema de Docker. El Dockerfile contiene las instrucciones para construir una imagen de contenedor individual, mientras que docker-compose.yml se utiliza para definir y coordinar la ejecución de aplicaciones compuestas por múltiples contenedores.",
+      "explanation_en": "A Dockerfile and a docker-compose.yml serve distinct purposes: a Dockerfile defines instructions to build a single container image, whereas docker-compose.yml configures and orchestrates multi-container applications."
+    },
+    {
+      "id": 74,
+      "category": "Cloud Computing & Docker",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "A Docker image registry, in simple terms, is an area where the docker images are stored. Instead of converting the applications to containers each and every time, a developer can directly use the images stored in the registry.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Un registry de imágenes de Docker (como Docker Hub, ECR o GitHub Packages) es un sistema de almacenamiento y distribución centralizado desde el cual los desarrolladores pueden descargar (pull) o publicar (push) imágenes empaquetadas y listas para ejecutarse como contenedores.",
+      "explanation_en": "A Docker image registry (such as Docker Hub, AWS ECR, or GitHub Container Registry) is a centralized storage and distribution system where pre-built container images are pushed and pulled."
+    },
+    {
+      "id": 75,
+      "category": "Cloud Computing & Docker",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "I want to access to a running Docker container, which is the command to do that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "docker exec -it <container_id> bash"
+        },
+        {
+          "id": "b",
+          "text": "docker ssh <container_id>"
+        },
+        {
+          "id": "c",
+          "text": "docker bash <container_id>"
+        },
+        {
+          "id": "d",
+          "text": "docker access <container_id>"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El comando docker exec ejecuta un nuevo comando en un contenedor que ya está en funcionamiento. Las banderas -i (interactivo) y -t (pseudo-TTY) junto con la especificación de un shell como bash abren una terminal dentro del contenedor.",
+      "explanation_en": "docker exec -it <container_id> bash runs a new interactive process (-i) with a pseudo-TTY (-t) inside an already running container to open a shell session."
+    },
+    {
+      "id": 76,
+      "category": "Cloud Computing & Docker",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "\"docker logging -f my-container\" is used to get the logging registries of a container.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "El comando correcto en Docker para inspeccionar los registros o logs de un contenedor es docker logs (por ejemplo, docker logs -f my-container). El subcomando docker logging no existe.",
+      "explanation_en": "The valid Docker CLI command to inspect and follow container logs is docker logs -f my-container. The docker logging subcommand does not exist."
+    },
+    {
+      "id": 77,
+      "category": "Cloud Computing & Docker",
+      "type": "true_false",
+      "difficulty": 4,
+      "question": "Volumes are the preferred mechanism for persisting data generated by and used by Docker containers. While bind mounts are dependent on the directory structure and OS of the host machine, volumes are completely managed by Docker.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Según la documentación oficial de Docker, los volúmenes son el mecanismo recomendado y preferido para la persistencia de datos. A diferencia de los bind mounts (que dependen directamente del sistema de archivos y rutas de la máquina host), los volúmenes son aislados y administrados por completo por el motor de Docker.",
+      "explanation_en": "According to Docker documentation, volumes are the preferred mechanism for persisting container data because they are completely managed by Docker and decoupled from the host machine's directory structure, unlike bind mounts."
+    },
+    {
+      "id": 78,
+      "category": "Cloud Computing & Docker",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which option is not a dockerfile instruction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CD"
+        },
+        {
+          "id": "b",
+          "text": "FROM"
+        },
+        {
+          "id": "c",
+          "text": "CMD"
+        },
+        {
+          "id": "d",
+          "text": "LABEL"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "CD no es una instrucción de Dockerfile. Para cambiar el directorio de trabajo de las instrucciones subsiguientes dentro de la construcción de una imagen se utiliza la instrucción WORKDIR.",
+      "explanation_en": "CD is not a valid Dockerfile instruction. To change the working directory for subsequent instructions during an image build, WORKDIR must be used."
+    },
+    {
+      "id": 79,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "A UML2 Package Diagram can help us to show the layers of our software architecture.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Los diagramas de paquetes de UML2 agrupan elementos del modelo (clases, interfaces u otros paquetes) y permiten visualizar las capas lógicas de nivel superior en una arquitectura de software, tales como la capa de presentación, negocio y acceso a datos, junto con sus dependencias.",
+      "explanation_en": "UML2 Package Diagrams group model elements (classes, interfaces, or sub-packages) to visualize high-level architectural layers—such as presentation, business logic, and data access—and their dependencies."
+    },
+    {
+      "id": 80,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "A microservice could be considered a layer within a monolithic application (example, the web controller, or the backend-for-frontend).",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "Un microservicio es una unidad autónoma e independiente desplegada en su propio proceso, con su propia base de datos y ciclo de vida. Una capa interna como un controlador o módulo dentro de un monolito es únicamente una división lógica en un mismo proceso compilado, no un microservicio.",
+      "explanation_en": "A microservice is an autonomous, independently deployable service running in its own process with its own lifecycle and data store. An internal layer like a web controller inside a monolith is merely a logical separation within a single process."
+    },
+    {
+      "id": 81,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which are benefits of using Microservice architecture?(select 4 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Modularity."
+        },
+        {
+          "id": "b",
+          "text": "Scalability."
+        },
+        {
+          "id": "c",
+          "text": "Distributed development."
+        },
+        {
+          "id": "d",
+          "text": "Moving responsibilities between services is easy."
+        },
+        {
+          "id": "e",
+          "text": "Avoids formation of information barriers."
+        },
+        {
+          "id": "f",
+          "text": "Simplifies understanding of overall application's architecture and interdependencies among components."
+        },
+        {
+          "id": "g",
+          "text": "Reduces network latency."
+        },
+        {
+          "id": "h",
+          "text": "Integration of heterogeneous and legacy systems."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b",
+        "c",
+        "h"
+      ],
+      "select_count": 4,
+      "explanation_es": "La arquitectura de microservicios promueve la modularidad mediante límites bien definidos, escalabilidad independiente por servicio, desarrollo distribuido con equipos autónomos y la facilidad de integrar sistemas heterogéneos y legados mediante múltiples tecnologías. Las demás opciones no representan beneficios de esta arquitectura, ya que mover responsabilidades suele requerir cambios de contratos y migraciones de datos, la latencia de red se incrementa y la complejidad global del sistema aumenta.",
+      "explanation_en": "Microservice architecture provides modularity through clear service boundaries, independent scalability, distributed development across autonomous teams, and easier integration of heterogeneous or legacy systems. Moving responsibilities requires contract/schema changes, network latency increases, and overall system complexity grows."
+    },
+    {
+      "id": 82,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which of the following options is both, the process and the product of planning, designing, and constructing buildings or other structures.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Architecture"
+        },
+        {
+          "id": "b",
+          "text": "Design"
+        },
+        {
+          "id": "c",
+          "text": "Engineering"
+        },
+        {
+          "id": "d",
+          "text": "Refactoring"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Por definición formal, la arquitectura es simultáneamente el proceso de planificación y diseño de estructuras, así como el producto resultante de dicha actividad.",
+      "explanation_en": "By formal definition, Architecture encompasses both the process of planning and designing structures and the resulting structural product itself."
+    },
+    {
+      "id": 83,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Is a general, reusable solution to a commonly occurring problem within a given context in software design, it is a description or template for how to solve a problem that can be used in many different situations.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Design Pattern"
+        },
+        {
+          "id": "b",
+          "text": "Architecture Pattern"
+        },
+        {
+          "id": "c",
+          "text": "Programming Idiom"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "Esta es la definición clásica de un Patrón de Diseño (Design Pattern): una plantilla o solución general y reutilizable para un problema recurrente dentro de un contexto de diseño de software.",
+      "explanation_en": "This is the classic definition of a Design Pattern: a general, reusable solution template for a commonly occurring problem within a given software design context."
+    },
+    {
+      "id": 84,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "A microservice is a self-contained piece of business functionality with clear interfaces, and may, through its own internal components, implement a layered architecture",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Un microservicio representa una unidad autocontenida de funcionalidad del negocio expuesta mediante interfaces explícitas (como REST o gRPC), y en su estructura interna puede organizarse perfectamente usando una arquitectura en capas como controlador, servicio y repositorio.",
+      "explanation_en": "A microservice encapsulates a self-contained business capability behind explicit interfaces (such as REST or gRPC) while internally organizing its code using patterns like layered architecture (controller, service, repository)."
+    },
+    {
+      "id": 85,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "With this anti-pattern a software project adopts a product technology and becomes completely dependent upon the vendor's implementation. When upgrades are done, software changes and interoperability problems occur, and continuous maintenance is required to keep the system running.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Autogenerated Stovepipe."
+        },
+        {
+          "id": "b",
+          "text": "Input Kludge."
+        },
+        {
+          "id": "c",
+          "text": "Wolf Ticket."
+        },
+        {
+          "id": "d",
+          "text": "Jumble."
+        },
+        {
+          "id": "e",
+          "text": "Vendor Lock-In."
+        },
+        {
+          "id": "f",
+          "text": "Warm Bodies."
+        },
+        {
+          "id": "g",
+          "text": "Stovepipe System."
+        }
+      ],
+      "correct_answers": [
+        "e"
+      ],
+      "explanation_es": "El antipatrón Vendor Lock-In ocurre cuando un sistema se acopla estrechamente a las implementaciones o APIs propietarias de un proveedor comercial, generando problemas de interoperabilidad y costos continuos de mantenimiento cada vez que el proveedor actualiza su producto.",
+      "explanation_en": "Vendor Lock-In occurs when a project becomes tightly coupled to a vendor's proprietary implementation or APIs, leading to interoperability issues and costly maintenance whenever the vendor upgrades its product."
+    },
+    {
+      "id": 86,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "true_false",
+      "difficulty": 1,
+      "question": "Good architecture is not a critical factor in the success of the system development",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "Una buena arquitectura de software es un factor crítico para el éxito en el desarrollo de un sistema, ya que establece la estructura fundamental, define los atributos de calidad como mantenibilidad, rendimiento y escalabilidad, y previene la degradación del proyecto a largo plazo.",
+      "explanation_en": "Good software architecture is a critical factor for system success, establishing foundational quality attributes such as maintainability, performance, and scalability while preventing long-term architectural decay."
+    },
+    {
+      "id": 87,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "Architecture anti-patterns focus on the system-level and enterprise-level structure of applications and components.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "A diferencia de los antipatrones de desarrollo o código (que afectan la implementación interna de clases y funciones), los antipatrones arquitectónicos abordan la estructura a nivel macro de todo el sistema y la integración entre componentes a nivel empresarial.",
+      "explanation_en": "Unlike code-level anti-patterns that affect individual classes or functions, architectural anti-patterns address system-level and enterprise-level structure and component integration."
+    },
+    {
+      "id": 88,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Select the one that is not an architectural anti-pattern:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Autogenerated Stovepipe."
+        },
+        {
+          "id": "b",
+          "text": "Input Kludge."
+        },
+        {
+          "id": "c",
+          "text": "Jumble."
+        },
+        {
+          "id": "d",
+          "text": "Vendor Lock-In."
+        },
+        {
+          "id": "e",
+          "text": "Warm Bodies."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_es": "Input Kludge es un antipatrón de desarrollo de software (a nivel de código) que ocurre cuando el procesamiento de las entradas del usuario se realiza mediante algoritmos ad-hoc o empíricos en lugar de analizadores sintácticos formales. Las opciones Autogenerated Stovepipe, Jumble y Vendor Lock-In son antipatrones estrictamente arquitectónicos.",
+      "explanation_en": "Input Kludge is a software development (code-level) anti-pattern involving ad-hoc input handling instead of formal parsers. Autogenerated Stovepipe, Jumble, and Vendor Lock-In are architectural anti-patterns."
+    },
+    {
+      "id": 89,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "multiple_choice",
+      "difficulty": 4,
+      "question": "Select the typical causes of Reinvent The Wheel anti-pattern. (select 3 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Design and editing is attempted during meetings with more than five people."
+        },
+        {
+          "id": "b",
+          "text": "Assumption of greenfield development; in other words, the process assumes that the system will be built from scratch."
+        },
+        {
+          "id": "c",
+          "text": "No communication and technology transfer between software development projects."
+        },
+        {
+          "id": "d",
+          "text": "Absence of an explicit architecture process that includes architecture mining and domain engineering."
+        },
+        {
+          "id": "e",
+          "text": "A degenerate or ineffective software process."
+        }
+      ],
+      "correct_answers": [
+        "b",
+        "c",
+        "d"
+      ],
+      "select_count": 3,
+      "explanation_es": "El antipatrón \"Reinventar la Rueda\" se origina principalmente por: 1) Asumir que todo nuevo proyecto debe construirse desde cero (greenfield development), 2) Falta de comunicación e intercambio tecnológico entre equipos/proyectos de la organización, y 3) Ausencia de un proceso de arquitectura formal que identifique y promueva la reutilización de componentes.",
+      "explanation_en": "The 'Reinvent The Wheel' anti-pattern is typically caused by assuming greenfield development from scratch, lacking communication and technology transfer across teams, and lacking a formal architecture process for domain engineering and reuse."
+    },
+    {
+      "id": 90,
+      "category": "Software Architecture & Anti-Patterns",
+      "type": "multiple_choice",
+      "difficulty": 5,
+      "question": "Select the typical causes of Architecture By Implication anti-pattern. (select 4 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reliance on previous experience, which may differ in critical areas."
+        },
+        {
+          "id": "b",
+          "text": "Overconfidence of managers, architects, and/or developers."
+        },
+        {
+          "id": "c",
+          "text": "Lack of abstraction; all interfaces are unique to each subsystem."
+        },
+        {
+          "id": "d",
+          "text": "No risk management."
+        },
+        {
+          "id": "e",
+          "text": "A degenerate or ineffective software process."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "select_count": 4,
+      "explanation_es": "El antipatrón \"Arquitectura por Implicación\" (asumir una arquitectura implícita sin definir ni documentar los requerimientos reales) ocurre por: 1) Confiar ciegamente en experiencias pasadas que no aplican al contexto actual, 2) Exceso de confianza del equipo, 3) Falta de gestión de riesgos, y 4) Un proceso de desarrollo ineficaz o degradado. La opción \"c\" corresponde al antipatrón Stovepipe System.",
+      "explanation_en": "'Architecture By Implication' (relying on an implicit architecture without documenting real requirements) is caused by over-reliance on past experience in different contexts, overconfidence, lack of risk management, and an ineffective software process. Lack of abstraction across unique subsystem interfaces describes Stovepipe System."
+    },
+    {
+      "id": 91,
+      "category": "Frontend, REST & GraphQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which of the following is a valid way to define an element modifier in BEM methodology?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`.block__element--modifier`"
+        },
+        {
+          "id": "b",
+          "text": "`.block--element__modifier`"
+        },
+        {
+          "id": "c",
+          "text": "`.modifier`"
+        },
+        {
+          "id": "d",
+          "text": "`.element--modifier`"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "En la convención BEM (Block, Element, Modifier), la estructura jerárquica de un modificador aplicado a un elemento dentro de un bloque se define separando el elemento del bloque mediante dos guiones bajos (__) y el modificador mediante dos guiones medios (--).",
+      "explanation_en": "In BEM (Block, Element, Modifier) naming conventions, an element is separated from its block by two underscores (__) and a modifier is separated by two hyphens (--), yielding .block__element--modifier."
+    },
+    {
+      "id": 92,
+      "category": "Frontend, REST & GraphQL",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "What is one notable difference between SCSS and LESS in terms of functionality?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SCSS supports both nested properties and custom functions, while LESS does not."
+        },
+        {
+          "id": "b",
+          "text": "LESS requires a browser to compile styles, while SCSS does not."
+        },
+        {
+          "id": "c",
+          "text": "SCSS supports advanced features like loops and conditionals, which are limited in LESS."
+        },
+        {
+          "id": "d",
+          "text": "LESS allows the use of partials for modular code organization, but SCSS does not."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "SCSS cuenta con directivas de control nativas y robustas para estructuras iterativas y condicionales (@for, @each, @while, @if/@else), mientras que en LESS estas operaciones deben lograrse mediante técnicas más limitadas e indirectas como \"mixin guards\" y llamadas recursivas.",
+      "explanation_en": "SCSS natively supports control directives for loops and conditionals (@for, @each, @while, @if/@else), whereas LESS achieves similar logic through more limited mixin guards and recursive calls."
+    },
+    {
+      "id": 93,
+      "category": "Frontend, REST & GraphQL",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In ES6/TS the rest parameters in a function are used when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of parameters is not known."
+        },
+        {
+          "id": "b",
+          "text": "The types of parameters is not known."
+        },
+        {
+          "id": "c",
+          "text": "The function needs to be executed asynchronously."
+        },
+        {
+          "id": "d",
+          "text": "The function is called recursively."
+        },
+        {
+          "id": "e",
+          "text": "The function parameter neets to be called by reference."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "El operador de parámetros rest (...args) en JavaScript ES6 y TypeScript permite representar un número indefinido o variable de argumentos de entrada dentro de un único arreglo.",
+      "explanation_en": "Rest parameters (...args) in ES6/TypeScript allow a function to accept an indefinite number of arguments gathered into a single array."
+    },
+    {
+      "id": 94,
+      "category": "Frontend, REST & GraphQL",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which of the following are existing CSS methodologies? Choose all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block, Element, Modifier (BEM)."
+        },
+        {
+          "id": "b",
+          "text": "Object-Oriented CSS (OOCSS)."
+        },
+        {
+          "id": "c",
+          "text": "Leaner Style Sheets (LESS)."
+        },
+        {
+          "id": "d",
+          "text": "Syntactically Awesome Stylesheets (SASS)."
+        },
+        {
+          "id": "e",
+          "text": "Function-Oriented CSS (FOCSS)."
+        },
+        {
+          "id": "f",
+          "text": "Syntactically Advanced Stylesheets (SASS)."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b"
+      ],
+      "select_count": 2,
+      "explanation_es": "BEM y OOCSS son metodologías de arquitectura de CSS. LESS y SASS (Syntactically Awesome Stylesheets) son herramientas preprocesadoras, no metodologías de diseño.",
+      "explanation_en": "BEM and OOCSS are CSS architectural methodologies. LESS and SASS (Syntactically Awesome Stylesheets) are CSS preprocessors rather than methodologies."
+    },
+    {
+      "id": 95,
+      "category": "Frontend, REST & GraphQL",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "In JavaScript Promise.all is rejected if any of the elements are rejected.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_es": "Promise.all implementa un comportamiento de rechazo inmediato (fail-fast): si cualquiera de las promesas del arreglo o iterable resulta rechazada, la promesa devuelta por Promise.all se rechaza automáticamente con el motivo del primer fallo.",
+      "explanation_en": "Promise.all implements fail-fast behavior: if any input promise rejects, the returned promise immediately rejects with that first rejection reason."
+    },
+    {
+      "id": 96,
+      "category": "Frontend, REST & GraphQL",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "JWT tokens cannot be customized with specific claims about the user.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_es": "El cuerpo o payload de un token JWT (JSON Web Token) está diseñado específicamente para contener claims (afirmaciones) tanto estándar (sub, exp, iss) como personalizables por el desarrollador (ej. email, role, permissions, user_id).",
+      "explanation_en": "The payload of a JSON Web Token (JWT) is specifically designed to carry both registered claims (sub, exp, iss) and custom application-specific claims (such as email, role, or permissions)."
+    },
+    {
+      "id": 97,
+      "category": "Frontend, REST & GraphQL",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In RESTful Web services, which architectural constraint is referred the server does not store any state about the client session on the server-side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Statelessness."
+        },
+        {
+          "id": "b",
+          "text": "Layered."
+        },
+        {
+          "id": "c",
+          "text": "Uniform Interface."
+        },
+        {
+          "id": "d",
+          "text": "Client - Server"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "La restricción de \"Statelessness\" (sin estado) en la arquitectura REST establece que el servidor no almacena ningún contexto o sesión del cliente entre solicitudes. Por lo tanto, cada petición individual enviada al servidor debe incluir de manera autosuficiente toda la información necesaria para ser procesada.",
+      "explanation_en": "Statelessness in REST requires that the server store no client session context between requests; every individual request must contain all information necessary to understand and process it."
+    },
+    {
+      "id": 98,
+      "category": "Frontend, REST & GraphQL",
+      "type": "multiple_choice",
+      "difficulty": 4,
+      "question": "Which of the following are key differences between REST and GraphQL? (Select all that apply)",
+      "options": [
+        {
+          "id": "a",
+          "text": "REST can request only fixed data, while GraphQL allows for custom data selection"
+        },
+        {
+          "id": "b",
+          "text": "GraphQL queries are always more efficient than REST APIs"
+        },
+        {
+          "id": "c",
+          "text": "GraphQL requires more client-side processing to construct the query"
+        },
+        {
+          "id": "d",
+          "text": "REST is stateless, while GraphQL requires maintaining session state"
+        },
+        {
+          "id": "e",
+          "text": "REST typically uses multiple endpoints, while GraphQL uses a single endpoint"
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "e"
+      ],
+      "select_count": 2,
+      "explanation_es": "En REST, los endpoints exponen estructuras de datos fijas definidas por el servidor (pudiendo causar sobrecarga de datos o over-fetching) y se estructuran a través de múltiples rutas como /users o /products. En contraste, GraphQL utiliza un único endpoint (habitualmente /graphql) y otorga al cliente la flexibilidad de solicitar únicamente los campos de datos específicos que necesita.",
+      "explanation_en": "REST typically exposes fixed data structures across multiple endpoints, whereas GraphQL uses a single endpoint and lets clients query only the exact fields they need."
+    },
+    {
+      "id": 99,
+      "category": "Frontend, REST & GraphQL",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "In RESTful Web services, which Architectural constraint in a service refers to allow using hypermedia links (or hyperlinks within hypertext) in the response contents?",
+      "options": [
+        {
+          "id": "a",
+          "text": "HATEOAS."
+        },
+        {
+          "id": "b",
+          "text": "Layered."
+        },
+        {
+          "id": "c",
+          "text": "Client - Server."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_es": "HATEOAS (Hypermedia As The Engine Of Application State) es un componente esencial de la interfaz uniforme de REST. Exige que el servidor devuelva hiperenlaces dinámicos dentro de las respuestas de la API, permitiendo al cliente descubrir e interactuar con los recursos y estados siguientes del sistema.",
+      "explanation_en": "HATEOAS (Hypermedia As The Engine Of Application State) is a REST uniform interface constraint requiring responses to include dynamic hypermedia links so clients can discover available actions and state transitions."
+    },
+    {
+      "id": 100,
+      "category": "Frontend, REST & GraphQL",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Which of the following statements related to a GraphQL subscription is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is used to read data in a similar way as a GET request of RESTful APIs."
+        },
+        {
+          "id": "b",
+          "text": "It is used for the write operation."
+        },
+        {
+          "id": "c",
+          "text": "It is used for listening data changes."
+        },
+        {
+          "id": "d",
+          "text": "It is used to insert data into DB."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_es": "En GraphQL, las suscripciones (subscriptions) son operaciones diseñadas para escuchar eventos y cambios de datos en tiempo real. Utilizan conexiones persistentes (normalmente WebSockets) para que el servidor envíe notificaciones automáticas al cliente cada vez que ocurra una actualización.",
+      "explanation_en": "GraphQL subscriptions are long-lived operations (typically over WebSockets) used to listen for real-time events and push data updates from the server to subscribed clients."
+    },
+    {
+      "id": 101,
+      "category": "Frontend, REST & GraphQL",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "Which of the following is a disadvantage of the stateless nature of RESTful Web Services?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each request can be processed independently by the server."
+        },
+        {
+          "id": "b",
+          "text": "REST and HTTP both follow a stateless communication model."
+        },
+        {
+          "id": "c",
+          "text": "The client must resend all required context, authentication data, and metadata with every request."
+        },
+        {
+          "id": "d",
+          "text": "The server does not need to store client session state between requests."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "needs_review": false,
+      "explanation_en": "A key trade-off of REST statelessness is that the client must include all necessary context, authentication information, and metadata in every request. This can increase bandwidth usage and lead to some data redundancy.",
+      "explanation_es": "Una de las principales desventajas del principio Stateless en REST es que el cliente debe enviar toda la información necesaria (contexto, autenticación y metadatos) en cada solicitud. Esto puede aumentar el consumo de ancho de banda y generar cierta redundancia de datos."
+    }
+  ]
+}

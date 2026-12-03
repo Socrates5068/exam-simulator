@@ -1,0 +1,2956 @@
+{
+  "metadata": {
+    "title": "Banco de Preguntas - Entrevista C# Junior",
+    "version": "1.0.0",
+    "difficulty": "junior",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "total_questions": 102,
+    "categories": [
+      "C# Language Fundamentals",
+      "OOP in C#",
+      "Collections & Generics",
+      "LINQ",
+      "Exceptions & Error Handling",
+      "Async Programming",
+      ".NET Runtime & Memory",
+      "ASP.NET Core Web API",
+      "Entity Framework Core",
+      "Testing & Tooling"
+    ]
+  },
+  "questions": [
+    {
+      "id": 1,
+      "category": "C# Language Fundamentals",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which of the following is a value type in C#?",
+      "options": [
+        {
+          "id": "a",
+          "text": "string"
+        },
+        {
+          "id": "b",
+          "text": "int"
+        },
+        {
+          "id": "c",
+          "text": "object"
+        },
+        {
+          "id": "d",
+          "text": "int[]"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "int is an alias for System.Int32, which is a struct, so it is a value type: the variable holds the value itself. string, object and arrays are reference types: the variable holds a reference to an object on the heap.",
+      "explanation_es": "int es un alias de System.Int32, que es un struct, por lo tanto es un tipo por valor: la variable contiene el valor mismo. string, object y los arreglos son tipos por referencia: la variable contiene una referencia a un objeto en el heap."
+    },
+    {
+      "id": 2,
+      "category": "C# Language Fundamentals",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "string is a value type in C# because it is immutable.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "string (System.String) is a class, so it is a reference type. It feels like a value type because it is immutable and because == is overloaded to compare the text instead of the references.",
+      "explanation_es": "string (System.String) es una clase, por lo tanto es un tipo por referencia. Se comporta parecido a un tipo por valor porque es inmutable y porque el operador == está sobrecargado para comparar el texto y no las referencias."
+    },
+    {
+      "id": 3,
+      "category": "C# Language Fundamentals",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does the var keyword do in `var total = 10;`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Declares a dynamically typed variable whose type is resolved at runtime."
+        },
+        {
+          "id": "b",
+          "text": "Lets the compiler infer the static type of the variable from the value assigned."
+        },
+        {
+          "id": "c",
+          "text": "Declares a variable whose type can change later, so it can hold a value of any type."
+        },
+        {
+          "id": "d",
+          "text": "Declares a constant that cannot be changed."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "var is implicit typing: the compiler infers the type at compile time from the initializer (here, int) and the variable stays strongly typed. It is not the same as dynamic, which is resolved at runtime.",
+      "explanation_es": "var es tipado implícito: el compilador infiere el tipo en tiempo de compilación a partir del valor inicial (aquí, int) y la variable sigue siendo fuertemente tipada. No es lo mismo que dynamic, que se resuelve en tiempo de ejecución."
+    },
+    {
+      "id": 4,
+      "category": "C# Language Fundamentals",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the difference between const and readonly fields?",
+      "options": [
+        {
+          "id": "a",
+          "text": "const is a compile-time constant; a readonly field can be assigned at its declaration or in a constructor."
+        },
+        {
+          "id": "b",
+          "text": "There is no difference; both are compile-time constants."
+        },
+        {
+          "id": "c",
+          "text": "readonly values must be known at compile time, while a const field can be assigned later in a constructor."
+        },
+        {
+          "id": "d",
+          "text": "const fields can be changed in a constructor; readonly fields cannot."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "A const value must be known at compile time and is embedded where it is used. A readonly field can get its value at runtime, either at its declaration or inside a constructor, and cannot change after the object is built.",
+      "explanation_es": "Un const debe conocerse en tiempo de compilación y se incrusta donde se usa. Un campo readonly puede recibir su valor en tiempo de ejecución, en su declaración o dentro de un constructor, y no puede cambiar después de construido el objeto."
+    },
+    {
+      "id": 5,
+      "category": "C# Language Fundamentals",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the value of y after this code runs?\n\nint? x = null;\nint y = x ?? 5;",
+      "options": [
+        {
+          "id": "a",
+          "text": "null"
+        },
+        {
+          "id": "b",
+          "text": "0"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "It does not compile."
+        }
+      ],
+      "correct_answers": [
+        "c"
+      ],
+      "explanation_en": "The null-coalescing operator ?? returns the left operand if it is not null and the right operand otherwise. x is null, so y is 5.",
+      "explanation_es": "El operador de fusión de nulos ?? devuelve el operando izquierdo si no es null y, en caso contrario, el derecho. x es null, así que y vale 5."
+    },
+    {
+      "id": 6,
+      "category": "C# Language Fundamentals",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is the value of len after this code runs?\n\nstring s = null;\nint? len = s?.Length;",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "null"
+        },
+        {
+          "id": "c",
+          "text": "A NullReferenceException is thrown."
+        },
+        {
+          "id": "d",
+          "text": "It does not compile."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "The null-conditional operator ?. stops and returns null when the left side is null, instead of throwing. That is why the result type is int? (nullable) and len is null.",
+      "explanation_es": "El operador condicional nulo ?. se detiene y devuelve null cuando el lado izquierdo es null, en lugar de lanzar una excepción. Por eso el resultado es int? (anulable) y len vale null."
+    },
+    {
+      "id": 7,
+      "category": "C# Language Fundamentals",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What happens in these two lines?\n\nobject o = 42;\nint n = (int)o;",
+      "options": [
+        {
+          "id": "a",
+          "text": "Boxing in the first line and unboxing in the second."
+        },
+        {
+          "id": "b",
+          "text": "An implicit conversion followed by an explicit conversion between two reference types."
+        },
+        {
+          "id": "c",
+          "text": "The int is converted to a string and back."
+        },
+        {
+          "id": "d",
+          "text": "Nothing special; object and int are the same type."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Assigning a value type to object wraps it in an object on the heap (boxing). Casting it back to int copies the value out of that object (unboxing). Both have a cost, which is why generic collections like List<int> are preferred over ArrayList.",
+      "explanation_es": "Asignar un tipo por valor a object lo envuelve en un objeto en el heap (boxing). Convertirlo de nuevo a int copia el valor fuera de ese objeto (unboxing). Ambos tienen un costo, por eso se prefieren colecciones genéricas como List<int> en lugar de ArrayList."
+    },
+    {
+      "id": 8,
+      "category": "C# Language Fundamentals",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Match each parameter modifier with what it means:",
+      "pairs": [
+        {
+          "left": "ref",
+          "right": "Passed by reference; it must be initialized before the call."
+        },
+        {
+          "left": "out",
+          "right": "Passed by reference; the method must assign it before returning."
+        },
+        {
+          "left": "in",
+          "right": "Passed by reference as read-only."
+        },
+        {
+          "left": "params",
+          "right": "Accepts a variable number of arguments as an array."
+        }
+      ],
+      "explanation_en": "ref passes a variable by reference and requires it to be initialized first. out also passes by reference but the called method is responsible for assigning it (as in int.TryParse). in passes by reference without allowing changes, useful for large structs. params lets the caller pass any number of arguments that arrive as an array.",
+      "explanation_es": "ref pasa una variable por referencia y exige que esté inicializada antes. out también pasa por referencia, pero el método llamado es quien debe asignarla (como en int.TryParse). in pasa por referencia sin permitir cambios, útil para structs grandes. params permite al llamador pasar cualquier cantidad de argumentos, que llegan como un arreglo."
+    },
+    {
+      "id": 9,
+      "category": "C# Language Fundamentals",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "What is the default value of a bool field in a class when it is not initialized?",
+      "options": [
+        {
+          "id": "a",
+          "text": "true"
+        },
+        {
+          "id": "b",
+          "text": "false"
+        },
+        {
+          "id": "c",
+          "text": "null"
+        },
+        {
+          "id": "d",
+          "text": "It has no value and causes a compile error when read."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "Fields are initialized to the default value of their type: false for bool, 0 for numeric types and null for reference types. Local variables are different: they must be assigned before they are read.",
+      "explanation_es": "Los campos se inicializan con el valor por defecto de su tipo: false para bool, 0 para los numéricos y null para los tipos por referencia. Las variables locales son distintas: deben asignarse antes de leerse."
+    },
+    {
+      "id": 10,
+      "category": "C# Language Fundamentals",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "A struct can inherit from another struct.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "Structs cannot inherit from other structs or classes; they implicitly derive from System.ValueType and are sealed. They can, however, implement interfaces.",
+      "explanation_es": "Los structs no pueden heredar de otros structs ni de clases; derivan implícitamente de System.ValueType y son sellados (sealed). Sí pueden implementar interfaces."
+    },
+    {
+      "id": 11,
+      "category": "C# Language Fundamentals",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why is StringBuilder preferred over string concatenation inside a large loop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Strings are immutable, so every concatenation creates a new string; StringBuilder appends to a mutable buffer."
+        },
+        {
+          "id": "b",
+          "text": "StringBuilder is thread-safe, so the same instance can be shared between loop iterations and threads without locks."
+        },
+        {
+          "id": "c",
+          "text": "Concatenating strings inside a loop is not allowed, and the compiler reports an error."
+        },
+        {
+          "id": "d",
+          "text": "StringBuilder compresses the text internally, so the final string uses less memory."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Because string is immutable, s += x allocates a new string and copies all the previous text every time, which becomes slow in large loops. StringBuilder keeps a resizable buffer and only builds the final string when you call ToString().",
+      "explanation_es": "Como string es inmutable, s += x crea un string nuevo y copia todo el texto anterior en cada vuelta, lo que se vuelve lento en bucles grandes. StringBuilder mantiene un búfer redimensionable y solo construye el string final al llamar a ToString()."
+    },
+    {
+      "id": 12,
+      "category": "C# Language Fundamentals",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does this program print?\n\nConsole.WriteLine(new PersonRecord(\"Ana\") == new PersonRecord(\"Ana\"));\nConsole.WriteLine(new PersonClass { Name = \"Ana\" } == new PersonClass { Name = \"Ana\" });\nrecord PersonRecord(string Name);\nclass PersonClass { public string Name = \"\"; }",
+      "options": [
+        {
+          "id": "a",
+          "text": "True, then False"
+        },
+        {
+          "id": "b",
+          "text": "True, then True"
+        },
+        {
+          "id": "c",
+          "text": "False, then False"
+        },
+        {
+          "id": "d",
+          "text": "False, then True"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Records have value-based equality generated by the compiler: two records with the same property values are equal. A regular class without overriding Equals or == uses reference equality, so two different objects are not equal even with the same data.",
+      "explanation_es": "Los records tienen igualdad por valor generada por el compilador: dos records con los mismos valores en sus propiedades son iguales. Una clase normal que no sobrescribe Equals ni == usa igualdad por referencia, así que dos objetos distintos no son iguales aunque tengan los mismos datos."
+    },
+    {
+      "id": 13,
+      "category": "OOP in C#",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which access modifier makes a member accessible only inside the class where it is declared?",
+      "options": [
+        {
+          "id": "a",
+          "text": "public"
+        },
+        {
+          "id": "b",
+          "text": "private"
+        },
+        {
+          "id": "c",
+          "text": "protected"
+        },
+        {
+          "id": "d",
+          "text": "internal"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "private restricts access to the containing type. It is also the default for class members when no modifier is written.",
+      "explanation_es": "private restringe el acceso al tipo que lo contiene. Además es el valor por defecto para los miembros de una clase cuando no se escribe ningún modificador."
+    },
+    {
+      "id": 14,
+      "category": "OOP in C#",
+      "type": "matching",
+      "difficulty": 2,
+      "question": "Match each access modifier with who can access the member:",
+      "pairs": [
+        {
+          "left": "public",
+          "right": "Any code."
+        },
+        {
+          "left": "private",
+          "right": "Only the containing type."
+        },
+        {
+          "left": "protected",
+          "right": "The containing type and types derived from it."
+        },
+        {
+          "left": "internal",
+          "right": "Any code in the same assembly."
+        }
+      ],
+      "explanation_en": "public has no restrictions, private limits access to the containing type, protected adds derived classes, and internal allows any code compiled into the same assembly (the same .dll or project).",
+      "explanation_es": "public no tiene restricciones, private limita el acceso al tipo que lo contiene, protected agrega las clases derivadas, e internal permite el acceso a cualquier código compilado en el mismo ensamblado (el mismo .dll o proyecto)."
+    },
+    {
+      "id": 15,
+      "category": "OOP in C#",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which statement about abstract classes and interfaces in C# is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An abstract class can have constructors and instance fields, and a class can implement many interfaces but inherit from only one class."
+        },
+        {
+          "id": "b",
+          "text": "Interfaces can declare constructors and instance fields, just like abstract classes do."
+        },
+        {
+          "id": "c",
+          "text": "A class can inherit from several abstract classes at the same time, but it can implement only one interface, declared first."
+        },
+        {
+          "id": "d",
+          "text": "An abstract class cannot contain implemented methods; every method in it must be abstract."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "C# supports single inheritance of classes but multiple implementation of interfaces. Abstract classes can hold state (fields), constructors and implemented methods; interfaces define a contract and cannot have instance fields or constructors.",
+      "explanation_es": "C# permite heredar de una sola clase pero implementar varias interfaces. Las clases abstractas pueden tener estado (campos), constructores y métodos implementados; las interfaces definen un contrato y no pueden tener campos de instancia ni constructores."
+    },
+    {
+      "id": 16,
+      "category": "OOP in C#",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which keyword in a base class allows a method to be overridden in a derived class?",
+      "options": [
+        {
+          "id": "a",
+          "text": "virtual"
+        },
+        {
+          "id": "b",
+          "text": "override"
+        },
+        {
+          "id": "c",
+          "text": "sealed"
+        },
+        {
+          "id": "d",
+          "text": "static"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The base class marks the method virtual (or abstract), and the derived class uses override to replace its behavior. sealed prevents further overriding, and static methods cannot be overridden.",
+      "explanation_es": "La clase base marca el método como virtual (o abstract), y la clase derivada usa override para reemplazar su comportamiento. sealed impide que se siga sobrescribiendo, y los métodos static no se pueden sobrescribir."
+    },
+    {
+      "id": 17,
+      "category": "OOP in C#",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does this program print?\n\nBase b = new Derived();\nConsole.WriteLine(b.Show());\nclass Base { public virtual string Show() => \"Base\"; }\nclass Derived : Base { public new string Show() => \"Derived\"; }",
+      "options": [
+        {
+          "id": "a",
+          "text": "Base"
+        },
+        {
+          "id": "b",
+          "text": "Derived"
+        },
+        {
+          "id": "c",
+          "text": "It does not compile."
+        },
+        {
+          "id": "d",
+          "text": "BaseDerived"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The new modifier hides the base method instead of overriding it. With hiding, the method that runs depends on the declared type of the variable (Base), so it prints Base. With override it would print Derived, because virtual dispatch uses the runtime type.",
+      "explanation_es": "El modificador new oculta el método de la base en lugar de sobrescribirlo. Con ocultación, el método que se ejecuta depende del tipo declarado de la variable (Base), así que imprime Base. Con override imprimiría Derived, porque el despacho virtual usa el tipo real en tiempo de ejecución."
+    },
+    {
+      "id": 18,
+      "category": "OOP in C#",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "A sealed class cannot be used as a base class.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "sealed prevents a class from being inherited. It is used when a class is not designed for extension, and the string class is an example.",
+      "explanation_es": "sealed impide que una clase sea heredada. Se usa cuando la clase no está diseñada para ser extendida; la clase string es un ejemplo."
+    },
+    {
+      "id": 19,
+      "category": "OOP in C#",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does this property declaration mean?\n\npublic string Name { get; private set; }",
+      "options": [
+        {
+          "id": "a",
+          "text": "Any code can read Name, but only code inside the class can assign it."
+        },
+        {
+          "id": "b",
+          "text": "Name is read-only everywhere, including inside the class, once the constructor finishes."
+        },
+        {
+          "id": "c",
+          "text": "Only derived classes can read Name."
+        },
+        {
+          "id": "d",
+          "text": "Name can be assigned only from outside the class."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Each accessor can have its own access level. The getter is public, and private set restricts assignments to the class itself, which protects the object's state (encapsulation).",
+      "explanation_es": "Cada accesor puede tener su propio nivel de acceso. El get es público y private set restringe la asignación a la propia clase, lo que protege el estado del objeto (encapsulamiento)."
+    },
+    {
+      "id": 20,
+      "category": "OOP in C#",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which statement about static classes is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They cannot be instantiated and can contain only static members."
+        },
+        {
+          "id": "b",
+          "text": "They can be inherited by other static classes, which then share the same static members."
+        },
+        {
+          "id": "c",
+          "text": "They must declare a public constructor."
+        },
+        {
+          "id": "d",
+          "text": "Each instance keeps its own copy of the fields."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "A static class is implicitly sealed, cannot be instantiated with new, and can only contain static members. It is typical for helpers and extension methods.",
+      "explanation_es": "Una clase static es implícitamente sellada, no se puede instanciar con new y solo puede contener miembros estáticos. Es típica para utilidades (helpers) y métodos de extensión."
+    },
+    {
+      "id": 21,
+      "category": "OOP in C#",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which statements about constructors in C# are true? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A constructor has the same name as the class and no return type."
+        },
+        {
+          "id": "b",
+          "text": "If a non-abstract class declares no constructors, the compiler provides a parameterless one."
+        },
+        {
+          "id": "c",
+          "text": "A constructor can return a value of the class type to indicate whether it succeeded."
+        },
+        {
+          "id": "d",
+          "text": "A class can have only one constructor."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b"
+      ],
+      "select_count": 2,
+      "explanation_en": "Constructors are named after the class and have no return type. When you write none, the compiler adds a default parameterless constructor. Classes can overload constructors with different parameter lists.",
+      "explanation_es": "Los constructores se llaman igual que la clase y no tienen tipo de retorno. Si no escribes ninguno, el compilador agrega un constructor por defecto sin parámetros. Una clase puede sobrecargar constructores con distintas listas de parámetros."
+    },
+    {
+      "id": 22,
+      "category": "OOP in C#",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In `public Employee(string name) : base(name) { }`, what does : base(name) do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Calls the constructor of the base class with the name argument before the Employee constructor body runs."
+        },
+        {
+          "id": "b",
+          "text": "Creates a second, independent object of the base class and keeps it in a field."
+        },
+        {
+          "id": "c",
+          "text": "Makes Employee inherit from the class whose name is passed in the name parameter."
+        },
+        {
+          "id": "d",
+          "text": "Calls another constructor of the same Employee class that also receives a string, before the body runs."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "base(...) chains to a constructor of the parent class so that the inherited part of the object is initialized first. To call another constructor of the same class you use this(...).",
+      "explanation_es": "base(...) encadena con un constructor de la clase padre para que la parte heredada del objeto se inicialice primero. Para llamar a otro constructor de la misma clase se usa this(...)."
+    },
+    {
+      "id": 23,
+      "category": "OOP in C#",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Method overloading means having several methods with the same name but different parameter lists in the same class.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "Overloading is resolved at compile time from the number and types of the arguments. It is different from overriding, which replaces an inherited virtual method and is resolved at runtime.",
+      "explanation_es": "La sobrecarga se resuelve en tiempo de compilación según la cantidad y los tipos de los argumentos. Es distinta de la sobrescritura (override), que reemplaza un método virtual heredado y se resuelve en tiempo de ejecución."
+    },
+    {
+      "id": 24,
+      "category": "Collections & Generics",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which collection stores key-value pairs and gives fast lookup by key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "List<T>"
+        },
+        {
+          "id": "b",
+          "text": "Dictionary<TKey, TValue>"
+        },
+        {
+          "id": "c",
+          "text": "Queue<T>"
+        },
+        {
+          "id": "d",
+          "text": "Stack<T>"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "Dictionary<TKey, TValue> is a hash table: it maps unique keys to values and finds a value by its key in constant time on average.",
+      "explanation_es": "Dictionary<TKey, TValue> es una tabla hash: asocia claves únicas con valores y encuentra un valor por su clave en tiempo constante en promedio."
+    },
+    {
+      "id": 25,
+      "category": "Collections & Generics",
+      "type": "matching",
+      "difficulty": 2,
+      "question": "Match each collection with its main characteristic:",
+      "pairs": [
+        {
+          "left": "Queue<T>",
+          "right": "First in, first out (FIFO)."
+        },
+        {
+          "left": "Stack<T>",
+          "right": "Last in, first out (LIFO)."
+        },
+        {
+          "left": "HashSet<T>",
+          "right": "Unique elements, no duplicates."
+        },
+        {
+          "left": "List<T>",
+          "right": "Ordered, resizable and accessible by index."
+        }
+      ],
+      "explanation_en": "Queue<T> removes items in the order they were added (Enqueue/Dequeue). Stack<T> removes the last item added first (Push/Pop). HashSet<T> ignores duplicates and checks membership quickly. List<T> is a dynamic array with index access.",
+      "explanation_es": "Queue<T> saca los elementos en el orden en que entraron (Enqueue/Dequeue). Stack<T> saca primero el último que entró (Push/Pop). HashSet<T> ignora duplicados y verifica pertenencia rápidamente. List<T> es un arreglo dinámico con acceso por índice."
+    },
+    {
+      "id": 26,
+      "category": "Collections & Generics",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the main advantage of List<int> over ArrayList?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Type safety and no boxing of the int values."
+        },
+        {
+          "id": "b",
+          "text": "It keeps the elements sorted automatically as they are added to the list."
+        },
+        {
+          "id": "c",
+          "text": "It can hold values of any type."
+        },
+        {
+          "id": "d",
+          "text": "It is thread-safe."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Generic collections know their element type at compile time, so the compiler catches type errors and value types are stored without boxing. ArrayList stores object, which requires casts and boxes every int.",
+      "explanation_es": "Las colecciones genéricas conocen el tipo de sus elementos en tiempo de compilación, así que el compilador detecta errores de tipo y los tipos por valor se guardan sin boxing. ArrayList guarda object, lo que obliga a hacer conversiones y aplica boxing a cada int."
+    },
+    {
+      "id": 27,
+      "category": "Collections & Generics",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What happens when you read `dict[\"missing\"]` and the key does not exist in a Dictionary<string, int>?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A KeyNotFoundException is thrown."
+        },
+        {
+          "id": "b",
+          "text": "It returns null."
+        },
+        {
+          "id": "c",
+          "text": "It returns 0."
+        },
+        {
+          "id": "d",
+          "text": "The key is added with a default value."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Reading a missing key through the indexer throws KeyNotFoundException. To check safely, use TryGetValue or ContainsKey. Writing through the indexer (dict[key] = value) does add or replace the key.",
+      "explanation_es": "Leer una clave inexistente con el indexador lanza KeyNotFoundException. Para consultar de forma segura se usa TryGetValue o ContainsKey. Escribir con el indexador (dict[clave] = valor) sí agrega o reemplaza la clave."
+    },
+    {
+      "id": 28,
+      "category": "Collections & Generics",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is the average time complexity of looking up a value by key in a Dictionary<TKey, TValue>?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O(1)"
+        },
+        {
+          "id": "b",
+          "text": "O(log n)"
+        },
+        {
+          "id": "c",
+          "text": "O(n)"
+        },
+        {
+          "id": "d",
+          "text": "O(n log n)"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Dictionary uses the hash code of the key to jump directly to a bucket, so lookups, inserts and removals are O(1) on average. Many collisions can make it slower, which is why GetHashCode should be well distributed.",
+      "explanation_es": "Dictionary usa el código hash de la clave para ir directamente a un bucket, así que las búsquedas, inserciones y eliminaciones son O(1) en promedio. Muchas colisiones pueden hacerlo más lento, por eso GetHashCode debe estar bien distribuido."
+    },
+    {
+      "id": 29,
+      "category": "Collections & Generics",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Arrays in C# have a fixed size once they are created.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "An array's length is set when it is created and cannot change. To grow, you create a new array (Array.Resize does this internally) or use List<T>, which manages that for you.",
+      "explanation_es": "La longitud de un arreglo se fija al crearlo y no puede cambiar. Para crecer hay que crear un arreglo nuevo (Array.Resize lo hace internamente) o usar List<T>, que lo gestiona por ti."
+    },
+    {
+      "id": 30,
+      "category": "Collections & Generics",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does the constraint `where T : class` mean in a generic method?",
+      "options": [
+        {
+          "id": "a",
+          "text": "T must be a reference type."
+        },
+        {
+          "id": "b",
+          "text": "T must be a value type."
+        },
+        {
+          "id": "c",
+          "text": "T must have a parameterless constructor."
+        },
+        {
+          "id": "d",
+          "text": "T must be a class named T."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "where T : class restricts T to reference types (classes, interfaces, delegates, arrays). where T : struct requires a value type, and where T : new() requires a public parameterless constructor.",
+      "explanation_es": "where T : class restringe T a tipos por referencia (clases, interfaces, delegados, arreglos). where T : struct exige un tipo por valor, y where T : new() exige un constructor público sin parámetros."
+    },
+    {
+      "id": 31,
+      "category": "Collections & Generics",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What happens if you remove items from a List<T> while iterating it with foreach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An InvalidOperationException is thrown because the collection was modified."
+        },
+        {
+          "id": "b",
+          "text": "The items are removed and the loop continues normally with the remaining elements."
+        },
+        {
+          "id": "c",
+          "text": "The loop silently skips the removed items."
+        },
+        {
+          "id": "d",
+          "text": "It does not compile."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The enumerator detects that the list changed and throws InvalidOperationException on the next iteration. Use a for loop going backwards, iterate over a copy, or use RemoveAll.",
+      "explanation_es": "El enumerador detecta que la lista cambió y lanza InvalidOperationException en la siguiente iteración. Usa un for que recorra hacia atrás, itera sobre una copia o usa RemoveAll."
+    },
+    {
+      "id": 32,
+      "category": "Collections & Generics",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "The IEnumerable<T> interface itself only lets you iterate a sequence; members such as Add or an indexer come from other interfaces like ICollection<T> or IList<T>.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "IEnumerable<T> only declares GetEnumerator(), which supports foreach. ICollection<T> adds Count, Add and Remove, and IList<T> adds index access. Methods like Count() on IEnumerable<T> are LINQ extension methods, not members of the interface.",
+      "explanation_es": "IEnumerable<T> solo declara GetEnumerator(), que permite usar foreach. ICollection<T> agrega Count, Add y Remove, e IList<T> agrega acceso por índice. Métodos como Count() sobre IEnumerable<T> son métodos de extensión de LINQ, no miembros de la interfaz."
+    },
+    {
+      "id": 33,
+      "category": "Collections & Generics",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "question": "Which collections never contain duplicates? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "HashSet<T>"
+        },
+        {
+          "id": "b",
+          "text": "List<T>"
+        },
+        {
+          "id": "c",
+          "text": "The keys of a Dictionary<TKey, TValue>"
+        },
+        {
+          "id": "d",
+          "text": "Queue<T>"
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "c"
+      ],
+      "select_count": 2,
+      "explanation_en": "HashSet<T> ignores an element that is already present (Add returns false), and a Dictionary requires unique keys (Add throws if the key exists). List<T> and Queue<T> accept repeated values.",
+      "explanation_es": "HashSet<T> ignora un elemento que ya existe (Add devuelve false), y Dictionary exige claves únicas (Add lanza una excepción si la clave ya existe). List<T> y Queue<T> aceptan valores repetidos."
+    },
+    {
+      "id": 34,
+      "category": "LINQ",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which LINQ method filters a sequence by a condition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Select"
+        },
+        {
+          "id": "b",
+          "text": "Where"
+        },
+        {
+          "id": "c",
+          "text": "OrderBy"
+        },
+        {
+          "id": "d",
+          "text": "GroupBy"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "Where keeps only the elements for which the predicate returns true. Select transforms elements, OrderBy sorts them and GroupBy groups them by a key.",
+      "explanation_es": "Where conserva solo los elementos para los que el predicado devuelve true. Select transforma los elementos, OrderBy los ordena y GroupBy los agrupa por una clave."
+    },
+    {
+      "id": 35,
+      "category": "LINQ",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does Select do in `products.Select(p => p.Name)`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Projects each product into its Name, returning a sequence of names."
+        },
+        {
+          "id": "b",
+          "text": "Filters the products, keeping only the ones whose Name property is not null."
+        },
+        {
+          "id": "c",
+          "text": "Returns the first product that has a name, or null if none of them has one."
+        },
+        {
+          "id": "d",
+          "text": "Sorts the products alphabetically by Name and returns the sorted list."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Select is a projection: it applies a function to every element and returns a new sequence with the results, here IEnumerable<string>.",
+      "explanation_es": "Select es una proyección: aplica una función a cada elemento y devuelve una nueva secuencia con los resultados, aquí IEnumerable<string>."
+    },
+    {
+      "id": 36,
+      "category": "LINQ",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does this code print?\n\nvar numbers = new List<int> { 1, 2, 3 };\nvar query = numbers.Where(n => n > 1);\nnumbers.Add(4);\nConsole.WriteLine(query.Count());",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "An exception is thrown."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "LINQ queries use deferred execution: Where does not run when the query is defined but when it is enumerated, here by Count(). At that moment the list already contains 4, so the matches are 2, 3 and 4.",
+      "explanation_es": "Las consultas LINQ usan ejecución diferida: Where no se ejecuta al definir la consulta sino al recorrerla, aquí con Count(). En ese momento la lista ya contiene el 4, así que coinciden 2, 3 y 4."
+    },
+    {
+      "id": 37,
+      "category": "LINQ",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the difference between First() and FirstOrDefault() on an empty sequence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "First() throws InvalidOperationException; FirstOrDefault() returns the default value of the type."
+        },
+        {
+          "id": "b",
+          "text": "They return null, because an empty sequence has no first element to return."
+        },
+        {
+          "id": "c",
+          "text": "They throw InvalidOperationException, because the OrDefault suffix only applies to null elements in the sequence."
+        },
+        {
+          "id": "d",
+          "text": "First() returns null; FirstOrDefault() throws because there is no default value."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "First() expects at least one element and throws if there is none. FirstOrDefault() returns default(T): null for reference types, 0 for int, and so on.",
+      "explanation_es": "First() espera al menos un elemento y lanza una excepción si no hay ninguno. FirstOrDefault() devuelve default(T): null para tipos por referencia, 0 para int, etc."
+    },
+    {
+      "id": 38,
+      "category": "LINQ",
+      "type": "matching",
+      "difficulty": 2,
+      "question": "Match each LINQ method with what it returns:",
+      "pairs": [
+        {
+          "left": "Any",
+          "right": "True if at least one element matches."
+        },
+        {
+          "left": "All",
+          "right": "True if every element matches."
+        },
+        {
+          "left": "Count",
+          "right": "How many elements there are or match."
+        },
+        {
+          "left": "Sum",
+          "right": "The total of numeric values."
+        }
+      ],
+      "explanation_en": "Any and All are quantifiers that return bool. Count returns the number of elements, optionally with a predicate. Sum adds numeric values, optionally from a selector.",
+      "explanation_es": "Any y All son cuantificadores que devuelven bool. Count devuelve la cantidad de elementos, opcionalmente con un predicado. Sum suma valores numéricos, opcionalmente a partir de un selector."
+    },
+    {
+      "id": 39,
+      "category": "LINQ",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which method throws an exception if the sequence contains more than one element?",
+      "options": [
+        {
+          "id": "a",
+          "text": "First()"
+        },
+        {
+          "id": "b",
+          "text": "Single()"
+        },
+        {
+          "id": "c",
+          "text": "Take(1)"
+        },
+        {
+          "id": "d",
+          "text": "FirstOrDefault()"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "Single() asserts that there is exactly one element: it throws if there are none or more than one. SingleOrDefault() allows zero elements but still throws for more than one.",
+      "explanation_es": "Single() asegura que haya exactamente un elemento: lanza una excepción si no hay ninguno o si hay más de uno. SingleOrDefault() permite cero elementos, pero sigue lanzando una excepción si hay más de uno."
+    },
+    {
+      "id": 40,
+      "category": "LINQ",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Calling ToList() on a LINQ query runs the query immediately and stores the results in a list.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "ToList(), ToArray() and ToDictionary() materialize the query: they enumerate it once and keep the results, so later changes to the source do not affect them.",
+      "explanation_es": "ToList(), ToArray() y ToDictionary() materializan la consulta: la recorren una vez y guardan los resultados, así que los cambios posteriores en la fuente no los afectan."
+    },
+    {
+      "id": 41,
+      "category": "LINQ",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What type does GroupBy return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IEnumerable<IGrouping<TKey, TElement>>"
+        },
+        {
+          "id": "b",
+          "text": "Dictionary<TKey, List<TElement>>"
+        },
+        {
+          "id": "c",
+          "text": "List<TKey>"
+        },
+        {
+          "id": "d",
+          "text": "IEnumerable<TKey>"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "GroupBy returns a sequence of groups. Each IGrouping has a Key property and is itself a sequence of the elements in that group.",
+      "explanation_es": "GroupBy devuelve una secuencia de grupos. Cada IGrouping tiene una propiedad Key y es a su vez una secuencia con los elementos de ese grupo."
+    },
+    {
+      "id": 42,
+      "category": "LINQ",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which method syntax is equivalent to this query?\n\nfrom p in products\nwhere p.Price > 10\nselect p.Name",
+      "options": [
+        {
+          "id": "a",
+          "text": "products.Where(p => p.Price > 10).Select(p => p.Name)"
+        },
+        {
+          "id": "b",
+          "text": "products.Select(p => p.Name).Where(p => p.Price > 10)"
+        },
+        {
+          "id": "c",
+          "text": "products.Where(p => p.Name).Select(p => p.Price > 10)"
+        },
+        {
+          "id": "d",
+          "text": "products.Select(p => p.Price > 10).Where(p => p.Name)"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The compiler translates query syntax into method calls in the same order: the where clause becomes Where and the select clause becomes Select. Filtering must happen before projecting to Name, because afterwards Price is no longer available.",
+      "explanation_es": "El compilador traduce la sintaxis de consulta a llamadas de métodos en el mismo orden: la cláusula where se convierte en Where y la cláusula select en Select. El filtro debe ir antes de proyectar a Name, porque después Price ya no está disponible."
+    },
+    {
+      "id": 43,
+      "category": "LINQ",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which LINQ methods execute the query immediately instead of deferring it? (select 3 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "ToList()"
+        },
+        {
+          "id": "b",
+          "text": "Count()"
+        },
+        {
+          "id": "c",
+          "text": "First()"
+        },
+        {
+          "id": "d",
+          "text": "Where()"
+        },
+        {
+          "id": "e",
+          "text": "Select()"
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b",
+        "c"
+      ],
+      "select_count": 3,
+      "explanation_en": "Methods that return a single value (Count, First, Sum, Any) or a materialized collection (ToList, ToArray) run the query right away. Where and Select return a new IEnumerable that runs only when it is enumerated.",
+      "explanation_es": "Los métodos que devuelven un único valor (Count, First, Sum, Any) o una colección materializada (ToList, ToArray) ejecutan la consulta de inmediato. Where y Select devuelven un nuevo IEnumerable que solo se ejecuta cuando se recorre."
+    },
+    {
+      "id": 44,
+      "category": "Exceptions & Error Handling",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which block always runs after a try block, whether an exception was thrown or not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "catch"
+        },
+        {
+          "id": "b",
+          "text": "finally"
+        },
+        {
+          "id": "c",
+          "text": "else"
+        },
+        {
+          "id": "d",
+          "text": "using"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "finally runs after the try (and any catch) in every case, so it is the place to release resources such as files or connections.",
+      "explanation_es": "finally se ejecuta después del try (y de cualquier catch) en todos los casos, por eso es el lugar para liberar recursos como archivos o conexiones."
+    },
+    {
+      "id": 45,
+      "category": "Exceptions & Error Handling",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Inside a catch block, `throw ex;` preserves the original stack trace better than `throw;`.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "It is the opposite. throw; rethrows the same exception and keeps the original stack trace. throw ex; resets the stack trace to the current line, which hides where the error really happened.",
+      "explanation_es": "Es al revés. throw; vuelve a lanzar la misma excepción y conserva la traza de pila original. throw ex; reinicia la traza en la línea actual, lo que oculta dónde ocurrió realmente el error."
+    },
+    {
+      "id": 46,
+      "category": "Exceptions & Error Handling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why must `catch (Exception)` be placed after `catch (FormatException)`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Catch blocks are checked in order; a general catch first would handle everything, so the compiler reports an error."
+        },
+        {
+          "id": "b",
+          "text": "Because FormatException does not inherit from Exception, so a general catch placed first would never catch it."
+        },
+        {
+          "id": "c",
+          "text": "The order does not matter; putting specific types first is only a style convention."
+        },
+        {
+          "id": "d",
+          "text": "Because only the last catch block of a try statement can catch general exceptions."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The first catch whose type matches handles the exception. If catch (Exception) came first, the more specific block could never run, so the compiler rejects it (error CS0160). Always go from the most specific to the most general.",
+      "explanation_es": "El primer catch cuyo tipo coincide maneja la excepción. Si catch (Exception) fuera primero, el bloque más específico nunca podría ejecutarse, así que el compilador lo rechaza (error CS0160). Siempre se va de lo más específico a lo más general."
+    },
+    {
+      "id": 47,
+      "category": "Exceptions & Error Handling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the safest way to convert user input to an int without throwing an exception?",
+      "options": [
+        {
+          "id": "a",
+          "text": "int.TryParse(input, out int value)"
+        },
+        {
+          "id": "b",
+          "text": "int.Parse(input)"
+        },
+        {
+          "id": "c",
+          "text": "(int)input"
+        },
+        {
+          "id": "d",
+          "text": "Convert.ToInt32(input)"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "int.TryParse returns false instead of throwing when the text is not a valid number, and gives the result through an out parameter. int.Parse and Convert.ToInt32 throw FormatException on invalid text, and (int) cannot cast a string.",
+      "explanation_es": "int.TryParse devuelve false en lugar de lanzar una excepción cuando el texto no es un número válido, y entrega el resultado mediante un parámetro out. int.Parse y Convert.ToInt32 lanzan FormatException con texto inválido, y (int) no puede convertir un string."
+    },
+    {
+      "id": 48,
+      "category": "Exceptions & Error Handling",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does the when clause do in `catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The block catches the exception only if the condition is true; otherwise the exception keeps propagating."
+        },
+        {
+          "id": "b",
+          "text": "It catches every HttpRequestException first, and then checks the condition inside the block before running it."
+        },
+        {
+          "id": "c",
+          "text": "It retries the HTTP request automatically while the condition remains true."
+        },
+        {
+          "id": "d",
+          "text": "It converts the exception into the HTTP status code that is returned to the client."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "This is an exception filter. The condition is evaluated before entering the catch; if it is false, the block is skipped as if it did not exist and the stack is not unwound there.",
+      "explanation_es": "Es un filtro de excepciones. La condición se evalúa antes de entrar al catch; si es falsa, el bloque se omite como si no existiera y la pila no se deshace en ese punto."
+    },
+    {
+      "id": 49,
+      "category": "Exceptions & Error Handling",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "question": "Which are good practices when handling exceptions? (select 3 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Catch the most specific exception types you can actually handle."
+        },
+        {
+          "id": "b",
+          "text": "Use exceptions for normal control flow, like ending a loop."
+        },
+        {
+          "id": "c",
+          "text": "Use `throw;` to rethrow and keep the original stack trace."
+        },
+        {
+          "id": "d",
+          "text": "Leave catch blocks empty to keep the application running."
+        },
+        {
+          "id": "e",
+          "text": "Use using or finally to release resources."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "c",
+        "e"
+      ],
+      "select_count": 3,
+      "explanation_en": "Catch only what you can handle, rethrow with throw; and always release resources. Exceptions are expensive and are meant for exceptional situations, not regular flow, and an empty catch hides bugs.",
+      "explanation_es": "Captura solo lo que puedes manejar, vuelve a lanzar con throw; y libera siempre los recursos. Las excepciones son costosas y están pensadas para situaciones excepcionales, no para el flujo normal, y un catch vacío oculta errores."
+    },
+    {
+      "id": 50,
+      "category": "Exceptions & Error Handling",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which is the base class of all exceptions in .NET?",
+      "options": [
+        {
+          "id": "a",
+          "text": "System.Exception"
+        },
+        {
+          "id": "b",
+          "text": "System.Error"
+        },
+        {
+          "id": "c",
+          "text": "System.Object"
+        },
+        {
+          "id": "d",
+          "text": "System.ApplicationError"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Every exception type derives from System.Exception, which provides Message, StackTrace and InnerException.",
+      "explanation_es": "Todos los tipos de excepción derivan de System.Exception, que aporta Message, StackTrace e InnerException."
+    },
+    {
+      "id": 51,
+      "category": "Exceptions & Error Handling",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "NullReferenceException should usually be caught and handled with a try/catch.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "A NullReferenceException is a bug in the code, not an expected situation. It should be prevented with null checks, the ?. and ?? operators, and nullable reference types, not caught.",
+      "explanation_es": "Una NullReferenceException es un error en el código, no una situación esperada. Debe prevenirse con validaciones de null, los operadores ?. y ??, y los tipos de referencia anulables, no capturarse."
+    },
+    {
+      "id": 52,
+      "category": "Exceptions & Error Handling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the recommended way to create a custom exception?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A class that inherits from Exception, whose name ends in Exception, with the standard constructors."
+        },
+        {
+          "id": "b",
+          "text": "A struct that implements the IException interface, so it can be thrown with throw without allocating memory."
+        },
+        {
+          "id": "c",
+          "text": "A class that inherits from System.Error and adds a property with the error code."
+        },
+        {
+          "id": "d",
+          "text": "An enum with one value per error, thrown directly with the throw keyword."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Custom exceptions derive from Exception (or a more specific exception), follow the naming convention ...Exception, and usually offer constructors that receive a message and an inner exception.",
+      "explanation_es": "Las excepciones personalizadas derivan de Exception (o de una excepción más específica), siguen la convención de nombre ...Exception y suelen ofrecer constructores que reciben un mensaje y una excepción interna."
+    },
+    {
+      "id": 53,
+      "category": "Exceptions & Error Handling",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does this code print?\n\ntry\n{\n    Console.Write(\"A\");\n    throw new ArgumentNullException(\"name\");\n}\ncatch (ArgumentException)\n{\n    Console.Write(\"B\");\n}\nfinally\n{\n    Console.Write(\"C\");\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "ABC"
+        },
+        {
+          "id": "b",
+          "text": "AC"
+        },
+        {
+          "id": "c",
+          "text": "A"
+        },
+        {
+          "id": "d",
+          "text": "AB"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "ArgumentNullException derives from ArgumentException, so the catch block matches and prints B. finally always runs afterwards and prints C.",
+      "explanation_es": "ArgumentNullException deriva de ArgumentException, así que el catch coincide e imprime B. Después siempre se ejecuta finally, que imprime C."
+    },
+    {
+      "id": 54,
+      "category": "Async Programming",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does await do inside an async method?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pauses the method until the awaited task finishes, without blocking the thread."
+        },
+        {
+          "id": "b",
+          "text": "Blocks the current thread until the awaited task finishes, exactly the same as calling .Wait()."
+        },
+        {
+          "id": "c",
+          "text": "Starts a new thread that runs the awaited task in parallel with the method."
+        },
+        {
+          "id": "d",
+          "text": "Cancels the awaited task if it takes longer than the default timeout."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "await registers the rest of the method as a continuation and returns control to the caller. The thread is free to do other work, and the method resumes when the task completes.",
+      "explanation_es": "await registra el resto del método como una continuación y devuelve el control al llamador. El hilo queda libre para otro trabajo, y el método se reanuda cuando la tarea termina."
+    },
+    {
+      "id": 55,
+      "category": "Async Programming",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "Marking a method async makes it run on a background thread automatically.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "async only allows using await inside the method. The method starts running synchronously on the calling thread until it reaches the first await of an operation that has not finished yet.",
+      "explanation_es": "async solo permite usar await dentro del método. El método empieza a ejecutarse de forma síncrona en el hilo que lo llama hasta llegar al primer await de una operación que todavía no terminó."
+    },
+    {
+      "id": 56,
+      "category": "Async Programming",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What should an async method that returns no value usually return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Task"
+        },
+        {
+          "id": "b",
+          "text": "void"
+        },
+        {
+          "id": "c",
+          "text": "Task<void>"
+        },
+        {
+          "id": "d",
+          "text": "object"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Task represents an operation that completes without a result, so the caller can await it and observe its exceptions. Task<T> is used when there is a result, and Task<void> does not exist.",
+      "explanation_es": "Task representa una operación que termina sin resultado, así el llamador puede esperarla con await y ver sus excepciones. Task<T> se usa cuando hay un resultado, y Task<void> no existe."
+    },
+    {
+      "id": 57,
+      "category": "Async Programming",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why should async void be avoided, except for event handlers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The caller cannot await it, and its exceptions cannot be caught by the caller."
+        },
+        {
+          "id": "b",
+          "text": "It runs slower than async Task because its result has to be boxed."
+        },
+        {
+          "id": "c",
+          "text": "It does not compile outside event handlers; the compiler only allows it on methods with an EventArgs parameter."
+        },
+        {
+          "id": "d",
+          "text": "It always runs on the UI thread, which freezes the interface while it waits."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "An async void method gives the caller nothing to await, so the caller cannot know when it finishes. Exceptions are raised directly on the synchronization context and can crash the application.",
+      "explanation_es": "Un método async void no le da al llamador nada que esperar, así que no puede saber cuándo termina. Las excepciones se lanzan directamente en el contexto de sincronización y pueden hacer caer la aplicación."
+    },
+    {
+      "id": 58,
+      "category": "Async Programming",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is Task.WhenAll used for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To run several tasks concurrently and wait until all of them complete."
+        },
+        {
+          "id": "b",
+          "text": "To run several tasks one after the other, in the order they appear in the list."
+        },
+        {
+          "id": "c",
+          "text": "To wait only for the first task that completes and ignore the rest."
+        },
+        {
+          "id": "d",
+          "text": "To cancel all running tasks as soon as one of them throws an exception."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Task.WhenAll returns a task that completes when every task in the list has finished, so independent operations (for example, several HTTP calls) run at the same time. Task.WhenAny completes with the first one.",
+      "explanation_es": "Task.WhenAll devuelve una tarea que termina cuando todas las tareas de la lista terminaron, de modo que operaciones independientes (por ejemplo, varias llamadas HTTP) se ejecutan al mismo tiempo. Task.WhenAny termina con la primera."
+    },
+    {
+      "id": 59,
+      "category": "Async Programming",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why can calling .Result or .Wait() on a Task be dangerous?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It blocks the thread and can cause deadlocks or exhaust the thread pool."
+        },
+        {
+          "id": "b",
+          "text": "It always throws an exception, because a task can only be consumed with await."
+        },
+        {
+          "id": "c",
+          "text": "It cancels the task and returns its default result immediately."
+        },
+        {
+          "id": "d",
+          "text": "It starts the task a second time, so the work is done twice."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Blocking on async code (sync over async) holds the thread while it waits. In apps with a synchronization context it can deadlock, and in web servers it wastes threads under load. Use await all the way up.",
+      "explanation_es": "Bloquear código asíncrono (sync over async) retiene el hilo mientras espera. En aplicaciones con contexto de sincronización puede causar un bloqueo mutuo (deadlock), y en servidores web desperdicia hilos bajo carga. Usa await en toda la cadena."
+    },
+    {
+      "id": 60,
+      "category": "Async Programming",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "async/await is mainly useful for I/O-bound work, such as database or HTTP calls, because the thread is freed while waiting.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "During I/O the thread has nothing to compute, so await releases it to serve other requests. For CPU-bound work, async alone does not help; you would use Task.Run or parallelism.",
+      "explanation_es": "Durante una operación de E/S el hilo no tiene nada que calcular, así que await lo libera para atender otras solicitudes. Para trabajo de CPU, async por sí solo no ayuda; se usaría Task.Run o paralelismo."
+    },
+    {
+      "id": 61,
+      "category": "Async Programming",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is a CancellationToken used for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To ask an asynchronous operation to stop cooperatively."
+        },
+        {
+          "id": "b",
+          "text": "To force the thread that runs the task to stop immediately."
+        },
+        {
+          "id": "c",
+          "text": "To set a priority for a task."
+        },
+        {
+          "id": "d",
+          "text": "To retry a failed task."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Cancellation in .NET is cooperative: the caller signals the token (for example when an HTTP request is aborted) and the code being cancelled checks it or passes it to methods that support it.",
+      "explanation_es": "La cancelación en .NET es cooperativa: el llamador señala el token (por ejemplo, cuando se aborta una solicitud HTTP) y el código que se cancela lo revisa o lo pasa a los métodos que lo admiten."
+    },
+    {
+      "id": 62,
+      "category": "Async Programming",
+      "type": "single_choice",
+      "difficulty": 4,
+      "question": "What does this program print?\n\nConsole.Write(\"1\");\nvar task = DoWorkAsync();\nConsole.Write(\"3\");\nawait task;\nConsole.Write(\"5\");\nstatic async Task DoWorkAsync()\n{\n    Console.Write(\"2\");\n    await Task.Delay(100);\n    Console.Write(\"4\");\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "12345"
+        },
+        {
+          "id": "b",
+          "text": "13245"
+        },
+        {
+          "id": "c",
+          "text": "13524"
+        },
+        {
+          "id": "d",
+          "text": "12354"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Calling DoWorkAsync runs it synchronously until its first await, so it prints 2 before control returns. Then 3 is printed, the main code waits for the task, the delay ends and 4 is printed, and finally 5.",
+      "explanation_es": "Al llamar a DoWorkAsync se ejecuta de forma síncrona hasta su primer await, así que imprime 2 antes de devolver el control. Luego se imprime 3, el código principal espera la tarea, termina la demora y se imprime 4, y por último 5."
+    },
+    {
+      "id": 63,
+      "category": "Async Programming",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which of these are valid return types for an async method? (select 3 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Task"
+        },
+        {
+          "id": "b",
+          "text": "Task<int>"
+        },
+        {
+          "id": "c",
+          "text": "ValueTask<int>"
+        },
+        {
+          "id": "d",
+          "text": "int"
+        },
+        {
+          "id": "e",
+          "text": "string"
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b",
+        "c"
+      ],
+      "select_count": 3,
+      "explanation_en": "Async methods return Task, Task<T>, ValueTask, ValueTask<T> (or void for event handlers). A plain int or string is not allowed: an async method that produces an int is declared as Task<int>.",
+      "explanation_es": "Los métodos async devuelven Task, Task<T>, ValueTask, ValueTask<T> (o void para manejadores de eventos). Un int o un string directo no se permite: un método async que produce un int se declara como Task<int>."
+    },
+    {
+      "id": 64,
+      "category": ".NET Runtime & Memory",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the role of the CLR (Common Language Runtime)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs .NET code: JIT compilation, garbage collection, type safety and exception handling."
+        },
+        {
+          "id": "b",
+          "text": "It is the C# compiler that turns source code into .exe and .dll files and checks the types."
+        },
+        {
+          "id": "c",
+          "text": "It is the package manager that downloads and installs .NET libraries."
+        },
+        {
+          "id": "d",
+          "text": "It is the database engine that Entity Framework uses to store data."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The CLR is the virtual machine of .NET. It loads assemblies, JIT-compiles their IL to native code, manages memory with the garbage collector and enforces type safety.",
+      "explanation_es": "El CLR es la máquina virtual de .NET. Carga los ensamblados, compila su IL a código nativo con el JIT, administra la memoria con el recolector de basura y garantiza la seguridad de tipos."
+    },
+    {
+      "id": 65,
+      "category": ".NET Runtime & Memory",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does the C# compiler produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IL (Intermediate Language) inside an assembly, which is compiled to native code at runtime."
+        },
+        {
+          "id": "b",
+          "text": "Native machine code for the processor of the computer where it was compiled, with no runtime needed."
+        },
+        {
+          "id": "c",
+          "text": "JavaScript that the browser downloads and runs together with the page."
+        },
+        {
+          "id": "d",
+          "text": "Source code that the CLR reads and interprets line by line at runtime."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "C# is compiled to IL plus metadata in a .dll or .exe. When the program runs, the JIT compiler turns that IL into native code for the current machine.",
+      "explanation_es": "C# se compila a IL más metadatos en un .dll o .exe. Cuando el programa se ejecuta, el compilador JIT convierte ese IL en código nativo para la máquina actual."
+    },
+    {
+      "id": 66,
+      "category": ".NET Runtime & Memory",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "What does the garbage collector do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Frees the memory of objects that are no longer reachable by the program."
+        },
+        {
+          "id": "b",
+          "text": "Deletes unused files from disk."
+        },
+        {
+          "id": "c",
+          "text": "Removes unused variables from the source code."
+        },
+        {
+          "id": "d",
+          "text": "Closes database connections and file handles that were left open by the program."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The GC periodically finds objects that no live reference points to and reclaims their memory, so developers do not free memory manually.",
+      "explanation_es": "El GC busca periódicamente los objetos a los que ya no apunta ninguna referencia viva y recupera su memoria, así los desarrolladores no liberan memoria manualmente."
+    },
+    {
+      "id": 67,
+      "category": ".NET Runtime & Memory",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does a using statement do with an object that implements IDisposable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Calls Dispose() automatically when the block ends, even if an exception is thrown."
+        },
+        {
+          "id": "b",
+          "text": "Imports a namespace."
+        },
+        {
+          "id": "c",
+          "text": "Prevents the garbage collector from collecting the object until the program ends."
+        },
+        {
+          "id": "d",
+          "text": "Creates a copy of the object."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "using is shorthand for try/finally that calls Dispose(), which releases resources such as file handles or database connections at a predictable moment. The modern form `using var x = ...;` disposes at the end of the enclosing scope.",
+      "explanation_es": "using es una forma abreviada de try/finally que llama a Dispose(), lo que libera recursos como archivos o conexiones a bases de datos en un momento predecible. La forma moderna `using var x = ...;` libera al final del ámbito que la contiene."
+    },
+    {
+      "id": 68,
+      "category": ".NET Runtime & Memory",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "The garbage collector releases unmanaged resources like file handles or database connections as soon as the object goes out of scope.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "The GC runs at unpredictable times and only manages memory. Unmanaged resources must be released explicitly with Dispose(), usually through using.",
+      "explanation_es": "El GC se ejecuta en momentos impredecibles y solo administra memoria. Los recursos no administrados deben liberarse explícitamente con Dispose(), normalmente mediante using."
+    },
+    {
+      "id": 69,
+      "category": ".NET Runtime & Memory",
+      "type": "matching",
+      "difficulty": 2,
+      "question": "Match each .NET term with its description:",
+      "pairs": [
+        {
+          "left": "CLR",
+          "right": "The runtime that executes .NET code."
+        },
+        {
+          "left": "NuGet",
+          "right": "The package manager for .NET libraries."
+        },
+        {
+          "left": "Assembly",
+          "right": "A compiled .dll or .exe with IL and metadata."
+        },
+        {
+          "left": "JIT compiler",
+          "right": "Turns IL into native code at runtime."
+        }
+      ],
+      "explanation_en": "The CLR executes the code, NuGet distributes libraries as packages, an assembly is the compiled unit of deployment, and the JIT compiler converts IL into machine code while the program runs.",
+      "explanation_es": "El CLR ejecuta el código, NuGet distribuye librerías como paquetes, un ensamblado (assembly) es la unidad compilada que se despliega, y el compilador JIT convierte el IL en código máquina mientras el programa se ejecuta."
+    },
+    {
+      "id": 70,
+      "category": ".NET Runtime & Memory",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Why does the .NET garbage collector use generations (0, 1 and 2)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most objects die young, so collecting the youngest generation often is cheap and frees most memory."
+        },
+        {
+          "id": "b",
+          "text": "Each generation belongs to a different thread, so collections can run in parallel."
+        },
+        {
+          "id": "c",
+          "text": "Generations separate value types from reference types, so each kind of object is collected differently."
+        },
+        {
+          "id": "d",
+          "text": "Older objects are collected first, because they have been using memory the longest."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "New objects start in generation 0, which is collected often and quickly. Objects that survive are promoted to generations 1 and 2, which are collected less often, because long-lived objects rarely become garbage.",
+      "explanation_es": "Los objetos nuevos empiezan en la generación 0, que se recolecta seguido y rápido. Los que sobreviven pasan a las generaciones 1 y 2, que se recolectan con menos frecuencia, porque los objetos de larga vida rara vez se vuelven basura."
+    },
+    {
+      "id": 71,
+      "category": ".NET Runtime & Memory",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": ".NET (formerly .NET Core) is cross-platform and runs on Windows, Linux and macOS.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "Since .NET Core, the platform is open source and cross-platform. The older .NET Framework is the one that runs only on Windows.",
+      "explanation_es": "Desde .NET Core, la plataforma es de código abierto y multiplataforma. El antiguo .NET Framework es el que solo funciona en Windows."
+    },
+    {
+      "id": 72,
+      "category": ".NET Runtime & Memory",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "What is a namespace used for in C#?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To organize related types and avoid name collisions."
+        },
+        {
+          "id": "b",
+          "text": "To store configuration values such as connection strings."
+        },
+        {
+          "id": "c",
+          "text": "To define a new data type with its own fields and methods."
+        },
+        {
+          "id": "d",
+          "text": "To reserve a block of memory for the objects of a class."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Namespaces group types logically (System.Collections.Generic, MyApp.Services) so two classes can share a name in different namespaces. using directives let you refer to them without the full name.",
+      "explanation_es": "Los namespaces agrupan tipos de forma lógica (System.Collections.Generic, MyApp.Services) para que dos clases puedan llamarse igual en namespaces distintos. Las directivas using permiten usarlos sin el nombre completo."
+    },
+    {
+      "id": 73,
+      "category": "ASP.NET Core Web API",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Match each dependency injection lifetime with how instances are created:",
+      "pairs": [
+        {
+          "left": "Transient",
+          "right": "A new instance every time it is requested."
+        },
+        {
+          "left": "Scoped",
+          "right": "One instance per HTTP request."
+        },
+        {
+          "left": "Singleton",
+          "right": "One instance for the whole application lifetime."
+        }
+      ],
+      "explanation_en": "AddTransient creates a new object on every resolution, AddScoped shares one object within a request (the usual choice for DbContext), and AddSingleton shares one object for as long as the app runs.",
+      "explanation_es": "AddTransient crea un objeto nuevo en cada resolución, AddScoped comparte un objeto dentro de una misma solicitud (la opción habitual para DbContext) y AddSingleton comparte un único objeto mientras la aplicación esté en ejecución."
+    },
+    {
+      "id": 74,
+      "category": "ASP.NET Core Web API",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "In a .NET 6+ Web API, where do you usually register services for dependency injection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In Program.cs, with builder.Services before builder.Build()."
+        },
+        {
+          "id": "b",
+          "text": "In each controller constructor, by creating the services it needs."
+        },
+        {
+          "id": "c",
+          "text": "In appsettings.json, under a section named Services."
+        },
+        {
+          "id": "d",
+          "text": "In the .csproj file, next to the package references."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "With the minimal hosting model, Program.cs adds services to builder.Services (AddScoped, AddDbContext, AddControllers...) and then calls builder.Build(). After that, the container is fixed.",
+      "explanation_es": "Con el modelo de hosting mínimo, Program.cs agrega los servicios a builder.Services (AddScoped, AddDbContext, AddControllers...) y luego llama a builder.Build(). A partir de ahí el contenedor queda fijo."
+    },
+    {
+      "id": 75,
+      "category": "ASP.NET Core Web API",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is middleware in ASP.NET Core?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A component in the request pipeline that handles the request and decides whether to call the next one."
+        },
+        {
+          "id": "b",
+          "text": "A data access layer that sits between the API controllers and SQL Server and translates requests into queries."
+        },
+        {
+          "id": "c",
+          "text": "A class that maps the tables of the database to C# objects and back."
+        },
+        {
+          "id": "d",
+          "text": "A build tool that compiles the API before it is deployed to the server."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Each middleware receives the HttpContext, can do work before and after calling next(), or can short-circuit the pipeline. Authentication, routing, CORS and exception handling are examples.",
+      "explanation_es": "Cada middleware recibe el HttpContext, puede hacer trabajo antes y después de llamar a next(), o puede cortar el pipeline. La autenticación, el enrutamiento, CORS y el manejo de excepciones son ejemplos."
+    },
+    {
+      "id": 76,
+      "category": "ASP.NET Core Web API",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "The order in which middleware is added in Program.cs does not matter.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "Middleware runs in the order it is registered. For example, UseAuthentication must come before UseAuthorization, and the exception handler should be added first to catch errors from the rest of the pipeline.",
+      "explanation_es": "El middleware se ejecuta en el orden en que se registra. Por ejemplo, UseAuthentication debe ir antes de UseAuthorization, y el manejador de excepciones debe agregarse primero para capturar errores del resto del pipeline."
+    },
+    {
+      "id": 77,
+      "category": "ASP.NET Core Web API",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which attribute on a controller makes ASP.NET Core return 400 Bad Request automatically when model validation fails?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[ApiController]"
+        },
+        {
+          "id": "b",
+          "text": "[Route]"
+        },
+        {
+          "id": "c",
+          "text": "[HttpGet]"
+        },
+        {
+          "id": "d",
+          "text": "[Authorize]"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "[ApiController] enables API conventions: automatic 400 responses with validation details, binding inference ([FromBody] for complex types) and the requirement of attribute routing.",
+      "explanation_es": "[ApiController] activa las convenciones de API: respuestas 400 automáticas con los detalles de validación, inferencia del origen de los datos ([FromBody] para tipos complejos) y la obligación de usar enrutamiento por atributos."
+    },
+    {
+      "id": 78,
+      "category": "ASP.NET Core Web API",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which status code should a POST endpoint return after successfully creating a resource?",
+      "options": [
+        {
+          "id": "a",
+          "text": "201 Created"
+        },
+        {
+          "id": "b",
+          "text": "200 OK"
+        },
+        {
+          "id": "c",
+          "text": "204 No Content"
+        },
+        {
+          "id": "d",
+          "text": "202 Accepted"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "201 Created tells the client a new resource exists, ideally with a Location header pointing to it. In a controller, CreatedAtAction or CreatedAtRoute produce this response.",
+      "explanation_es": "201 Created le indica al cliente que se creó un recurso nuevo, idealmente con una cabecera Location que apunta a él. En un controlador, CreatedAtAction o CreatedAtRoute producen esta respuesta."
+    },
+    {
+      "id": 79,
+      "category": "ASP.NET Core Web API",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Given `[HttpGet(\"{id}\")] public IActionResult Get(int id)` in a controller routed as api/products, where does id come from in GET /api/products/5?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From the route."
+        },
+        {
+          "id": "b",
+          "text": "From the query string."
+        },
+        {
+          "id": "c",
+          "text": "From the request body."
+        },
+        {
+          "id": "d",
+          "text": "From a request header."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "{id} in the route template binds the URL segment 5 to the id parameter. A query string value would look like ?id=5, and GET requests normally have no body.",
+      "explanation_es": "{id} en la plantilla de ruta enlaza el segmento 5 de la URL con el parámetro id. Un valor en la query string se vería como ?id=5, y las solicitudes GET normalmente no tienen cuerpo."
+    },
+    {
+      "id": 80,
+      "category": "ASP.NET Core Web API",
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "question": "Which statements about dependency injection in ASP.NET Core are true? (select 2 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dependencies are usually received through the constructor."
+        },
+        {
+          "id": "b",
+          "text": "Registering services behind interfaces makes them easy to replace with fakes in tests."
+        },
+        {
+          "id": "c",
+          "text": "Controllers must create their services with new, because the container only builds controllers."
+        },
+        {
+          "id": "d",
+          "text": "Only singleton services can be injected into controllers."
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b"
+      ],
+      "select_count": 2,
+      "explanation_en": "The container builds the controller and passes its dependencies to the constructor. Depending on interfaces (IProductService) instead of concrete classes keeps code loosely coupled and testable. Any lifetime can be injected into a controller.",
+      "explanation_es": "El contenedor construye el controlador y le pasa sus dependencias por el constructor. Depender de interfaces (IProductService) en lugar de clases concretas mantiene el código poco acoplado y fácil de probar. A un controlador se le puede inyectar cualquier tiempo de vida."
+    },
+    {
+      "id": 81,
+      "category": "ASP.NET Core Web API",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is the problem with injecting a scoped service, such as a DbContext, into a singleton?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The scoped service is captured for the singleton's whole lifetime, so it is shared across requests."
+        },
+        {
+          "id": "b",
+          "text": "There is no problem: lifetimes are only hints, and the container ignores them at runtime."
+        },
+        {
+          "id": "c",
+          "text": "The singleton automatically becomes scoped, so the container creates a new instance of it for every request."
+        },
+        {
+          "id": "d",
+          "text": "Nothing bad happens, because injecting it into a singleton makes the DbContext thread-safe."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "This is a captive dependency: the singleton keeps the same DbContext for every request, and DbContext is not thread-safe. In the Development environment, scope validation throws an exception to warn you.",
+      "explanation_es": "Es una dependencia cautiva: el singleton conserva el mismo DbContext para todas las solicitudes, y DbContext no es seguro para varios hilos. En el entorno de Development, la validación de ámbitos lanza una excepción para avisarte."
+    },
+    {
+      "id": 82,
+      "category": "ASP.NET Core Web API",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "How do you usually read the connection string named Default from appsettings.json in Program.cs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "builder.Configuration.GetConnectionString(\"Default\")"
+        },
+        {
+          "id": "b",
+          "text": "File.ReadAllText(\"appsettings.json\")"
+        },
+        {
+          "id": "c",
+          "text": "Environment.ConnectionString[\"Default\"]"
+        },
+        {
+          "id": "d",
+          "text": "new SqlConnection(\"Default\")"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "IConfiguration merges appsettings.json, appsettings.{Environment}.json, user secrets and environment variables. GetConnectionString reads the ConnectionStrings section.",
+      "explanation_es": "IConfiguration combina appsettings.json, appsettings.{Environment}.json, los secretos de usuario y las variables de entorno. GetConnectionString lee la sección ConnectionStrings."
+    },
+    {
+      "id": 83,
+      "category": "Entity Framework Core",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "What is Entity Framework Core?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An ORM that maps .NET classes to database tables and lets you query them with LINQ."
+        },
+        {
+          "id": "b",
+          "text": "A database engine, like SQL Server or PostgreSQL, that stores the data of .NET applications on disk."
+        },
+        {
+          "id": "c",
+          "text": "A framework for building desktop and web user interfaces with C#."
+        },
+        {
+          "id": "d",
+          "text": "A testing library that checks that API endpoints return the right data."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "EF Core is an object-relational mapper: you work with C# entities and LINQ, and it translates that to SQL for the database provider (SQL Server, PostgreSQL, SQLite...).",
+      "explanation_es": "EF Core es un mapeador objeto-relacional (ORM): trabajas con entidades de C# y LINQ, y él lo traduce a SQL para el proveedor de base de datos (SQL Server, PostgreSQL, SQLite...)."
+    },
+    {
+      "id": 84,
+      "category": "Entity Framework Core",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What is the role of a DbContext?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It represents a session with the database: it exposes DbSet properties, tracks changes and saves them."
+        },
+        {
+          "id": "b",
+          "text": "It holds the connection string and opens a new database connection for every query that a repository runs."
+        },
+        {
+          "id": "c",
+          "text": "It is the C# representation of a single table in the database."
+        },
+        {
+          "id": "d",
+          "text": "It generates the controllers of the API from the database schema."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "A DbContext groups the DbSet<T> collections you query, keeps track of the entities it loaded and sends the changes in SaveChanges. It is designed to be short-lived, typically one per request.",
+      "explanation_es": "Un DbContext agrupa los DbSet<T> que consultas, sigue los cambios de las entidades que cargó y envía esos cambios en SaveChanges. Está pensado para durar poco, normalmente uno por solicitud."
+    },
+    {
+      "id": 85,
+      "category": "Entity Framework Core",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does SaveChanges() do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sends the inserts, updates and deletes of the tracked entities to the database in a transaction."
+        },
+        {
+          "id": "b",
+          "text": "Saves the C# source files of the entities after they are modified."
+        },
+        {
+          "id": "c",
+          "text": "Creates a new migration with the changes made to the entity classes and applies it to the database."
+        },
+        {
+          "id": "d",
+          "text": "Reloads every tracked entity from the database, discarding local changes."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "EF Core compares the tracked entities with their original state, generates the needed SQL commands and runs them in one transaction, so either all changes are saved or none.",
+      "explanation_es": "EF Core compara las entidades seguidas con su estado original, genera los comandos SQL necesarios y los ejecuta en una sola transacción, así se guardan todos los cambios o ninguno."
+    },
+    {
+      "id": 86,
+      "category": "Entity Framework Core",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which command applies pending migrations to the database?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dotnet ef database update"
+        },
+        {
+          "id": "b",
+          "text": "dotnet ef migrations add"
+        },
+        {
+          "id": "c",
+          "text": "dotnet build"
+        },
+        {
+          "id": "d",
+          "text": "dotnet ef dbcontext scaffold"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "dotnet ef migrations add Name creates a migration from your model changes, and dotnet ef database update applies the pending migrations to the database. dbcontext scaffold generates code from an existing database.",
+      "explanation_es": "dotnet ef migrations add Nombre crea una migración a partir de los cambios del modelo, y dotnet ef database update aplica las migraciones pendientes a la base de datos. dbcontext scaffold genera código a partir de una base de datos existente."
+    },
+    {
+      "id": 87,
+      "category": "Entity Framework Core",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "How do you load each Order together with its Customer in the same query?",
+      "options": [
+        {
+          "id": "a",
+          "text": "context.Orders.Include(o => o.Customer).ToList()"
+        },
+        {
+          "id": "b",
+          "text": "context.Orders.Select(o => o.Customer).ToList()"
+        },
+        {
+          "id": "c",
+          "text": "context.Orders.ToList() and then read o.Customer in a loop"
+        },
+        {
+          "id": "d",
+          "text": "context.Customers.Where(c => c.Orders).ToList()"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Include performs eager loading: EF Core adds a JOIN and fills the navigation property. Reading o.Customer in a loop without Include leaves it null, or with lazy loading triggers one extra query per order (the N+1 problem).",
+      "explanation_es": "Include hace carga anticipada (eager loading): EF Core agrega un JOIN y llena la propiedad de navegación. Leer o.Customer en un bucle sin Include la deja en null o, con carga diferida (lazy loading), lanza una consulta extra por cada orden (el problema N+1)."
+    },
+    {
+      "id": 88,
+      "category": "Entity Framework Core",
+      "type": "true_false",
+      "difficulty": 3,
+      "question": "AsNoTracking() is useful for read-only queries, because EF Core does not track the returned entities, which uses less memory and is faster.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "Tracking is only needed when you plan to modify and save the entities. For lists and reports, AsNoTracking() avoids the change-tracking overhead.",
+      "explanation_es": "El seguimiento de cambios solo es necesario cuando vas a modificar y guardar las entidades. Para listados y reportes, AsNoTracking() evita ese costo adicional."
+    },
+    {
+      "id": 89,
+      "category": "Entity Framework Core",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Given `var query = context.Products.Where(p => p.Price > 10);`, when does EF Core send the SQL to the database?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the query is enumerated or materialized, for example with ToList() or foreach."
+        },
+        {
+          "id": "b",
+          "text": "As soon as the line with Where runs, and the filtered rows are stored in the query variable."
+        },
+        {
+          "id": "c",
+          "text": "When SaveChanges() is called, together with the pending inserts and updates."
+        },
+        {
+          "id": "d",
+          "text": "When the DbContext is created, which loads every table into memory."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "EF Core queries are IQueryable and use deferred execution: the LINQ expression is only translated to SQL and executed when you enumerate it (ToList, First, Count, foreach...).",
+      "explanation_es": "Las consultas de EF Core son IQueryable y usan ejecución diferida: la expresión LINQ solo se traduce a SQL y se ejecuta cuando la recorres (ToList, First, Count, foreach...)."
+    },
+    {
+      "id": 90,
+      "category": "Entity Framework Core",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What is the problem with `context.Products.ToList().Where(p => p.Price > 10)`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It loads every product into memory and filters in C#, instead of filtering in the database."
+        },
+        {
+          "id": "b",
+          "text": "It does not compile, because Where cannot be called after ToList()."
+        },
+        {
+          "id": "c",
+          "text": "It returns the products in a random order, because ToList() loses the sorting."
+        },
+        {
+          "id": "d",
+          "text": "It sends two queries, because the filter is applied once in the database and again in memory."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "ToList() executes the query immediately with no WHERE clause, so all rows travel from the database. Put Where before ToList() so the filter becomes part of the SQL.",
+      "explanation_es": "ToList() ejecuta la consulta de inmediato sin cláusula WHERE, así que todas las filas viajan desde la base de datos. Pon Where antes de ToList() para que el filtro forme parte del SQL."
+    },
+    {
+      "id": 91,
+      "category": "Entity Framework Core",
+      "type": "matching",
+      "difficulty": 3,
+      "question": "Match each EF Core concept with its description:",
+      "pairs": [
+        {
+          "left": "DbSet<T>",
+          "right": "Represents a table you can query and add to."
+        },
+        {
+          "left": "Migration",
+          "right": "A versioned change to the database schema generated from the model."
+        },
+        {
+          "left": "Navigation property",
+          "right": "A property that references a related entity."
+        },
+        {
+          "left": "Key convention",
+          "right": "A property named Id or <EntityName>Id becomes the primary key."
+        }
+      ],
+      "explanation_en": "DbSet<T> is the entry point for queries on an entity type, migrations evolve the schema step by step, navigation properties express relationships (Order.Customer), and by convention a property called Id or ProductId is the primary key.",
+      "explanation_es": "DbSet<T> es el punto de entrada para consultar un tipo de entidad, las migraciones hacen evolucionar el esquema paso a paso, las propiedades de navegación expresan relaciones (Order.Customer), y por convención una propiedad llamada Id o ProductId es la clave primaria."
+    },
+    {
+      "id": 92,
+      "category": "Entity Framework Core",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "Which of these queries is vulnerable to SQL injection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "context.Users.Where(u => u.Name == name)"
+        },
+        {
+          "id": "b",
+          "text": "context.Users.FromSqlRaw(\"SELECT * FROM Users WHERE Name = '\" + name + \"'\")"
+        },
+        {
+          "id": "c",
+          "text": "context.Users.FromSql($\"SELECT * FROM Users WHERE Name = {name}\")"
+        },
+        {
+          "id": "d",
+          "text": "context.Users.FirstOrDefault(u => u.Name == name)"
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ],
+      "explanation_en": "Concatenating user input into a raw SQL string lets an attacker change the query. LINQ queries are always parameterized, and FromSql with an interpolated string turns each {value} into a parameter.",
+      "explanation_es": "Concatenar la entrada del usuario dentro de un SQL crudo permite que un atacante cambie la consulta. Las consultas LINQ siempre van parametrizadas, y FromSql con un string interpolado convierte cada {valor} en un parámetro."
+    },
+    {
+      "id": 93,
+      "category": "Testing & Tooling",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which command creates a new ASP.NET Core Web API project?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dotnet new webapi"
+        },
+        {
+          "id": "b",
+          "text": "dotnet create api"
+        },
+        {
+          "id": "c",
+          "text": "dotnet init webapi"
+        },
+        {
+          "id": "d",
+          "text": "dotnet add webapi"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "dotnet new <template> creates projects from templates, such as webapi, console, classlib or xunit. dotnet new list shows the installed templates.",
+      "explanation_es": "dotnet new <plantilla> crea proyectos a partir de plantillas, como webapi, console, classlib o xunit. dotnet new list muestra las plantillas instaladas."
+    },
+    {
+      "id": 94,
+      "category": "Testing & Tooling",
+      "type": "matching",
+      "difficulty": 2,
+      "question": "Match each xUnit element with its purpose:",
+      "pairs": [
+        {
+          "left": "[Fact]",
+          "right": "A test that takes no parameters."
+        },
+        {
+          "left": "[Theory]",
+          "right": "A test that runs once per data set."
+        },
+        {
+          "left": "[InlineData]",
+          "right": "Provides the arguments for one run of a Theory."
+        },
+        {
+          "left": "Assert.Throws<T>",
+          "right": "Checks that the code throws an exception of type T."
+        }
+      ],
+      "explanation_en": "A Fact is a single fixed test. A Theory is a parameterized test, and each [InlineData(...)] row runs it with different arguments. Assert.Throws<T> passes only if the delegate throws exactly that exception type.",
+      "explanation_es": "Un Fact es una prueba fija. Una Theory es una prueba parametrizada, y cada fila [InlineData(...)] la ejecuta con argumentos distintos. Assert.Throws<T> pasa solo si el delegado lanza exactamente ese tipo de excepción."
+    },
+    {
+      "id": 95,
+      "category": "Testing & Tooling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Why do you use a mocking library such as Moq in unit tests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To replace the dependencies of the class under test with fakes, so it is tested in isolation."
+        },
+        {
+          "id": "b",
+          "text": "To generate realistic test data automatically and insert it into the real database before each test."
+        },
+        {
+          "id": "c",
+          "text": "To measure which lines of the production code the tests execute."
+        },
+        {
+          "id": "d",
+          "text": "To run the tests in parallel so the whole suite finishes faster."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "A mock implements an interface the class depends on (for example IProductRepository) with behavior you configure, so the test does not touch databases or networks and can check how the dependency was used.",
+      "explanation_es": "Un mock implementa una interfaz de la que depende la clase (por ejemplo IProductRepository) con un comportamiento que tú configuras, así la prueba no toca bases de datos ni la red y puede verificar cómo se usó la dependencia."
+    },
+    {
+      "id": 96,
+      "category": "Testing & Tooling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "Which command adds the NuGet package Serilog to the current project?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dotnet add package Serilog"
+        },
+        {
+          "id": "b",
+          "text": "dotnet install Serilog"
+        },
+        {
+          "id": "c",
+          "text": "nuget get Serilog"
+        },
+        {
+          "id": "d",
+          "text": "dotnet new package Serilog"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "dotnet add package downloads the package from NuGet and adds a PackageReference to the .csproj. dotnet restore then makes sure every referenced package is available.",
+      "explanation_es": "dotnet add package descarga el paquete desde NuGet y agrega un PackageReference al .csproj. dotnet restore se asegura luego de que todos los paquetes referenciados estén disponibles."
+    },
+    {
+      "id": 97,
+      "category": "Testing & Tooling",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "A unit test should depend on a real database to be reliable.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "false"
+      ],
+      "explanation_en": "Unit tests should be fast, isolated and repeatable, so external dependencies are replaced with fakes or mocks. Tests that use a real database are integration tests.",
+      "explanation_es": "Las pruebas unitarias deben ser rápidas, aisladas y repetibles, así que las dependencias externas se reemplazan con fakes o mocks. Las pruebas que usan una base de datos real son pruebas de integración."
+    },
+    {
+      "id": 98,
+      "category": "Testing & Tooling",
+      "type": "single_choice",
+      "difficulty": 3,
+      "question": "What does this Moq line do?\n\nrepoMock.Setup(r => r.GetById(1)).Returns(product);",
+      "options": [
+        {
+          "id": "a",
+          "text": "Configures the mock so that calling GetById(1) returns product."
+        },
+        {
+          "id": "b",
+          "text": "Calls the real GetById method of the repository."
+        },
+        {
+          "id": "c",
+          "text": "Verifies that GetById(1) was called exactly once during the test."
+        },
+        {
+          "id": "d",
+          "text": "Saves product in the database with id 1."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "Setup defines the behavior of the fake for a specific call. To check that a call happened you use Verify, for example repoMock.Verify(r => r.GetById(1), Times.Once()).",
+      "explanation_es": "Setup define el comportamiento del falso para una llamada específica. Para comprobar que una llamada ocurrió se usa Verify, por ejemplo repoMock.Verify(r => r.GetById(1), Times.Once())."
+    },
+    {
+      "id": 99,
+      "category": "Testing & Tooling",
+      "type": "single_choice",
+      "difficulty": 2,
+      "question": "What does the .csproj file contain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The project settings: target framework, package references and build options."
+        },
+        {
+          "id": "b",
+          "text": "The compiled IL code of the project, ready to be executed by the CLR."
+        },
+        {
+          "id": "c",
+          "text": "The connection strings and other secrets that the application reads at runtime."
+        },
+        {
+          "id": "d",
+          "text": "The list of unit tests of the project and their expected results."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "The .csproj is an MSBuild file that defines things like <TargetFramework>net8.0</TargetFramework>, PackageReference and ProjectReference items, and settings such as <Nullable>enable</Nullable>.",
+      "explanation_es": "El .csproj es un archivo de MSBuild que define cosas como <TargetFramework>net8.0</TargetFramework>, los elementos PackageReference y ProjectReference, y opciones como <Nullable>enable</Nullable>."
+    },
+    {
+      "id": 100,
+      "category": "Testing & Tooling",
+      "type": "single_choice",
+      "difficulty": 1,
+      "question": "Which command builds and runs the current project?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dotnet run"
+        },
+        {
+          "id": "b",
+          "text": "dotnet build"
+        },
+        {
+          "id": "c",
+          "text": "dotnet test"
+        },
+        {
+          "id": "d",
+          "text": "dotnet publish"
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ],
+      "explanation_en": "dotnet run builds the project if needed and starts it. dotnet build only compiles, dotnet test runs the tests, and dotnet publish prepares the app for deployment.",
+      "explanation_es": "dotnet run compila el proyecto si hace falta y lo inicia. dotnet build solo compila, dotnet test ejecuta las pruebas y dotnet publish prepara la aplicación para desplegarla."
+    },
+    {
+      "id": 101,
+      "category": "Testing & Tooling",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "question": "Which are characteristics of good unit tests? (select 3 options)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fast"
+        },
+        {
+          "id": "b",
+          "text": "Independent of each other"
+        },
+        {
+          "id": "c",
+          "text": "Repeatable, with the same result every time"
+        },
+        {
+          "id": "d",
+          "text": "Dependent on the execution order"
+        },
+        {
+          "id": "e",
+          "text": "Requiring a network connection"
+        }
+      ],
+      "correct_answers": [
+        "a",
+        "b",
+        "c"
+      ],
+      "select_count": 3,
+      "explanation_en": "Good unit tests follow the FIRST idea: fast, independent, repeatable, self-validating and timely. Order dependencies and network access make tests slow and flaky.",
+      "explanation_es": "Las buenas pruebas unitarias siguen la idea FIRST: rápidas, independientes, repetibles, autovalidables y oportunas. Depender del orden de ejecución o de la red las vuelve lentas e inestables."
+    },
+    {
+      "id": 102,
+      "category": "Testing & Tooling",
+      "type": "true_false",
+      "difficulty": 2,
+      "question": "With nullable reference types enabled (<Nullable>enable</Nullable>), the compiler warns when a possibly null value is dereferenced.",
+      "options": [
+        {
+          "id": "true",
+          "text": "True"
+        },
+        {
+          "id": "false",
+          "text": "False"
+        }
+      ],
+      "correct_answers": [
+        "true"
+      ],
+      "explanation_en": "With this feature, string means non-nullable and string? means it may be null. The compiler tracks null state and warns about possible NullReferenceExceptions before the code runs.",
+      "explanation_es": "Con esta característica, string significa que no admite null y string? que puede ser null. El compilador sigue el estado de null y avisa de posibles NullReferenceException antes de ejecutar el código."
+    }
+  ]
+}
